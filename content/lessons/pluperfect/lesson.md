@@ -387,3 +387,21 @@ Useful models are:
 ## Final retrieval {#final-retrieval role=recap objectives=obj-pluperfect-01}
 
 {{exercise: what_had_already_happened}}
+
+## Repetisjon {#repetisjon role=recap objectives=obj-pluperfect-01}
+
+{{exercise: discriminate_past_sequence}}
+
+{{exercise: review_notice_the_earlier_event}}
+
+{{exercise: review_contrast_the_timeline}}
+
+{{exercise: review_build_hadde_plus_participle}}
+
+{{exercise: review_link_completion_to_past_point}}
+
+{{exercise: review_repair_the_reversed_timeline}}
+
+{{exercise: review_cabin_arrival_transfer}}
+
+{{exercise: review_what_had_already_happened}}

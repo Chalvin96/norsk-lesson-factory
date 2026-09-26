@@ -45,7 +45,7 @@ success_criteria:
 exclusions:
 - open speaking assessment
 - learner-specific scoring
-approved_source_hash: 7a65be5c143ff5e3fd6d7520d5a8b03ba92677da4f5b5b87573ca547791e236e
+approved_source_hash: eb46c840f9bc5586de2f5626e86d0f2d84112ec2c5ec51aabf405912eebbcaeb
 ---
 
 # Plan — Bli med eller være med — joining and participating

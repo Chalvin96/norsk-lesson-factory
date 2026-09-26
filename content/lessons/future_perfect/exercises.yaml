@@ -2,395 +2,188 @@
   op: choose
   objective: obj-future-perfect-01
   bloom: understand
-  prompt_md: 'Two workplace situations: Maja has not finished the report yet, and
-    the meeting is later. Eirik has not sent the plan yet, and lunch is later. Choose
-    the complete interpretation for both situations: the action is unfinished now
-    and will be complete before the stated later point.'
+  prompt_md: "Velg setningen som viser at rapporten er ferdig før møtet begynner."
+  stem_md: 'Akkurat nå arbeider Maja med rapporten. Kl. 14: Møtet begynner.'
+  options:
+  - id: present-activity
+    text: Maja skriver rapporten nå.
+    correct: false
+    why: Dette plasserer skrivingen i nåtiden i stedet for å framstille rapporten som ferdig før et senere
+      tidspunkt.
+  - id: present-perfect
+    text: Maja har skrevet deler av rapporten.
+    correct: false
+    why: Dette viser at bare deler av rapporten er skrevet, ikke at hele rapporten er ferdig.
+  - id: ordinary-future
+    text: Maja skal skrive rapporten etter møtet.
+    correct: false
+    why: Dette planlegger skrivingen etter møtet og viser derfor ikke at rapporten er ferdig før møtet.
+  - id: future-completion
+    text: Maja skal ha skrevet rapporten før møtet.
+    correct: true
+    why: «Skal ha» sammen med perfektum partisipp framstiller rapporten som ferdig før det senere møtet.
   derived_from:
   - section_id: first-checkpoint-finding-time-points
-  stem_md: Choose the interpretation that expresses future completion in both situations.
-  options:
-  - id: present-completion
-    text: 1. Maja har skrevet rapporten nå. / Maja has written the report now. 2.
-      Eirik har sendt planen allerede. / Eirik has already sent the plan.
-    correct: false
-    why: Both statements present the actions as complete now, not unfinished until
-      a later point.
-  - id: ordinary-future
-    text: 1. Maja skal skrive rapporten etter møtet. / Maja will write the report
-      after the meeting. 2. Eirik skal sende planen ved lunsj. / Eirik will send the
-      plan at lunch.
-    correct: false
-    why: These statements describe future activities, not completion before the later
-      points.
-  - id: future-completion
-    text: 1. Maja er ikke ferdig med rapporten ennå, men hun skal ha skrevet den før
-      møtet. / Maja has not finished the report yet, but she will have written it
-      before the meeting. 2. Eirik har ikke sendt planen ennå, men han vil ha sendt
-      den før lunsj. / Eirik has not sent the plan yet, but he will have sent it before
-      lunch.
-    correct: true
-    why: Both statements identify an unfinished action and completion before a later
-      point.
-  - id: after-deadline
-    text: 1. Maja skal ha skrevet rapporten etter møtet. / Maja will have written
-      the report after the meeting. 2. Eirik vil ha sendt planen etter lunsj. / Eirik
-      will have sent the plan after lunch.
-    correct: false
-    why: Both actions are completed after the stated later points rather than before
-      them.
 - handle: future_completion_form
   op: recall_fill
   objective: obj-future-perfect-01
   bloom: apply
-  prompt_md: Complete each Norwegian sentence with the correct future-perfect unit.
-    Each future marker is already supplied.
-  explanation_md: "Future perfect uses a future marker + «ha» + past participle to show completion before a later deadline or reference point."
+  prompt_md: "Fullfør hver verbfrase med riktig partisipp."
+  explanation_md: "Bruk framtidsuttrykk + «ha» + partisipp når handlingen skal være ferdig før et senere tidspunkt."
   derived_from:
   - section_id: form-checkpoint
-  audio_target: "Før møtet skal jeg ha skrevet rapporten. Ved lunsj vil Eirik ha sendt planen. Før fredag kommer vi til å ha gjort ferdig oppgaven. Når kurset er slutt, vil jeg ha lest den siste teksten."
   segments:
-  - text_md: 'Før møtet skal jeg '
+  - text_md: 'Før møtet skal jeg ha '
   - blank_id: form-written
     options:
-    - ha skrevet
+    - skrev
     - skrive
-    answer_index: 0
-  - text_md: ' rapporten. Ved lunsj vil Eirik '
+    - skrevet
+    answer_index: 2
+  - text_md: ' rapporten. Ved lunsj vil Eirik ha '
   - blank_id: form-sent
     options:
-    - ha sendt
     - sende
-    answer_index: 0
-  - text_md: ' planen. Før fredag kommer vi til å '
+    - sendt
+    - sendte
+    answer_index: 1
+  - text_md: ' planen. Før fredag kommer vi til å ha '
   - blank_id: form-done
     options:
-    - ha gjort ferdig
-    - gjøre ferdig
-    answer_index: 0
-  - text_md: ' oppgaven. Når kurset er slutt, vil jeg '
-  - blank_id: form-read
-    options:
-    - ha lest
-    - lese
-    answer_index: 0
-  - text_md: ' den siste teksten.'
+    - gjorde
+    - gjøre
+    - gjort
+    answer_index: 2
+  - text_md: ' ferdig oppgaven.'
+  audio_target: Før møtet skal jeg ha skrevet rapporten. Ved lunsj vil Eirik ha sendt planen. Før fredag
+    kommer vi til å ha gjort ferdig oppgaven.
 - handle: skal_ha_deadline_commitment
-  op: build
+  op: write
   objective: obj-future-perfect-01
   bloom: apply
-  prompt_md: 'Build the Norwegian sentence meaning: I will have sent the application
-    by Monday.'
+  prompt_md: 'Arbeidsplan: Du har ansvar for søknaden, og fristen er mandag. Skriv én norsk setning der
+    du med framtidsfullført form lover at søknaden er ferdig sendt innen fristen.'
+  response_language: 'no'
+  judge_prompt: 'Check criterion promise-completion. Record future-form-observation diagnostically. Anchor
+    that must pass: «Jeg skal ha sendt søknaden innen mandag.» Anchor that must fail: «Jeg sender søknaden
+    på mandag.»'
+  criteria:
+  - id: promise-completion
+    instruction: The sentence is a personal commitment that the application will already have been sent
+      by Monday, expressed with a future-completion form (a future marker plus ha plus a past participle).
+  - id: future-form-observation
+    instruction: 'Observation only: note the exact form used; never fail a natural equivalent.'
   derived_from:
   - section_id: plan-and-deadline-checkpoint
-  tokens:
-  - token_id: tok-skal-1
-    text: Jeg
-  - token_id: tok-skal-2
-    text: skal
-  - token_id: tok-skal-3
-    text: ha
-  - token_id: tok-skal-4
-    text: sendt
-  - token_id: tok-skal-5
-    text: søknaden
-  - token_id: tok-skal-6
-    text: innen
-  - token_id: tok-skal-7
-    text: mandag.
-  answer_order:
-  - tok-skal-1
-  - tok-skal-2
-  - tok-skal-3
-  - tok-skal-4
-  - tok-skal-5
-  - tok-skal-6
-  - tok-skal-7
 - handle: vil_ha_future_viewpoint
-  op: build
+  op: write
   objective: obj-future-perfect-01
   bloom: apply
-  prompt_md: 'Build the Norwegian sentence meaning: When the film begins, Sara will
-    have read the text.'
+  prompt_md: 'Program: Sara leser teksten nå, og filmen begynner kl. 20. Teksten forventes ferdig før
+    filmen. Skriv én norsk setning som med framtidsfullført form forutsier at Sara er ferdig med teksten
+    når filmen begynner.'
+  response_language: 'no'
+  judge_prompt: 'Check criterion prediction-completion. Record future-form-observation diagnostically.
+    Anchor that must pass: «Når filmen begynner, vil Sara ha lest teksten.» Anchor that must fail: «Når
+    filmen begynner, leser Sara teksten.»'
+  criteria:
+  - id: prediction-completion
+    instruction: The sentence predicts, from the later viewpoint of the film starting, that Sara will
+      already have read the text, expressed with a future-completion form (a future marker plus ha plus
+      a past participle).
+  - id: future-form-observation
+    instruction: 'Observation only: note the exact form used; never fail a natural equivalent.'
   derived_from:
   - section_id: prediction-checkpoint
-  tokens:
-  - token_id: tok-vil-1
-    text: Når
-  - token_id: tok-vil-2
-    text: filmen
-  - token_id: tok-vil-3
-    text: begynner,
-  - token_id: tok-vil-4
-    text: vil
-  - token_id: tok-vil-5
-    text: Sara
-  - token_id: tok-vil-6
-    text: ha
-  - token_id: tok-vil-7
-    text: lest
-  - token_id: tok-vil-8
-    text: teksten.
-  answer_order:
-  - tok-vil-1
-  - tok-vil-2
-  - tok-vil-3
-  - tok-vil-4
-  - tok-vil-5
-  - tok-vil-6
-  - tok-vil-7
-  - tok-vil-8
 - handle: kommer_til_aa_ha_expected_result
-  op: build
+  op: write
   objective: obj-future-perfect-01
   bloom: apply
-  prompt_md: 'Build the Norwegian sentence expressing this evidence-based expectation:
-    The car is charging quickly, so it will have finished charging before we leave.'
+  prompt_md: 'Status: Bilen lader raskt nå, og avreise er kl. 10. Skriv én norsk setning som med framtidsfullført
+    form viser at bilen er ferdigladet før vi drar, som en forventet følge av hvor raskt den lader nå.'
+  response_language: 'no'
+  judge_prompt: 'Check criterion evidence-expectation. Record future-form-observation diagnostically.
+    Anchor that must pass: «Bilen lader raskt, så den kommer til å ha ladet ferdig før vi drar.» Anchor
+    that must fail: «Bilen lader raskt, så den lader ferdig før vi drar.»'
+  criteria:
+  - id: evidence-expectation
+    instruction: The sentence presents the car as already charged before departure as an expected result
+      of the current charging evidence, expressed with an evidence-based future-completion form (kommer
+      til å ha plus a past participle).
+  - id: future-form-observation
+    instruction: 'Observation only: note the exact form used; never fail a natural equivalent.'
   derived_from:
   - section_id: evidence-based-expectation-checkpoint
-  tokens:
-  - token_id: tok-kommer-1
-    text: Bilen
-  - token_id: tok-kommer-2
-    text: lader
-  - token_id: tok-kommer-3
-    text: raskt,
-  - token_id: tok-kommer-4
-    text: så
-  - token_id: tok-kommer-5
-    text: den
-  - token_id: tok-kommer-6
-    text: kommer
-  - token_id: tok-kommer-7
-    text: til
-  - token_id: tok-kommer-8
-    text: å
-  - token_id: tok-kommer-9
-    text: ha
-  - token_id: tok-kommer-10
-    text: ladet
-  - token_id: tok-kommer-11
-    text: ferdig
-  - token_id: tok-kommer-12
-    text: før
-  - token_id: tok-kommer-13
-    text: vi
-  - token_id: tok-kommer-14
-    text: drar.
-  answer_order:
-  - tok-kommer-1
-  - tok-kommer-2
-  - tok-kommer-3
-  - tok-kommer-4
-  - tok-kommer-5
-  - tok-kommer-6
-  - tok-kommer-7
-  - tok-kommer-8
-  - tok-kommer-9
-  - tok-kommer-10
-  - tok-kommer-11
-  - tok-kommer-12
-  - tok-kommer-13
-  - tok-kommer-14
 - handle: future_completion_viewpoint_choice
-  op: build
+  op: choose
   objective: obj-future-perfect-01
-  bloom: apply
-  prompt_md: 'Build one Norwegian sentence with three clauses in this order: a commitment
-    to send the application by Monday, a prediction that the report will be read before
-    the meeting, and an evidence-based expectation that the car will have finished
-    charging before we leave.'
+  bloom: analyze
+  prompt_md: "Velg svaret som passer best i samtalen."
+  stem_md: 'Maja: Klokka er fire nå. Vi har bare ti sider igjen, og vi leser ti sider i timen. Tror du boka er ferdig før
+    klokka seks?'
+  options:
+  - id: wrong-timeframe
+    text: Ja, vi hadde lest boka før klokka seks.
+    correct: false
+    why: Hadde lest places the completion before a past reference point, not before the coming six o'clock.
+  - id: future-activity
+    text: Ja, vi skal begynne å lese boka før klokka seks.
+    correct: false
+    why: They are already reading; beginning to read does not answer whether the book will be finished.
+  - id: evidence-reading
+    text: Ja, vi kommer til å ha lest boka før klokka seks.
+    correct: true
+    why: Kommer til å ha presents completion as an expected result supported by the current pace.
+  - id: ordinary-reading
+    text: Ja, vi kommer til å lese boka etter klokka seks.
+    correct: false
+    why: This describes later activity rather than completion before six.
   derived_from:
   - section_id: meaning-choice-checkpoint
-  tokens:
-  - token_id: tok-view-1
-    text: Jeg
-  - token_id: tok-view-2
-    text: skal
-  - token_id: tok-view-3
-    text: ha
-  - token_id: tok-view-4
-    text: sendt
-  - token_id: tok-view-5
-    text: søknaden
-  - token_id: tok-view-6
-    text: innen
-  - token_id: tok-view-7
-    text: mandag, og
-  - token_id: tok-view-8
-    text: du
-  - token_id: tok-view-9
-    text: vil
-  - token_id: tok-view-10
-    text: ha
-  - token_id: tok-view-11
-    text: lest
-  - token_id: tok-view-12
-    text: rapporten
-  - token_id: tok-view-13
-    text: før
-  - token_id: tok-view-14
-    text: møtet,
-  - token_id: tok-view-15
-    text: og
-  - token_id: tok-view-16
-    text: bilen
-  - token_id: tok-view-17
-    text: kommer
-  - token_id: tok-view-18
-    text: til
-  - token_id: tok-view-19
-    text: å
-  - token_id: tok-view-20
-    text: ha
-  - token_id: tok-view-21
-    text: ladet
-  - token_id: tok-view-22
-    text: ferdig
-  - token_id: tok-view-23
-    text: før
-  - token_id: tok-view-24
-    text: vi
-  - token_id: tok-view-25
-    text: drar.
-  answer_order:
-  - tok-view-1
-  - tok-view-2
-  - tok-view-3
-  - tok-view-4
-  - tok-view-5
-  - tok-view-6
-  - tok-view-7
-  - tok-view-8
-  - tok-view-9
-  - tok-view-10
-  - tok-view-11
-  - tok-view-12
-  - tok-view-13
-  - tok-view-14
-  - tok-view-15
-  - tok-view-16
-  - tok-view-17
-  - tok-view-18
-  - tok-view-19
-  - tok-view-20
-  - tok-view-21
-  - tok-view-22
-  - tok-view-23
-  - tok-view-24
-  - tok-view-25
 - handle: project_deadline_future_completion
-  op: build
+  op: write
   objective: obj-future-perfect-01
   bloom: apply
-  prompt_md: 'Build one Norwegian project sentence with three clauses in this order:
-    Maja''s commitment to write the report by Friday, Eirik''s prediction that the
-    plan will be read before the meeting, and the team''s evidence-based expectation
-    that the presentation will be finished before the project ends. Do not add another
-    ha.'
+  prompt_md: "Skriv en oppdatering til prosjektlederen. Ta med at du har lovet å sende rapporten innen fredag, at du forventer at Eirik er ferdig med å teste systemet før lansering, og at testene går raskt og blir ferdige før lansering. Bruk framtidsfullført form."
+  response_language: 'no'
+  min_words: 25
+  max_words: 45
+  judge_prompt: "Evaluate gating criteria project-update, supplied-project-facts, three-future-completion-forms, and viewpoint-match. Record future-marker-variety-observation diagnostically. Anchor that must pass: «Hei! Jeg skal ha sendt framdriftsrapporten før fredag. Når lanseringen skjer, vil Eirik ha testet systemet. Testene går raskt, så vi kommer til å ha fullført testene før lansering.» Anchor that must fail: «Hei! Jeg sender rapporten fredag, og Eirik tester systemet. Alt går bra.»"
+  criteria:
+  - id: project-update
+    instruction: The response is a coherent Norwegian status update addressed to the project leader.
+  - id: supplied-project-facts
+    instruction: The update uses the three supplied project facts without contradicting them.
+  - id: three-future-completion-forms
+    instruction: The update expresses all three viewpoints with future-completion forms (a future marker
+      plus ha plus a past participle).
+  - id: viewpoint-match
+    instruction: The promised item uses a commitment form, the expected item uses a neutral prediction
+      form, and the evidence item uses an evidence-based expectation form.
+  - id: future-marker-variety-observation
+    instruction: 'Observation only: note which future markers appear; never fail the response on this
+      criterion.'
   derived_from:
   - section_id: integrated-project-checkpoint
-  tokens:
-  - token_id: tok-project-1
-    text: Maja
-  - token_id: tok-project-2
-    text: skal
-  - token_id: tok-project-3
-    text: ha
-  - token_id: tok-project-4
-    text: skrevet
-  - token_id: tok-project-5
-    text: rapporten
-  - token_id: tok-project-6
-    text: innen
-  - token_id: tok-project-7
-    text: fredag, og
-  - token_id: tok-project-8
-    text: Eirik
-  - token_id: tok-project-9
-    text: vil
-  - token_id: tok-project-10
-    text: ha
-  - token_id: tok-project-11
-    text: lest
-  - token_id: tok-project-12
-    text: planen
-  - token_id: tok-project-13
-    text: før
-  - token_id: tok-project-14
-    text: møtet,
-  - token_id: tok-project-15
-    text: og
-  - token_id: tok-project-16
-    text: teamet
-  - token_id: tok-project-17
-    text: kommer
-  - token_id: tok-project-18
-    text: til
-  - token_id: tok-project-19
-    text: å
-  - token_id: tok-project-20
-    text: ha
-  - token_id: tok-project-21
-    text: gjort
-  - token_id: tok-project-22
-    text: presentasjonen
-  - token_id: tok-project-23
-    text: ferdig
-  - token_id: tok-project-24
-    text: før
-  - token_id: tok-project-25
-    text: prosjektet
-  - token_id: tok-project-26
-    text: er
-  - token_id: tok-project-27
-    text: slutt.
-  answer_order:
-  - tok-project-1
-  - tok-project-2
-  - tok-project-3
-  - tok-project-4
-  - tok-project-5
-  - tok-project-6
-  - tok-project-7
-  - tok-project-8
-  - tok-project-9
-  - tok-project-10
-  - tok-project-11
-  - tok-project-12
-  - tok-project-13
-  - tok-project-14
-  - tok-project-15
-  - tok-project-16
-  - tok-project-17
-  - tok-project-18
-  - tok-project-19
-  - tok-project-20
-  - tok-project-21
-  - tok-project-22
-  - tok-project-23
-  - tok-project-24
-  - tok-project-25
-  - tok-project-26
-  - tok-project-27
 - handle: present_future_and_future_completion_contrast
   op: categorize
   objective: obj-future-perfect-01
   bloom: analyze
-  prompt_md: Place each Norwegian sentence in the bucket that describes its time relationship.
-    Focus on whether the action is happening now, already complete now, an ordinary
-    future activity, or complete before a later point.
+  prompt_md: "Sorter setningene etter tidsbetydning."
+  explanation_md: >-
+    Skill mellom vanlig framtid med «skal» + infinitiv og framtidsfullført form med «skal ha» +
+    partisipp. Sammenlign også med uttrykkene for framtid og presens perfektum.
   derived_from:
   - section_id: contrast-checkpoint
   buckets:
   - bucket_id: happening-now
-    label: Activity happening now
+    label: Handling nå
   - bucket_id: complete-now
-    label: Completed now
+    label: Ferdig nå
   - bucket_id: ordinary-future
-    label: Ordinary future activity
+    label: Vanlig framtid
   - bucket_id: future-completion
-    label: Complete before a later point
+    label: Ferdig før et senere tidspunkt
   items:
   - item_id: contrast-1
     text: Jeg skriver rapporten nå.
@@ -399,68 +192,213 @@
     text: Jeg har skrevet rapporten.
     bucket_id: complete-now
   - item_id: contrast-3
-    text: Jeg skal skrive rapporten på fredag.
+    text: Jeg skal skrive rapporten.
     bucket_id: ordinary-future
   - item_id: contrast-4
     text: Jeg skal ha skrevet rapporten innen fredag.
+    bucket_id: future-completion
+  - item_id: contrast-5
+    text: Nora vil kontrollere tallene.
+    bucket_id: ordinary-future
+  - item_id: contrast-6
+    text: Nora vil ha kontrollert tallene innen fredag.
     bucket_id: future-completion
 - handle: weekend_trip_future_completion_transfer
   op: write
   objective: obj-future-perfect-01
   bloom: apply
-  prompt_md: You are preparing for a family cabin trip. The family leaves at ten o'clock
-    on Saturday. Write three short Norwegian messages about packing food, charging
-    the car, checking the weather forecast, and giving a key to a neighbor. Use one
-    planned completion with skal ha, one prediction with vil ha, and one evidence-based
-    expected result with kommer til å ha. Make each message refer to completion before
-    departure.
+  prompt_md: "Skriv en praktisk melding til familien om forberedelsene før avreise til hytta lørdag klokka ti. Du har lovet å pakke brettspillene, søsteren din tror dere rekker å velge turløype, og dere har allerede pusset tre av seks par fjellsko. Bruk framtidsfullført form."
+  response_language: 'no'
+  min_words: 35
+  max_words: 60
+  judge_prompt: "Evaluate gating criteria message-purpose, supplied-facts, and future-completion-form. Record future-marker-variety-observation diagnostically. Anchor that must pass: «Hei! Før vi drar lørdag klokka ti, skal jeg ha pakket brettspillene, slik jeg lovet. Søsteren min tror at vi vil ha valgt turløype innen da. Vi har allerede pusset tre par fjellsko; med samme tempo kommer vi til å ha pusset alle seks før avreise. Da er vi klare for turen.» Anchor that must fail: «Hei! Vi ordner alt en gang i helga.»"
+  criteria:
+  - id: message-purpose
+    instruction: The response is a practical Norwegian message to the family about preparations completed
+      before the Saturday departure.
+  - id: supplied-facts
+    instruction: The message uses the supplied trip facts without contradicting them.
+  - id: future-completion-form
+    instruction: Each preparation is expressed with a future-completion form (a future marker plus ha
+      plus a past participle).
+  - id: future-marker-variety-observation
+    instruction: 'Observation only: note which future markers appear; never fail the response on this
+      criterion.'
   derived_from:
   - section_id: transfer-preparing-for-a-weekend-trip
-  response_language: 'no'
-  min_words: 20
-  max_words: 55
-  judge_prompt: Check the response against the task and report evidence for every
-    criterion.
-  criteria:
-  - id: planned-completion
-    instruction: Includes one planned cabin-trip responsibility with skal ha and an
-      appropriate past participle.
-  - id: future-prediction
-    instruction: Includes one prediction with vil ha and an appropriate past participle,
-      viewed from departure time.
-  - id: evidence-based-expectation
-    instruction: Includes present evidence and uses the complete form kommer til å
-      ha, including til å, with an appropriate past participle.
-  - id: later-reference-points
-    instruction: Makes each message include or clearly depend on a later reference
-      point before departure.
-  - id: shared-completion-meaning
-    instruction: Uses all three constructions accurately to express completion before
-      the family leaves.
 - handle: future_completion_final_retrieval
   op: write
   objective: obj-future-perfect-01
   bloom: apply
-  prompt_md: 'A community event takes place on Friday. Write three brief Norwegian
-    sentences about preparing for it: one with skal ha, one with vil ha, and one with
-    kommer til å ha. Each sentence must contain ha, an appropriate past participle,
-    and a clear later reference point, and must present the preparation as finished
-    before that point.'
+  prompt_md: "Skriv en statusmelding til koordinatoren. Arrangementet begynner fredag klokka 18. Ta med at du har lovet å sende programmet, at koordinatoren forventer at Liv har lest talen ferdig før arrangementet, og at billettsalget går raskt og avsluttes før start. Bruk framtidsfullført form."
+  stimulus:
+  - kind: dialogue
+    turns:
+    - speaker: Context
+      text_md: Et arrangement begynner fredag kl. 18.
+  response_language: 'no'
+  min_words: 30
+  max_words: 50
+  judge_prompt: "Evaluate gating criteria coordinator-message, supplied-event-facts, three-future-completion-forms, viewpoint-match, and future-completion-meaning. Anchor that must pass: «Hei! Jeg skal ha sendt programmet før fredag klokka 18. Når arrangementet begynner, vil Liv ha lest talen. Billettsalget går raskt, så vi kommer til å ha avsluttet salget før start. Da har du en oppdatert status.» Anchor that must fail: «Hei! Jeg sender programmet fredag. Liv leser talen, og vi selger billetter etter start.»"
+  criteria:
+  - id: coordinator-message
+    instruction: The response is a coherent Norwegian status message addressed to the coordinator.
+  - id: supplied-event-facts
+    instruction: The message uses the three supplied event facts without contradicting them.
+  - id: three-future-completion-forms
+    instruction: The message expresses all three viewpoints with future-completion forms (a future marker
+      plus ha plus a past participle).
+  - id: viewpoint-match
+    instruction: The promised item uses a commitment form, the expected item uses a neutral prediction
+      form, and the evidence item uses an evidence-based expectation form.
+  - id: future-completion-meaning
+    instruction: Each preparation is presented as complete before the event or another clear later reference
+      point.
   derived_from:
   - section_id: short-retrieval-review
+- handle: review_future_completion_timeline
+  op: choose
+  objective: obj-future-perfect-01
+  bloom: understand
+  prompt_md: "Velg setningen som bruker framtidsperfektum og viser at arbeidet er ferdig når fristen kommer."
+  stem_md: 'Nå: Kl. 09. Arbeidet begynner kl. 10. Frist: kl. 12.'
+  options:
+  - id: review-now-complete
+    text: Arbeidet er ferdig nå.
+    correct: false
+    why: This makes completion present rather than before the later deadline.
+  - id: review-during-work
+    text: Vi skal arbeide klokka ti.
+    correct: false
+    why: This locates the activity but does not present it as complete.
+  - id: review-before-deadline
+    text: Vi skal ha gjort arbeidet ferdig før klokka tolv.
+    correct: true
+    why: Skal ha plus the past participle presents the work as complete before the deadline.
+  - id: review-after-deadline
+    text: Vi skal ha gjort arbeidet ferdig etter klokka tolv.
+    correct: false
+    why: This places completion after the deadline.
+  derived_from:
+  - section_id: short-retrieval-review
+- handle: review_future_completion_form
+  op: recall_fill
+  objective: obj-future-perfect-01
+  bloom: apply
+  prompt_md: "Fullfør verbfrasen med riktig partisipp."
+  explanation_md: "Etter det oppgitte framtidsuttrykket bruker du «ha» og partisipp."
+  derived_from:
+  - section_id: short-retrieval-review
+  segments:
+  - text_md: 'Innen klokka fire vil hun ha '
+  - blank_id: review-form-sent
+    options:
+    - sendt
+    - sendte
+    - sende
+    answer_index: 0
+  - text_md: ' dokumentet.'
+  audio_target: Innen klokka fire vil hun ha sendt dokumentet.
+- handle: review_skal_ha_deadline_commitment
+  op: recall_fill
+  objective: obj-future-perfect-01
+  bloom: apply
+  prompt_md: Ansvar og frist er avtalt. Fullfør med framtidsperfektum med «skal ha» og perfektum partisipp.
+  explanation_md: Framtidsperfektum bruker en framtidsmarkør, «ha» og perfektum partisipp.
+  derived_from:
+  - section_id: short-retrieval-review
+  segments:
+  - text_md: 'Ansvar: Jeg leverer nøkkelen. Frist: torsdag. Jeg '
+  - blank_id: review-skal-delivered
+    options:
+    - skal ha levert
+    - skal levert
+    - skal ha levere
+    answer_index: 0
+  - text_md: ' nøkkelen innen torsdag.'
+  audio_target: 'Ansvar: Jeg leverer nøkkelen. Frist: torsdag. Jeg skal ha levert nøkkelen innen torsdag.'
+- handle: review_vil_ha_future_viewpoint
+  op: recall_fill
+  objective: obj-future-perfect-01
+  bloom: apply
+  prompt_md: "Fullfør med «vil ha» og partisipp."
+  explanation_md: "Bruk «vil ha» + partisipp om noe som vil være fullført på et senere tidspunkt."
+  derived_from:
+  - section_id: short-retrieval-review
+  segments:
+  - text_md: 'Nå: Omar leser kapittel fem. Senere: Kurset slutter i juni. Når kurset slutter, '
+  - blank_id: review-vil-read
+    options:
+    - vil Omar ha lest
+    - vil Omar lese
+    - vil Omar ha lese
+    answer_index: 0
+  - text_md: ' hele boka.'
+  audio_target: 'Nå: Omar leser kapittel fem. Senere: Kurset slutter i juni. Når kurset slutter, vil Omar
+    ha lest hele boka.'
+- handle: review_kommer_til_aa_ha_expected_result
+  op: recall_fill
+  objective: obj-future-perfect-01
+  bloom: apply
+  prompt_md: Fullfør setningen slik at snøen er helt borte om fem dager.
+  explanation_md: Situasjonen nå kan motivere «kommer til å ha» pluss perfektum partisipp.
+  derived_from:
+  - section_id: short-retrieval-review
+  segments:
+  - text_md: 'Status: Snøen smelter raskt i sola. Om fem dager '
+  - blank_id: review-evidence-melted
+    options:
+    - kommer snøen til å ha smeltet
+    - kommer snøen til å smelte
+    - kommer snøen til å ha smelte
+    answer_index: 0
+  - text_md: .
+  audio_target: 'Status: Snøen smelter raskt i sola. Om fem dager kommer snøen til å ha smeltet.'
+- handle: review_future_completion_viewpoint_choice
+  op: write
+  objective: obj-future-perfect-01
+  bloom: apply
+  prompt_md: 'Lederen spør om du kan love å sende kontrakten før klokka tre. Svar som Nora med et løfte og bruk framtidsperfektum.'
   response_language: 'no'
-  min_words: 18
-  max_words: 45
-  judge_prompt: Check the response against the task and report evidence for every
-    criterion.
+  min_words: 8
+  max_words: 20
+  judge_prompt: 'Evaluate the reply against future-completion and deadline-response. Treat marker-viewpoint-observation
+    as diagnostic only: report whether the marker fits the viewpoint Nora expresses, but do not fail an
+    otherwise natural reply solely because it uses vil ha or kommer til å ha instead of skal ha. Natural
+    variants that must pass include «Ja, jeg skal ha sendt kontrakten før klokka tre», «Ja, jeg vil ha
+    sendt kontrakten før klokka tre» and «Ja, jeg kommer til å ha sendt kontrakten før klokka tre».'
   criteria:
-  - id: three-target-forms
-    instruction: Provides three Norwegian sentences, including one with skal ha, one
-      with vil ha, and one with kommer til å ha.
-  - id: complete-verb-patterns
-    instruction: Each sentence contains ha followed by an appropriate past participle.
-  - id: future-reference
-    instruction: Each sentence contains a clear future reference point.
-  - id: future-completion-meaning
-    instruction: Each sentence presents something as finished before its later reference
-      point.
+  - id: deadline-response
+    instruction: Nora answers yes to the request and says the contract will be sent before three.
+  - id: future-completion
+    instruction: The reply uses a future marker followed by ha and the past participle sendt to present the sending as complete before three.
+  - id: marker-viewpoint-observation
+    instruction: 'Observation only: report whether the marker presents a plan or commitment, a prediction, or an expected result; do not fail a natural equivalent solely because of its marker.'
+  derived_from:
+  - section_id: short-retrieval-review
+- handle: review_present_future_and_future_completion_contrast
+  op: choose
+  objective: obj-future-perfect-01
+  bloom: analyze
+  prompt_md: >-
+    Velg setningen som uttrykker en vanlig framtidig handling, ikke noe som er fullført før et
+    senere tidspunkt.
+  options:
+  - id: review-present-activity
+    text: Nora arbeider på rapporten nå.
+    correct: false
+    why: This places the activity in the present.
+  - id: review-present-perfect
+    text: Nora har arbeidet på rapporten.
+    correct: false
+    why: This looks back on work completed before the present.
+  - id: review-ordinary-future-activity
+    text: Nora skal arbeide på rapporten fredag.
+    correct: true
+    why: Skal plus the infinitive schedules the activity in the future without claiming prior completion.
+  - id: review-future-completion
+    text: Nora skal ha skrevet rapporten innen fredag.
+    correct: false
+    why: This presents the report as complete by a future deadline.
+  derived_from:
+  - section_id: short-retrieval-review

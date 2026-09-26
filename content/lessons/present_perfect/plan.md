@@ -47,7 +47,7 @@ success_criteria:
 exclusions:
 - open speaking assessment
 - learner-specific scoring
-approved_source_hash: 9ddf9df94ce2d86dd8a557c9240dea6dc287e2d805a32c11c336f08b84ede4a1
+approved_source_hash: 8d278a818675fc903db95e8c91f516771cf0ac5ea6cf317036e26e3d147c52b7
 ---
 
 # Plan — Past participles and present perfect with har

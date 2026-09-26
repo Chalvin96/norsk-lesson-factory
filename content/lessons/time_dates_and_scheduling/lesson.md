@@ -683,3 +683,11 @@ Use på with a weekday such as på fredag, but use klokka directly before a cloc
 ## Review: Remember the plan {#final-retrieval-request-remember-the-plan role=recap objectives=obj-time-dates-and-scheduling-01}
 
 {{exercise: remember_the_plan}}
+
+## Repetisjon {#repetisjon role=recap objectives=obj-time-dates-and-scheduling-01}
+
+{{exercise: review_express_a_given_clock_time}}
+
+{{exercise: review_read_written_dates}}
+
+{{exercise: review_complete_a_simple_arrangement}}

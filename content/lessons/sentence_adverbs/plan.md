@@ -48,7 +48,7 @@ success_criteria:
 exclusions:
 - open speaking assessment
 - learner-specific scoring
-approved_source_hash: 3760d4ca6a4196f722845f4e4d3b675f233f07da0f68982e9be1cc3c983937b7
+approved_source_hash: bfbd247d60df789d8d44fb3e6e2b59105c16eb07c37741ff5dc899bc08dcbbb2
 ---
 
 # Plan — Sentence adverbs in main and subordinate clauses

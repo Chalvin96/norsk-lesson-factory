@@ -52,7 +52,7 @@ success_criteria:
 exclusions:
 - open speaking assessment
 - learner-specific scoring
-approved_source_hash: 8965c904f7f542ea8d3b0aafe5f0f95c543922e75b25248fc903c859a3053ef0
+approved_source_hash: 02be35a54fece32a2e26513b5e90b990673cca3a8b2576593e1836c124ba923d
 ---
 
 # Plan — Fronting and verb-second inversion

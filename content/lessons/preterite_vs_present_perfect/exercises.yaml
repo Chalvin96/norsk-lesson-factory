@@ -2,69 +2,49 @@
   op: categorize
   objective: obj-preterite-vs-present-perfect-01
   bloom: analyze
-  prompt_md: Classify what motivates each highlighted verb in Leila and Jonas’s dialogue.
-    Use the stated time expression, sequence, experience, present consequence, or
-    continuing situation—not verb form alone.
-  explanation_md: "Use preterite with a finished, specified past time; use present perfect for experience, present relevance, or a period continuing to now."
+  prompt_md: Sorter hver replikk etter tidsforholdet.
+  explanation_md: "Preteritum plasserer en hendelse i en avsluttet fortid. Presens perfektum knytter noe som skjedde tidligere, til nåtiden."
   derived_from:
   - section_id: an-evening-plan
   buckets:
   - bucket_id: completed-past
-    label: Completed past time or completed sequence
+    label: Avsluttet fortid
   - bucket_id: past-to-present
-    label: Earlier situation connected to the present
+    label: Knyttet til nåtiden
   items:
-  - item_id: item-01
-    text: Har du vært på Fjordhuset før?
+  - item_id: restaurant-experience
+    text: 'Jonas: Har du vært på Fjordhuset før?'
     bucket_id: past-to-present
-  - item_id: item-02
-    text: Jeg var der forrige fredag.
+  - item_id: restaurant-occasion
+    text: 'Leila: Jeg var der forrige fredag.'
     bucket_id: completed-past
-  - item_id: item-03
-    text: Forrige fredag spiste vi middag.
-    bucket_id: completed-past
-  - item_id: item-04
-    text: Forrige fredag hørte vi på et band etter middagen.
-    bucket_id: completed-past
-  - item_id: item-05
-    text: Jeg har aldri spist der.
+  - item_id: meal-result
+    text: 'Jonas: Jeg har allerede spist, så jeg vil bare ha kaffe.'
     bucket_id: past-to-present
-  - item_id: item-06
-    text: Jeg har hørt mye positivt om stedet.
-    bucket_id: past-to-present
-  - item_id: item-07
-    text: Jeg har allerede spist.
-    bucket_id: past-to-present
-  - item_id: item-08
-    text: Du spiste tidlig!
+  - item_id: lunch-time
+    text: 'Jonas: Jeg tok lunsj før elleve.'
     bucket_id: completed-past
-  - item_id: item-09
-    text: Jeg har jobbet siden klokka åtte i dag.
+  - item_id: continuing-work
+    text: 'Jonas: Jeg har jobbet siden klokka åtte i dag.'
     bucket_id: past-to-present
-  - item_id: item-10
-    text: Jeg tok lunsj før elleve.
-    bucket_id: completed-past
-  - item_id: item-11
-    text: Jeg har bodd i dette området i tre år.
+  - item_id: continuing-home
+    text: 'Leila: Jeg har bodd i området i tre år og bor her fortsatt.'
     bucket_id: past-to-present
-  - item_id: item-12
-    text: Jeg bodde i Bergen i tre år før jeg flyttet hit.
+  - item_id: finished-home
+    text: 'Jonas: Jeg bodde i Bergen i tre år før jeg flyttet hit.'
     bucket_id: completed-past
-  - item_id: item-13
-    text: Jeg bodde i Bergen før jeg flyttet hit.
-    bucket_id: completed-past
-  - item_id: item-14
-    text: Da jeg bodde i Bergen, gikk jeg ofte på små konserter.
+  - item_id: completed-sequence
+    text: 'Leila: Først spiste vi middag, og så hørte vi på et band.'
     bucket_id: completed-past
 - handle: completed_past_time_choice
   op: recall_fill
   objective: obj-preterite-vs-present-perfect-01
   bloom: apply
-  prompt_md: Complete each report. Select the form required by the specific completed
-    past time.
+  prompt_md: Fyll inn riktig verbform i rapportene.
+  explanation_md: "De gale alternativene bruker presens perfektum selv om setningen viser til et avsluttet tidspunkt."
   derived_from:
   - section_id: specific-past-events
-  audio_target: "I fjor bodde jeg i Bergen. Vi hadde tre møter forrige uke. Jeg så den filmen i går kveld. Hun ringte meg i mandags."
+  audio_target: I fjor bodde jeg i Bergen. Vi hadde tre møter forrige uke. Jeg så filmen i går kveld.
   segments:
   - text_md: 'I fjor '
   - blank_id: residence-last-year
@@ -84,290 +64,355 @@
     - så
     - har sett
     answer_index: 0
-  - text_md: ' den filmen i går kveld. Hun '
-  - blank_id: call-last-monday
-    options:
-    - har ringt
-    - ringte
-    answer_index: 1
-  - text_md: ' meg i mandags.'
+  - text_md: ' filmen i går kveld.'
 - handle: experience_or_occasion
   op: recall_fill
   objective: obj-preterite-vs-present-perfect-01
   bloom: apply
-  prompt_md: Complete each pair. Use present perfect for experience before now and
-    past tense for the specified occasion.
-  explanation_md: "Use present perfect for experience before now, but preterite when the sentence points to one finished occasion."
+  prompt_md: "Fullfør dialogen."
+  explanation_md: "Presens perfektum uttrykker erfaring fram til nå. Preteritum viser til en avsluttet anledning."
   derived_from:
   - section_id: experiences-before-now
-  audio_target: "Leila: Jeg har vært på Fjordhuset før. Jeg var der forrige fredag. Jonas: Jeg har sett den filmen tre ganger. Jeg så den sist i går kveld."
+  audio_target: 'Jonas: Kjenner du til Fjordhuset? Leila: Ja, jeg har vært der før. Jeg var der forrige
+    fredag.'
   segments:
-  - text_md: 'Leila: Jeg '
+  - text_md: 'Jonas: Kjenner du til Fjordhuset? Leila: Ja, jeg '
   - blank_id: restaurant-experience
     options:
     - har vært
     - var
     answer_index: 0
-  - text_md: ' på Fjordhuset før. Jeg '
+  - text_md: ' der før. Jeg '
   - blank_id: restaurant-occasion
     options:
     - har vært
     - var
     answer_index: 1
-  - text_md: ' der forrige fredag. Jonas: Jeg '
-  - blank_id: film-experience
-    options:
-    - har sett
-    - så
-    answer_index: 0
-  - text_md: ' den filmen tre ganger. Jeg '
-  - blank_id: film-occasion
-    options:
-    - har sett
-    - så
-    answer_index: 1
-  - text_md: ' den sist i går kveld.'
+  - text_md: ' der forrige fredag.'
 - handle: present_result_choice
   op: recall_fill
   objective: obj-preterite-vs-present-perfect-01
   bloom: apply
-  prompt_md: Complete each exchange according to its purpose. Use present perfect
-    for a result that matters now and past tense for an event located at a completed
-    time.
-  explanation_md: "Present perfect highlights a result that matters now; preterite simply locates the event in a finished past situation."
+  prompt_md: "Fullfør dialogen med verbtiden som knytter det tidligere måltidet til behovet nå."
+  explanation_md: "Presens perfektum forklarer et resultat som gjelder nå. Preteritum forteller om noe som skjedde før."
   derived_from:
   - section_id: results-that-matter-now
-  audio_target: "Leila: Vil du spise nå? Jonas: Nei, jeg har spist, så jeg vil bare ha kaffe. Kan du hjelpe meg inn? Jeg har mistet nøklene, og de er fortsatt borte. I går mistet jeg nøklene på bussen. Er leksene ferdige nå? Ja, hun har gjort leksene. Klokka tre sendte jeg meldingen."
+  audio_target: 'Leila: Vil du spise nå? Jonas: Nei, jeg har spist, så jeg vil bare ha kaffe. I går spiste
+    jeg klokka fire. Kan du hjelpe meg inn? Jeg har mistet nøklene, og de er fortsatt borte.'
   segments:
   - text_md: 'Leila: Vil du spise nå? Jonas: Nei, jeg '
   - blank_id: meal-result
     options:
+    - spiser
+    - har spist
+    answer_index: 1
+  - text_md: ', så jeg vil bare ha kaffe. I går '
+  - blank_id: meal-occasion
+    options:
     - har spist
     - spiste
-    answer_index: 0
-  - text_md: ', så jeg vil bare ha kaffe. Kan du hjelpe meg inn? Jeg '
+    answer_index: 1
+  - text_md: ' jeg klokka fire. Kan du hjelpe meg inn? Jeg '
   - blank_id: keys-result
     options:
-    - mistet
     - har mistet
-    answer_index: 1
-  - text_md: ' nøklene, og de er fortsatt borte. I går '
-  - blank_id: keys-occasion
-    options:
     - mistet
-    - har mistet
     answer_index: 0
-  - text_md: ' jeg nøklene på bussen. Er leksene ferdige nå? Ja, hun '
-  - blank_id: homework-result
-    options:
-    - gjorde
-    - har gjort
-    answer_index: 1
-  - text_md: ' leksene. Klokka tre '
-  - blank_id: message-occasion
-    options:
-    - sendte
-    - har sendt
-    answer_index: 0
-  - text_md: ' jeg meldingen.'
+  - text_md: ' nøklene, og de er fortsatt borte.'
 - handle: unfinished_period_viewpoint
   op: recall_fill
   objective: obj-preterite-vs-present-perfect-01
   bloom: apply
-  prompt_md: Complete the worker’s review. Distinguish broad summaries of an unfinished
-    period from events at a definite past point within that period.
-  explanation_md: "An unfinished period can take present perfect for a summary up to now, while a dated event inside it takes preterite."
+  prompt_md: Fyll inn verbformene. Personen er fortsatt på jobb i dag.
+  explanation_md: "Dagen er ikke over, så oppsummeringen fram til nå står i presens perfektum. En avsluttet hendelse står i preteritum."
   derived_from:
   - section_id: finished-and-unfinished-periods
-  audio_target: "Arbeidsdagen fortsetter, og jeg har jobbet mye i dag. Klokka ni i dag hadde vi et møte. Denne uka er ikke over, og vi har hatt tre møter. I år har sjefen ringt meg flere ganger, men i fjor ringte hun bare én gang."
+  audio_target: Jeg jobber fortsatt. Jeg har jobbet mye i dag, men klokka ni snakket jeg med sjefen.
   segments:
-  - text_md: 'Arbeidsdagen fortsetter, og jeg '
+  - text_md: 'Jeg jobber fortsatt. Jeg '
   - blank_id: today-summary
     options:
-    - jobbet
     - har jobbet
-    answer_index: 1
-  - text_md: ' mye i dag. Klokka ni i dag '
+    - jobbet
+    answer_index: 0
+  - text_md: ' mye i dag, men klokka ni '
   - blank_id: exact-time-today
     options:
-    - hadde
-    - har hatt
-    answer_index: 0
-  - text_md: ' vi et møte. Denne uka er ikke over, og vi '
-  - blank_id: week-summary
-    options:
-    - hadde
-    - har hatt
+    - har snakket
+    - snakket
     answer_index: 1
-  - text_md: ' tre møter. I år har sjefen '
-  - blank_id: year-summary
-    options:
-    - ringt
-    - ringte
-    answer_index: 0
-  - text_md: ' meg flere ganger, men i fjor '
-  - blank_id: finished-year
-    options:
-    - har ringt
-    - ringte
-    answer_index: 1
-  - text_md: ' hun bare én gang.'
+  - text_md: ' jeg med sjefen.'
 - handle: duration_continuation
   op: recall_fill
   objective: obj-preterite-vs-present-perfect-01
   bloom: apply
-  prompt_md: Complete each biography or report. Let the context show whether the duration
-    continues now or is finished.
-  explanation_md: "A duration continuing now takes present perfect; a duration that ended in the past takes preterite."
+  prompt_md: "Fullfør personbeskrivelsene."
+  explanation_md: "Når en periode fortsetter fram til nå, bruker vi presens perfektum. Preteritum passer når perioden er avsluttet."
   derived_from:
   - section_id: duration-still-true-or-finished
-  audio_target: "Han studerer fortsatt norsk. Han har studert norsk i to år. Søsteren hans sluttet etter to år. Hun studerte norsk i to år. Nora arbeider fortsatt på kontoret. Hun har jobbet der siden 2021. Bussen kom til slutt, så vi ventet i en time før den kom. Jeg bor fortsatt i området og har bodd her i tre år."
+  audio_target: Nora jobber fortsatt her. Hun har jobbet her siden 2021. Amir sluttet i fjor. Han jobbet
+    her i tre år.
   segments:
-  - text_md: 'Han studerer fortsatt norsk. Han '
-  - blank_id: continuing-study
-    options:
-    - har studert
-    - studerte
-    answer_index: 0
-  - text_md: ' norsk i to år. Søsteren hans sluttet etter to år. Hun '
-  - blank_id: finished-study
-    options:
-    - har studert
-    - studerte
-    answer_index: 1
-  - text_md: ' norsk i to år. Nora arbeider fortsatt på kontoret. Hun '
+  - text_md: 'Nora jobber fortsatt her. Hun '
   - blank_id: continuing-work
     options:
     - har jobbet
     - jobbet
     answer_index: 0
-  - text_md: ' der siden 2021. Bussen kom til slutt, så vi '
-  - blank_id: finished-wait
+  - text_md: ' her siden 2021. Amir sluttet i fjor. Han '
+  - blank_id: finished-work
     options:
-    - har ventet
-    - ventet
+    - har jobbet
+    - jobbet
     answer_index: 1
-  - text_md: ' i en time før den kom. Jeg bor fortsatt i området og '
-  - blank_id: continuing-residence
-    options:
-    - har bodd
-    - bodde
-    answer_index: 0
   - text_md: ' her i tre år.'
 - handle: narrative_sequence
-  op: build
-  objective: obj-preterite-vs-present-perfect-01
-  bloom: apply
-  prompt_md: Build the complete account. Begin with experience before now, then use
-    past tense throughout the particular completed evening.
-  derived_from:
-  - section_id: telling-a-sequence-of-events
-  tokens:
-  - token_id: tok-2
-    text: Forrige fredag dro jeg dit med kollegaene mine.
-  - token_id: tok-3
-    text: Først spiste vi middag.
-  - token_id: tok-4
-    text: Så hørte vi på musikk.
-  - token_id: tok-5
-    text: Etterpå tok vi bussen hjem.
-  - token_id: tok-1
-    text: Jeg har vært på Fjordhuset én gang.
-  answer_order:
-  - tok-1
-  - tok-2
-  - tok-3
-  - tok-4
-  - tok-5
-- handle: anchor_message_revision
   op: write
   objective: obj-preterite-vs-present-perfect-01
   bloom: apply
-  prompt_md: Write Leila’s connected Norwegian message to a colleague. State that
-    she has been to Fjordhuset before, that she was there last Friday, and what she
-    did there. Explain that Jonas only wants coffee tonight because he has already
-    eaten. Also state that Leila has lived in the area for three years and still lives
-    there. Use appropriate past tense or present perfect for every relationship.
+  prompt_md: "Skriv en kort tekst på norsk. Du kjenner Fjordhuset fra før, men besøksdatoen er ukjent. Forrige fredag: tur dit med kollegene, middag, musikk og buss hjem. Fortell hendelsene i riktig rekkefølge."
+  explanation_md: Presens perfektum viser den tidligere turen som en erfaring. Preteritum forteller om hendelsene forrige fredag i riktig rekkefølge.
+  derived_from:
+  - section_id: telling-a-sequence-of-events
+  response_language: 'no'
+  min_words: 35
+  max_words: 55
+  judge_prompt: "Evaluate only the visible account task. Apply supplied-events, event-order, coherent-account, experience-form, and narrative-form as gating criteria. Record all ids ending in -observation diagnostically; they never make an otherwise successful account fail."
+  criteria:
+  - id: supplied-events
+    instruction: The account includes the prior visit, the trip last Friday with colleagues, dinner, listening to music, and the bus home.
+  - id: event-order
+    instruction: The account presents dinner before listening to music and the bus journey home afterwards.
+  - id: coherent-account
+    instruction: The events form one understandable Norwegian account.
+  - id: experience-form
+    instruction: The earlier visit is expressed naturally with presens perfektum.
+  - id: narrative-form
+    instruction: The completed events last Friday are expressed naturally with preteritum.
+- handle: anchor_message_revision
+  op: write
+  objective: obj-preterite-vs-present-perfect-01
+  bloom: analyze
+  prompt_md: "Til kollegaen din: Leila har skrevet: «Jeg har vært på Fjordhuset før, men besøket var forrige fredag. Først har vi spist middag, og så har vi hørt på et band. Jonas vil bare ha kaffe i kveld fordi han spiste allerede. Jeg bodde i området i tre år og bor her fortsatt.» Skriv meldingen om slik at tidsforholdene blir tydelige. Behold alle opplysningene, også Leilas tidligere erfaring."
+  explanation_md: En tydelig omskriving skiller mellom tidligere erfaring, et datert besøk, avsluttede hendelser, et resultat som gjelder nå og en periode som fortsetter.
   derived_from:
   - section_id: returning-to-leila-and-jonas
   response_language: 'no'
   min_words: 45
-  max_words: 85
-  judge_prompt: Check the message against each requested meaning. Accept natural Bokmål
-    wording and word-order variants when tense and time relationship remain clear.
-    Report evidence for every criterion.
+  max_words: 75
+  judge_prompt: "Evaluate only the visible revision task. Apply message-purpose, supplied-meanings, connected-message, experience-form, completed-past-form, current-result-form, and continuing-duration-form as gating criteria. Record all ids ending in -observation diagnostically; they never make an otherwise successful revision fail."
   criteria:
-  - id: prior-experience
-    instruction: Uses present perfect to state Leila’s prior experience with Fjordhuset.
-  - id: specific-occasion
-    instruction: Uses past tense for Leila’s visit last Friday.
-  - id: completed-actions
-    instruction: Uses past tense for what Leila did during that completed visit.
-  - id: current-result
-    instruction: Uses present perfect to explain that Jonas only wants coffee because
-      he has already eaten.
-  - id: continuing-duration
-    instruction: Uses present perfect to state that Leila has lived in the area for
-      three years and still lives there.
+  - id: message-purpose
+    instruction: The response is a Norwegian message suitable for informing a colleague.
+  - id: supplied-meanings
+    instruction: The message preserves Leila's prior experience, the visit last Friday, the meal and band,
+      Jonas wanting only coffee because he has eaten, and Leila still living in the area after three years.
   - id: connected-message
-    instruction: Presents the requested meanings as one understandable connected message.
+    instruction: The supplied meanings form an understandable connected message.
+  - id: experience-form
+    instruction: Prior experience is expressed naturally with presens perfektum.
+  - id: completed-past-form
+    instruction: The dated visit and its completed actions are expressed naturally with preteritum.
+  - id: current-result-form
+    instruction: Jonas's present reason is expressed naturally with presens perfektum.
+  - id: continuing-duration-form
+    instruction: Leila's continuing residence is expressed naturally with presens perfektum.
+  - id: experience-form-observation
+    instruction: 'Observation only: note the exact form used for prior experience.'
+  - id: completed-past-form-observation
+    instruction: 'Observation only: note the exact form used for the dated visit and completed actions.'
+  - id: current-result-form-observation
+    instruction: 'Observation only: note the exact form used for Jonas''s present reason.'
+  - id: continuing-duration-form-observation
+    instruction: 'Observation only: note the exact form used for Leila''s continuing residence.'
 - handle: cumulative_evening_transfer
   op: write
   objective: obj-preterite-vs-present-perfect-01
   bloom: apply
-  prompt_md: 'Write one coherent Norwegian paragraph about Sara. She is still cleaning
-    for guests tonight and has cleaned a lot today. The food is ready now because
-    she has made dinner. She sent a message at three o’clock. She has lived in the
-    flat for four years and still lives there. She has hosted guests before. Last
-    month she hosted a completed dinner: first the guests arrived, then they ate,
-    and afterwards they went home. Express all six time relationships with appropriate
-    tenses.'
+  prompt_md: "Sara skriver til samboeren før gjestene kommer. Notatene hennes: Vasking, oppstart i morges, fortsatt i gang. Middag, klar nå. Melding til gjestene, klokka tre. Bolig, innflytting for fire år siden, fortsatt samme sted. Tidligere gjester, dato ukjent. Forrige måned, først ankomst, så middag, til slutt hjemreise. Skriv Saras melding på norsk. Ta med alle opplysningene i riktig rekkefølge."
+  explanation_md: Opplysningene krever presens perfektum for forhold som gjelder nå og preteritum for daterte eller avsluttede hendelser.
   derived_from:
   - section_id: cumulative-transfer-a-different-evening
   response_language: 'no'
-  min_words: 65
+  min_words: 70
   max_words: 110
-  judge_prompt: Check whether the paragraph expresses every supplied situation with
-    the tense required by its viewpoint. Accept natural Bokmål variants that preserve
-    all meanings. Report evidence for each criterion.
+  judge_prompt: "Evaluate only the visible message task. Apply audience-purpose, supplied-facts, completed-dinner, coherent-account, unfinished-period-form, current-result-form, specific-event-form, continuing-duration-form, experience-form, and narrative-form as gating criteria. Record all ids ending in -observation diagnostically; they never make an otherwise successful message fail."
   criteria:
-  - id: unfinished-period
-    instruction: Uses present perfect to summarize Sara’s cleaning within today, which
-      is still continuing.
-  - id: current-result
-    instruction: Uses present perfect for making dinner when its present result is
-      that the food is ready.
-  - id: specific-event
-    instruction: Uses past tense for sending a message at three o’clock.
-  - id: continuing-duration
-    instruction: Uses present perfect for living in the flat for four years when Sara
-      still lives there.
-  - id: prior-experience
-    instruction: Uses present perfect to state that Sara has hosted guests before.
-  - id: narrative-sequence
-    instruction: Uses past tense consistently for the arrival, meal, and departure
-      during last month’s completed dinner.
+  - id: audience-purpose
+    instruction: The response is a Norwegian message to Sara's housemate explaining the preparations.
+  - id: supplied-facts
+    instruction: The message includes today's cleaning, the ready meal, the message at three, four years
+      in the flat, and prior experience hosting guests.
+  - id: completed-dinner
+    instruction: The message recounts last month's arrival, meal, and departure in the supplied order.
   - id: coherent-account
-    instruction: Integrates all requested meanings into one understandable paragraph.
+    instruction: The facts form one understandable message.
+  - id: unfinished-period-form
+    instruction: Expresses that cleaning started this morning and is continuing now. Accept presens perfektum or another natural construction that states both facts, such as «Jeg begynte å vaske i morges og holder fortsatt på».
+  - id: current-result-form
+    instruction: Expresses that the meal is ready now. Accept presens perfektum or an equally natural present-state expression such as «Maten er klar nå».
+  - id: specific-event-form
+    instruction: The message sent at three is expressed naturally with preteritum.
+  - id: continuing-duration-form
+    instruction: Expresses that residence began four years ago and continues now. Accept presens perfektum or another natural construction that states both facts, such as «Jeg flyttet inn for fire år siden og bor her fortsatt».
+  - id: experience-form
+    instruction: Unspecified hosting experience is expressed naturally with presens perfektum.
+  - id: narrative-form
+    instruction: The completed dinner sequence is expressed naturally with preteritum.
+  - id: unfinished-period-form-observation
+    instruction: 'Observation only: note the form used for today''s continuing work.'
+  - id: current-result-form-observation
+    instruction: 'Observation only: note the form used for the ready meal.'
+  - id: specific-event-form-observation
+    instruction: 'Observation only: note the form used for the message at three.'
+  - id: continuing-duration-form-observation
+    instruction: 'Observation only: note the form used for the continuing residence.'
+  - id: experience-form-observation
+    instruction: 'Observation only: note the form used for hosting experience.'
+  - id: narrative-form-observation
+    instruction: 'Observation only: note the form used for the completed dinner sequence.'
 - handle: final_tense_retrieval
   op: write
   objective: obj-preterite-vs-present-perfect-01
   bloom: apply
-  prompt_md: 'Write five controlled Norwegian examples: one sentence about an unspecified experience, one about an event yesterday, one about a result that matters now, one about an activity continuing since a stated starting point, and one containing two completed events in sequence. Keep all five examples in Norwegian and make each time meaning clear.'
+  prompt_md: "Skriv en e-post på norsk til norsklæreren din om helgen. Notatene dine: tidligere besøk i Trondheim, dato ukjent; ankomst i går; mistet bagasje, fortsatt savnet; venting på svar startet mandag og fortsetter ennå; i går kveld: middag, deretter konsert. Ta med alle opplysningene og skriv hendelsene i riktig rekkefølge."
+  explanation_md: E-posten kombinerer erfaring, en datert hendelse, et resultat som gjelder nå, en varighet som fortsetter og en avsluttet hendelsesrekke.
   derived_from:
   - section_id: final-retrieval-request
   response_language: 'no'
-  min_words: 45
-  max_words: 100
-  judge_prompt: Check each Norwegian example against its assigned meaning. Accept varied natural Bokmål vocabulary when tense and time reference agree. Report evidence for every criterion.
+  min_words: 55
+  max_words: 90
+  judge_prompt: "Evaluate only the visible email task. Apply audience-purpose, supplied-facts, sequence-order, understandable-email, experience-form, dated-event-form, result-form, duration-form, and sequence-form as gating criteria. Record all ids ending in -observation diagnostically; they never make an otherwise successful email fail."
   criteria:
-  - id: unspecified-experience
-    instruction: Uses present perfect to give a natural Norwegian sentence about an unspecified experience before now.
-  - id: yesterday-event
-    instruction: Uses past tense for a natural Norwegian sentence about an event yesterday.
-  - id: present-result
-    instruction: Uses present perfect for a natural Norwegian sentence about a result that matters now.
-  - id: continuing-since
-    instruction: Uses present perfect for a natural Norwegian sentence about an activity continuing since a stated starting point.
-  - id: completed-sequence
-    instruction: Uses past tense for a natural Norwegian sentence containing two completed events in sequence.
+  - id: audience-purpose
+    instruction: The response is a Norwegian email to the learner's Norwegian teacher reporting the weekend.
+  - id: supplied-facts
+    instruction: The email includes prior Trondheim experience, arrival yesterday, missing luggage, waiting
+      since Monday, and dinner plus a concert yesterday evening.
+  - id: sequence-order
+    instruction: Dinner is presented before the concert.
+  - id: understandable-email
+    instruction: The supplied facts form an understandable email.
+  - id: experience-form
+    instruction: Unspecified Trondheim experience is expressed naturally with presens perfektum.
+  - id: dated-event-form
+    instruction: Arrival yesterday is expressed naturally with preteritum.
+  - id: result-form
+    instruction: Expresses that the lost luggage is still missing. Accept presens perfektum or a natural present-state expression such as «Bagasjen er fortsatt borte».
+  - id: duration-form
+    instruction: Expresses that waiting began Monday and is continuing now. Accept presens perfektum or a natural construction such as «Jeg begynte å vente på svar mandag og venter fortsatt».
+  - id: sequence-form
+    instruction: Yesterday evening's completed sequence is expressed naturally with preteritum.
+  - id: experience-form-observation
+    instruction: 'Observation only: note the form used for Trondheim experience.'
+  - id: dated-event-form-observation
+    instruction: 'Observation only: note the form used for arrival.'
+  - id: result-form-observation
+    instruction: 'Observation only: note the form used for the missing luggage.'
+  - id: duration-form-observation
+    instruction: 'Observation only: note the form used for waiting.'
+  - id: sequence-form-observation
+    instruction: 'Observation only: note the form used for the evening sequence.'
+- handle: review_completed_past_time_choice
+  op: recall_fill
+  objective: obj-preterite-vs-present-perfect-01
+  bloom: apply
+  prompt_md: Fyll inn verbformen i rapporten.
+  explanation_md: «For ti år siden» viser til en avsluttet periode, så presens perfektum passer ikke her.
+  derived_from:
+  - section_id: specific-past-events
+  segments:
+  - text_md: 'For ti år siden '
+  - blank_id: residence-dated-past
+    options:
+    - har bodd
+    - bodde
+    answer_index: 1
+  - text_md: ' hun i Oslo.'
+  audio_target: For ti år siden bodde hun i Oslo.
+- handle: review_experience_or_occasion
+  op: recall_fill
+  objective: obj-preterite-vs-present-perfect-01
+  bloom: apply
+  prompt_md: Fyll inn riktig verbform i svaret.
+  explanation_md: «Før» spør om erfaring fram til nå, ikke om en bestemt avsluttet anledning.
+  derived_from:
+  - section_id: experiences-before-now
+  segments:
+  - text_md: 'Jonas: Har du noen gang vært i Tromsø? Leila: Ja, jeg '
+  - blank_id: tromso-experience
+    options:
+    - besøkte
+    - har besøkt
+    answer_index: 1
+  - text_md: ' Tromsø før.'
+  audio_target: 'Jonas: Har du noen gang vært i Tromsø? Leila: Ja, jeg har besøkt Tromsø før.'
+- handle: review_present_result_choice
+  op: recall_fill
+  objective: obj-preterite-vs-present-perfect-01
+  bloom: apply
+  prompt_md: Fyll inn verbformen som forklarer hvorfor personen ikke trenger å se filmen igjen.
+  explanation_md: Det tidligere filmvalget forklarer behovet nå. Preteritum forteller bare om noe som skjedde før.
+  derived_from:
+  - section_id: results-that-matter-now
+  segments:
+  - text_md: 'Jeg trenger ikke å se filmen igjen, for jeg '
+  - blank_id: film-result
+    options:
+    - har sett
+    - så
+    answer_index: 0
+  - text_md: ' den allerede.'
+  audio_target: Jeg trenger ikke å se filmen igjen, for jeg har sett den allerede.
+- handle: review_unfinished_period_viewpoint
+  op: recall_fill
+  objective: obj-preterite-vs-present-perfect-01
+  bloom: apply
+  prompt_md: Fullfør statusen.
+  explanation_md: Uka pågår fortsatt, så presens perfektum oppsummerer lesingen fram til nå. Preteritum ville framstilt lesingen som avsluttet.
+  derived_from:
+  - section_id: finished-and-unfinished-periods
+  segments:
+  - text_md: 'Uka er ikke over ennå. Jeg '
+  - blank_id: today-summary
+    options:
+    - har lest
+    - leste
+    answer_index: 0
+  - text_md: ' to bøker allerede.'
+  audio_target: Uka er ikke over ennå. Jeg har lest to bøker allerede.
+- handle: review_duration_continuation
+  op: recall_fill
+  objective: obj-preterite-vs-present-perfect-01
+  bloom: apply
+  prompt_md: Fullfør profilen. Setningen må vise at perioden i Bergen er avsluttet.
+  explanation_md: Flyttingen til Oslo avsluttet perioden i Bergen, så preteritum passer; presens perfektum
+    ville knyttet perioden til nå.
+  derived_from:
+  - section_id: duration-still-true-or-finished
+  segments:
+  - text_md: 'Mina flyttet fra Bergen til Oslo i 2022. Hun '
+  - blank_id: finished-residence
+    options:
+    - har bodd
+    - bodde
+    answer_index: 1
+  - text_md: ' i Bergen i fem år før flyttingen.'
+  audio_target: Mina flyttet fra Bergen til Oslo i 2022. Hun bodde i Bergen i fem år før flyttingen.
+- handle: review_narrative_sequence
+  op: recall_fill
+  objective: obj-preterite-vs-present-perfect-01
+  bloom: apply
+  prompt_md: Fyll inn verbformen i fortellingen.
+  explanation_md: Setningen fortsetter en avsluttet hendelsesrekke fra i går kveld. Derfor passer preteritum.
+  derived_from:
+  - section_id: telling-a-sequence-of-events
+  segments:
+  - text_md: 'I går kveld spiste vi middag. Etterpå '
+  - blank_id: journey-home
+    options:
+    - har gått
+    - gikk
+    answer_index: 1
+  - text_md: ' vi hjem.'
+  audio_target: I går kveld spiste vi middag. Etterpå gikk vi hjem.

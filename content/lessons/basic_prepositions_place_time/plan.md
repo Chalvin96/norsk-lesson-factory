@@ -46,7 +46,7 @@ success_criteria:
 exclusions:
 - open speaking assessment
 - learner-specific scoring
-approved_source_hash: 8e1a08a5c8d89c4cfad8f2de58cbb23ccaeab59a9339a9cf0a15e9364972375b
+approved_source_hash: 4ccdbd2a74a988b3a5a749cc0415b52a0ba2821f2e34a5dfd9fad1d40d0d87a6
 ---
 
 # Plan — Basic Prepositions for Place and Time

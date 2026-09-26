@@ -2,75 +2,82 @@
   op: choose
   objective: obj-imperative-01
   bloom: understand
-  prompt_md: Identify which lines directly instruct Sara and what actions she should
-    perform.
+  prompt_md: "Choose the lines that tell Sara what to do."
   derived_from:
   - section_id: imperative-meaning
-  stem_md: 'Mina says: 1. Du kommer inn. 2. Ta denne esken! 3. Sett glassene her!
-    Choose the correct interpretation.'
+  stem_md: "Mina says: 1. Sara venter ved døra. 2. Hent lyktene fra hylla. 3. Plasser dem ved vinduet."
   options:
   - id: instruction-one-only
-    text: 'Only line 1 is an instruction: come inside. Lines 2 and 3 describe actions.'
+    text: 'Only line 1 is an instruction: wait by the door. Lines 2 and 3 describe
+      actions.'
     correct: false
-    why: Lines 2 and 3 begin with imperative verbs and directly instruct the listener.
+    why: Lines 2 and 3 directly tell Sara to fetch the lanterns and place them
+      by the window.
   - id: instructions-one-two
-    text: 'Lines 1 and 2 are instructions: come inside, then take this box. Line 3
-      is a statement.'
+    text: 'Lines 1 and 2 are instructions: wait by the door, then fetch the lanterns.
+      Line 3 is a statement.'
     correct: false
-    why: Du kommer inn is a statement, while Sett glassene her! is an instruction.
+    why: «Sara venter ved døra» is a statement, while «Plasser dem ved vinduet»
+      is also an instruction.
   - id: instructions-two-three
-    text: 'Lines 2 and 3 are instructions: take this box, then put the glasses here.
-      Line 1 is a statement.'
+    text: 'Lines 2 and 3 are instructions: fetch the lanterns, then place them by
+      the window. Line 1 is a statement.'
     correct: true
-    why: The imperative verbs Ta and Sett directly tell Sara what to do.
+    why: «Hent» and «Plasser» directly tell Sara what to do; line 1 describes
+      her position.
 - handle: form_regular_imperatives_for_room_setup
   op: recall_fill
   objective: obj-imperative-01
   bloom: apply
-  prompt_md: Complete each room-setup instruction with the imperative of the verb
-    in parentheses.
-  explanation_md: "The imperative addresses the listener directly and normally omits the subject. Regular infinitives in -e usually drop -e, while frequent short and irregular verbs must be learned as whole forms."
+  prompt_md: "Complete the instructions with the imperative form of the verb in brackets."
+  explanation_md: Imperativ retter seg direkte til den som lytter, og subjektet
+    står vanligvis ikke med. Verb på -e mister som regel -e; vanlige korte og
+    uregelrette verb må læres som egne former.
   derived_from:
   - section_id: remove-unstressed-e
-  audio_target: "Flytt bordet! Finn serviettene! Lukk døra! Legg glassene på bordet! Kom hit!"
+  audio_target: Flytt bordet! Finn serviettene! Lukk døra! Legg duken på bordet!
+    Kom hit!
   segments:
-  - text_md: 'Item 1: '
+  - text_md: 'Item 1:'
   - blank_id: move-table
     options:
-    - Finn
     - Flytt
-    answer_index: 1
-  - text_md: ' bordet! (å flytte) 2. '
+    - Flytte
+    answer_index: 0
+  - text_md: ' bordet! (å flytte)'
+  - text_md: 'Item 2:'
   - blank_id: find-objects
     options:
     - Finn
-    - Flytt
+    - Finne
     answer_index: 0
-  - text_md: ' serviettene! (å finne) 3. '
+  - text_md: ' serviettene! (å finne)'
+  - text_md: 'Item 3:'
   - blank_id: close-door
     options:
-    - Legg
+    - Lukke
     - Lukk
     answer_index: 1
-  - text_md: ' døra! (å lukke) 4. '
-  - blank_id: place-glasses
+  - text_md: ' døra! (å lukke)'
+  - text_md: 'Item 4:'
+  - blank_id: lay-tablecloth
     options:
+    - Legge
     - Legg
-    - Lukk
-    answer_index: 0
-  - text_md: ' glassene på bordet! (å legge) 5. '
+    answer_index: 1
+  - text_md: ' duken på bordet! (å legge)'
+  - text_md: 'Item 5:'
   - blank_id: come-here
     options:
-    - Finn
     - Kom
-    answer_index: 1
+    - Komme
+    answer_index: 0
   - text_md: ' hit! (å komme)'
 - handle: distinguish_present_and_imperative_forms
   op: categorize
   objective: obj-imperative-01
   bloom: analyze
-  prompt_md: Classify each line by whether the verb describes an action or directly
-    tells someone to perform it.
+  prompt_md: "Sort the lines by whether the verb describes an action or gives an instruction."
   derived_from:
   - section_id: remove-unstressed-e
   buckets:
@@ -83,128 +90,138 @@
     text: Sara venter her.
     bucket_id: present-description
   - item_id: wait-here
-    text: Vent her!
+    text: Vent her.
     bucket_id: direct-instruction
   - item_id: jonas-comes
     text: Jonas kommer inn.
     bucket_id: present-description
   - item_id: come-inside
-    text: Kom inn!
+    text: Kom inn.
     bucket_id: direct-instruction
   - item_id: mina-moves
     text: Mina flytter bordet.
     bucket_id: present-description
   - item_id: move-table
-    text: Flytt bordet, Mina!
+    text: Flytt bordet, Mina.
     bucket_id: direct-instruction
 - handle: choose_unchanged_common_imperatives
   op: recall_fill
   objective: obj-imperative-01
   bloom: apply
-  prompt_md: Complete each everyday direction with the imperative of the verb in parentheses.
-    Keep unchanged verbs complete.
+  prompt_md: "Complete the instructions with the imperative form of the verb in brackets."
   derived_from:
   - section_id: unchanged-imperatives
-  audio_target: "Gå inn! Ta denne esken! Se på bildet! Stå her! Bli her!"
+  audio_target: Gå inn! Ta denne esken! Se på bildet! Stå her! Bli her!
   segments:
-  - text_md: 'Item 1: '
+  - text_md: 'Item 1:'
   - blank_id: go-inside
     options:
     - Gå
-    - Stå
+    - Går
     answer_index: 0
-  - text_md: ' inn! (å gå) 2. '
+  - text_md: ' inn! (å gå)'
+  - text_md: 'Item 2:'
   - blank_id: take-box
     options:
-    - Bli
     - Ta
-    answer_index: 1
-  - text_md: ' denne esken! (å ta) 3. '
+    - Tar
+    answer_index: 0
+  - text_md: ' denne esken! (å ta)'
+  - text_md: 'Item 3:'
   - blank_id: look-picture
     options:
+    - Ser
     - Se
-    - S
-    answer_index: 0
-  - text_md: ' på bildet! (å se) 4. '
+    answer_index: 1
+  - text_md: ' på bildet! (å se)'
+  - text_md: 'Item 4:'
   - blank_id: stand-here
     options:
-    - Bli
+    - Står
     - Stå
     answer_index: 1
-  - text_md: ' her! (å stå) 5. '
+  - text_md: ' her! (å stå)'
+  - text_md: 'Item 5:'
   - blank_id: stay-here
     options:
     - Bli
-    - Stå
+    - Blir
     answer_index: 0
   - text_md: ' her! (å bli)'
 - handle: retrieve_frequent_imperative_forms
   op: recall_fill
   objective: obj-imperative-01
   bloom: apply
-  prompt_md: Complete each instruction with the imperative of the verb in parentheses.
+  prompt_md: "Complete the instructions with the imperative form of the verb in brackets."
   derived_from:
   - section_id: frequent-forms-boundaries
-  audio_target: "Vær forsiktig! Gjør dette først! Sett koppen på bordet! Sitt på stolen! Åpne døra!"
+  audio_target: Vær forsiktig! Gjør dette først! Sett koppen på bordet! Sitt på
+    stolen! Åpne døra!
   segments:
-  - text_md: 'Item 1: '
+  - text_md: 'Item 1:'
   - blank_id: be-careful
     options:
-    - Gjør
     - Vær
-    answer_index: 1
-  - text_md: ' forsiktig! (å være) 2. '
+    - Være
+    answer_index: 0
+  - text_md: ' forsiktig! (å være)'
+  - text_md: 'Item 2:'
   - blank_id: do-first
     options:
     - Gjør
-    - Vær
+    - Gjøre
     answer_index: 0
-  - text_md: ' dette først! (å gjøre) 3. '
+  - text_md: ' dette først! (å gjøre)'
+  - text_md: 'Item 3:'
   - blank_id: put-cup
     options:
-    - Sitt
+    - Sette
     - Sett
     answer_index: 1
-  - text_md: ' koppen på bordet! (å sette) 4. '
+  - text_md: ' koppen på bordet! (å sette)'
+  - text_md: 'Item 4:'
   - blank_id: sit-chair
     options:
     - Sitt
-    - Sett
+    - Sitte
     answer_index: 0
-  - text_md: ' på stolen! (å sitte) 5. '
+  - text_md: ' på stolen! (å sitte)'
+  - text_md: 'Item 5:'
   - blank_id: open-door
     options:
-    - Vær
     - Åpne
-    answer_index: 1
+    - Åpner
+    answer_index: 0
   - text_md: ' døra! (å åpne)'
 - handle: understand_complete_everyday_instructions
   op: choose
   objective: obj-imperative-01
   bloom: understand
-  prompt_md: Determine the action, object, and destination expressed by the two instructions.
+  prompt_md: "Choose the meaning that shows what Sara should fetch and where she should put it."
   derived_from:
   - section_id: useful-instructions
-  stem_md: 'Item 1: Ta glassene! 2. Sett glassene her! Choose the correct interpretation.'
+  stem_md: "The lights are in a box. Mina says to Sara: «Hent lysene fra esken og plasser dem midt på bordet!»"
   options:
-  - id: take-then-put
-    text: First take the glasses. Then put the glasses here.
-    correct: true
-    why: Ta means take, while Sett means put and her supplies the destination.
-  - id: take-twice
-    text: Both instructions tell the listener to take the glasses.
-    correct: false
-    why: The second instruction uses Sett and specifies where to put the glasses.
   - id: put-then-take
-    text: First put the glasses here. Then take the glasses.
+    text: First place the candles in the middle of the table. Then fetch them
+      from the box.
     correct: false
-    why: This reverses the actions expressed by Ta and Sett.
+    why: This reverses the order of the two instructions.
+  - id: take-then-put
+    text: First fetch the candles from the box. Then place them in the middle of
+      the table.
+    correct: true
+    why: The first action retrieves the candles; the second gives their
+      destination.
+  - id: take-twice
+    text: Both instructions tell the listener to fetch the candles from the box.
+    correct: false
+    why: The second instruction tells Sara where to place the candles.
 - handle: build_two_step_instructions
   op: build
   objective: obj-imperative-01
   bloom: apply
-  prompt_md: Build a sensible two-step party-setup instruction. Move the chair, then
-    open the door. Join the actions with og.
+  prompt_md: "A guest needs to move the chair and then open the door. Put together one instruction with «og»."
   derived_from:
   - section_id: useful-instructions
   tokens:
@@ -228,25 +245,24 @@
   op: find_fix
   objective: obj-imperative-01
   bloom: analyze
-  prompt_md: 'Select the single incorrect verb form in this instruction. The feedback explains the natural command form.'
+  prompt_md: "Choose the word that needs to change to make this a natural Norwegian instruction."
   derived_from:
   - section_id: common-imperative-errors
   tokens:
-  - token_id: incorrect-verb
+  - token_id: verb-form
     text: Setter
   - token_id: object
     text: glasset
   - token_id: location
     text: her!
-  error_token_id: incorrect-verb
-  feedback: Replace Setter with Sett. Sett glasset her! preserves the intended meaning
-    while removing the present-tense ending.
+  error_token_id: verb-form
+  feedback: Replace Setter with Sett. Sett glasset her! preserves the intended
+    meaning while removing the present-tense ending.
 - handle: transfer_imperatives_to_kitchen_preparation
   op: build
   objective: obj-imperative-01
   bloom: apply
-  prompt_md: Build a coherent kitchen-preparation sequence. Open the cupboard, take
-    the large plates, and put them on the table.
+  prompt_md: "Before the guests arrive, the cupboard must be opened, the plates taken out, and then put on the table. Put together one instruction."
   derived_from:
   - section_id: kitchen-transfer
   tokens:
@@ -266,7 +282,7 @@
     text: sett
   - token_id: them
     text: dem
-  - token_id: 'true'
+  - token_id: preposition
     text: på
   - token_id: table
     text: bordet!
@@ -282,27 +298,24 @@
   - and
   - put
   - them
-  - 'true'
+  - preposition
   - table
 - handle: final_imperative_retrieval
   op: write
   objective: obj-imperative-01
   bloom: apply
-  prompt_md: Write exactly three short Norwegian instructions for a fresh room-preparation
-    situation. Tell a helper to move an object, look at something, and put something
-    in a particular place. Use correctly formed imperative verbs without present-tense
-    -r endings.
+  prompt_md: "Write three short instructions in Norwegian for someone setting up a room. Tell the person to move something, look at something, and put something in a certain place."
   derived_from:
   - section_id: short-review
-  response_language: 'no'
-  judge_prompt: Check that the response contains exactly three clear room-preparation
-    instructions in natural Norwegian. Report direct evidence for every criterion,
-    accepting natural choices of familiar objects and locations when each required
-    action is explicit.
+  response_language: "no"
+  judge_prompt: Check that the response contains exactly three clear
+    room-preparation instructions in natural Norwegian. Report direct evidence
+    for every criterion, accepting natural choices of familiar objects and
+    locations when each required action is explicit.
   criteria:
   - id: clear-actions
-    instruction: Each of the three lines communicates a clear instruction with a correctly
-      formed imperative verb.
+    instruction: The three instructions communicate clear actions with correctly
+      formed imperative verbs.
   - id: no-present-endings
     instruction: Imperative verbs have no unnecessary present-tense -r endings.
   - id: move-object
@@ -310,5 +323,5 @@
   - id: look-at-something
     instruction: One instruction tells the helper to look at something.
   - id: put-in-place
-    instruction: One instruction tells the helper to put something in a particular
-      place.
+    instruction: One instruction tells the helper to put something in a
+      particular place.

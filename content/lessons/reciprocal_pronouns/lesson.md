@@ -422,3 +422,15 @@ The situation has changed, but the grammar has not. A plural group performs acti
 Without looking back, recall what **hverandre** means and when it is appropriate. Then complete a short written review based on friends planning a weekend trip.
 
 {{exercise: retrieve_and_transfer_hverandre}}
+
+## Repetisjon {#repetisjon role=recap objectives=obj-reciprocal-pronouns-01}
+
+{{exercise: review_notice_shared_action}}
+
+{{exercise: review_complete_direct_reciprocal_object}}
+
+{{exercise: review_preposition_with_reciprocal}}
+
+{{exercise: review_joint_or_reciprocal}}
+
+{{exercise: review_combine_two_directions}}

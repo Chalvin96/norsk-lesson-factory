@@ -477,3 +477,21 @@ Notice the transfer from the library context. The vocabulary has changed, but th
 ## Short retrieval and review {#short-retrieval-review role=recap objectives=obj-passive-bli-and-s-01,obj-passive-bli-and-s-02}
 
 {{exercise: retrieve_bli_and_s_passive}}
+
+## Repetisjon {#repetisjon role=recap objectives=obj-passive-bli-and-s-01,obj-passive-bli-and-s-02}
+
+{{exercise: discriminate_passive_response}}
+
+{{exercise: review_form_s_apnes}}
+
+{{exercise: review_form_bli_future}}
+
+{{exercise: review_form_bli_past}}
+
+{{exercise: review_choose_routine_s}}
+
+{{exercise: review_choose_event_bli}}
+
+{{exercise: review_omit_irrelevant_agent}}
+
+{{exercise: review_keep_relevant_agent}}

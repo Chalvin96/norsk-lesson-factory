@@ -422,3 +422,17 @@ Without looking back, complete two short pairs from new contexts:
 Your review response should show the core sequence: use **bli med** for entering or accepting participation, and **være med** for existing participation or inclusion.
 
 {{exercise: final_retrieval_pairs}}
+
+## Repetisjon {#repetisjon role=recap objectives=obj-bli-med-or-vaere-med-01}
+
+{{exercise: repair_mixed_expression}}
+
+{{exercise: review_controlled_bli_med_viewpoint}}
+
+{{exercise: review_second_participation_check}}
+
+{{exercise: review_contrast_before_after}}
+
+{{exercise: review_viewpoint_overlap}}
+
+{{exercise: review_cabin_dual_viewpoint}}

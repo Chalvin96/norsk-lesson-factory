@@ -42,7 +42,7 @@ success_criteria:
 exclusions:
 - open speaking assessment
 - learner-specific scoring
-approved_source_hash: 23cc34c3f63fc75844699274a8771cbe386bfff445932e2bcb8b8e50e3b4c87f
+approved_source_hash: 2a745323e2889abb2043b0b852734cf127dceffe176db2d2e3131a849f57eec1
 ---
 
 # Plan — Put ikke in basic sentences

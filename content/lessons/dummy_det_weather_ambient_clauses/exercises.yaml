@@ -2,124 +2,112 @@
   op: choose
   objective: obj-dummy-det-weather-ambient-clauses-01
   bloom: understand
-  prompt_md: Choose the interpretation that correctly covers Mina's weather and ambient
-    statements in the café call. What does repeated «det» do, and what conditions
-    do the statements report?
+  prompt_md: "Choose the best explanation."
   derived_from:
   - section_id: a-change-of-plans
-  stem_md: Which interpretation is correct?
+  stem_md: 'Mina: «Det regner, og det blåser ganske mye.» Mina: «Det er kaldt, og det begynner å bli mørkt.»'
   options:
-  - id: named-object
-    text: In each sentence, «det» names the weather or another object that is raining,
-      windy, cold, dark, warm, or pleasant.
+  - id: named-weather
+    text: «Det» refers to a particular thing called været.
     correct: false
-    why: In these statements, «det» does not refer to a named object.
-  - id: limited-det
-    text: Only «det regner» and «det blåser ganske mye» use fixed «det». In the other
-      sentences, «det» refers to a particular cold, dark, warm, or pleasant thing.
+    why: No particular thing is being described; the sentences report weather and surrounding conditions.
+  - id: verb-only
+    text: «Det» is fixed only before regner and blåser.
     correct: false
-    why: The ambient sentences with «det er» and «det begynner å bli» also use fixed
-      «det» without a named semantic subject.
-  - id: fixed-ambient
-    text: «Det regner», «det blåser ganske mye», «det er kaldt», «det begynner å bli
-      mørkt», and «det er varmt og hyggelig der inne» all use fixed «det» as the grammatical
-      subject. «Det» does not name an object.
+    why: The clauses with er and blir also describe conditions without a named semantic subject.
+  - id: fixed-subject
+    text: «Det» fills the subject position without naming a particular thing.
     correct: true
-    why: Norwegian uses fixed «det» when no person or thing is the semantic subject;
-      the sentences report the listed weather and ambient conditions.
+    why: Norwegian uses fixed «det» in weather and ambient clauses that have no semantic subject.
+  explanation_md: 'Mina: «Det regner, og det blåser ganske mye.» Mina: «Det er kaldt, og det begynner å bli mørkt.»'
 - handle: complete_weather_verb_reports
   op: recall_fill
   objective: obj-dummy-det-weather-ambient-clauses-01
   bloom: apply
-  prompt_md: Complete the three Norwegian reports. The meanings are rain in Bergen
-    today, snow in Oslo today, and wind by the sea today, in that order. Select the
-    full weather expression; keep «det» and do not put «er» before the weather verb.
-  explanation_md: Weather and ambient clauses use fixed «det». Weather verbs are direct
-    («det regner»), while adjective conditions use neuter singular after «er/blir»
-    («det er varmt», «det blir mørkt»).
+  prompt_md: "Complete the weather reports."
+  explanation_md: Værverbene regner, snør og blåser står direkte etter det faste «det». Vi setter ikke inn «er».
   derived_from:
   - section_id: weather-verbs-with-det
-  audio_target: Det regner i Bergen i dag. Det snør i Oslo i dag. Det blåser ved sjøen
-    i dag.
+  stem_md: "Weather report: Bergen: rain; Oslo: snow; the coast: wind."
+  audio_target: 'I Bergen: Det regner. I Oslo: Det snør. Ved kysten: Det blåser.'
   segments:
-  - text_md: 'I Bergen i dag: '
+  - text_md: 'I Bergen:'
   - blank_id: bergen-rain
     options:
-    - det er regner
-    - det regner
-    - regner
-    answer_index: 1
-  - text_md: '. I Oslo i dag: '
+    - Det regner
+    - Det er regner
+    - Regner
+    answer_index: 0
+  - text_md: '. I Oslo:'
   - blank_id: oslo-snow
     options:
-    - det er blåser
-    - snør
-    - det snør
+    - Snør
+    - Det er snør
+    - Det snør
     answer_index: 2
-  - text_md: '. Ved sjøen i dag: '
-  - blank_id: sea-wind
+  - text_md: '. Ved kysten:'
+  - blank_id: coast-wind
     options:
-    - det blåser
-    - blåser
-    - det er blåser
-    answer_index: 0
+    - Det er blåser
+    - Det blåser
+    - Blåser
+    answer_index: 1
   - text_md: .
 - handle: distinguish_named_subject_from_ambient_det
   op: categorize
   objective: obj-dummy-det-weather-ambient-clauses-01
   bloom: analyze
-  prompt_md: 'Classify each Norwegian sentence by what it describes: a named thing
-    as subject, or a general ambient condition with fixed «det». Judge only whether
-    the sentence has a named semantic subject; adjective agreement is not the focus.'
+  prompt_md: "Sort the sentences by what they describe."
   derived_from:
   - section_id: named-subject-and-ambient-det
+  stem_md: Kaffen står på bordet. Rommet har ingen lamper. Ovnen er slått på. Ute er lufttemperaturen lav, men inne er temperaturen behagelig.
   buckets:
   - bucket_id: named-subject
-    label: 'Named subject: a particular thing is described.'
+    label: A named thing
   - bucket_id: ambient-det
-    label: 'Ambient condition: no named semantic subject; fixed «det» is used.'
+    label: The general surroundings
   items:
   - item_id: coffee-named
-    text: Kaffen er kald. — The coffee is cold.
+    text: Kaffen er kald.
     bucket_id: named-subject
-  - item_id: weather-cold
-    text: Det er kaldt. — It’s cold.
+  - item_id: outdoor-cold
+    text: Det er kaldt ute.
     bucket_id: ambient-det
   - item_id: room-named
-    text: Rommet er mørkt. — The room is dark.
+    text: Rommet er mørkt.
     bucket_id: named-subject
   - item_id: ambient-dark
-    text: Det er mørkt. — It’s dark.
+    text: Det er mørkt.
     bucket_id: ambient-det
   - item_id: oven-named
-    text: Ovnen er varm. — The oven is hot.
+    text: Ovnen er varm.
     bucket_id: named-subject
-  - item_id: ambient-warm
-    text: Det er varmt. — It’s warm.
+  - item_id: indoor-warm
+    text: Det er varmt inne.
     bucket_id: ambient-det
 - handle: build_ambient_condition_statements
   op: build
   objective: obj-dummy-det-weather-ambient-clauses-01
   bloom: apply
-  prompt_md: Build the complete Norwegian sentence meaning “It is warm and pleasant
-    inside.” Use every supplied token exactly once.
+  prompt_md: "Build a complete reply. Mina wants to say that the temperature is comfortable and the mood is pleasant."
   derived_from:
   - section_id: named-subject-and-ambient-det
+  stem_md: 'Jonas spør: «Hvordan er det inne på kafeen?»'
   tokens:
   - token_id: tok-2
     text: er
-  - token_id: tok-3
-    text: varmt
-  - token_id: tok-4
-    text: og
-  - token_id: tok-5
-    text: hyggelig
   - token_id: tok-6
     text: der
-  - token_id: tok-7
-    text: inne.
+  - token_id: tok-4
+    text: og
   - token_id: tok-1
     text: Det
+  - token_id: tok-7
+    text: inne.
+  - token_id: tok-3
+    text: varmt
+  - token_id: tok-5
+    text: hyggelig
   answer_order:
   - tok-1
   - tok-2
@@ -128,91 +116,70 @@
   - tok-5
   - tok-6
   - tok-7
+  explanation_md: 'Fast «det» er subjektet, og stedsordet «der» står foran «inne».'
 - handle: choose_current_or_changing_condition
-  op: recall_fill
+  op: choose
   objective: obj-dummy-det-weather-ambient-clauses-01
-  bloom: apply
-  prompt_md: 'Complete two Norwegian observations: it is light outside right now,
-    and it is getting dark this evening. Use «er» for the current condition and «blir»
-    for the developing condition. Keep fixed «det» in both statements.'
+  bloom: analyze
+  prompt_md: "Choose the message that fits both observations."
+  explanation_md: «Er» beskriver en tilstand nå, mens «blir» beskriver en forandring.
   derived_from:
   - section_id: reporting-a-change-with-blir
-  audio_target: Det er lyst ute nå. Det blir mørkt i kveld.
-  segments:
-  - text_md: 'Current condition now: '
-  - blank_id: current-condition
-    options:
-    - Det er lyst ute nå
-    - Det er mørkt ute nå
-    - Det blir mørkt ute nå
-    - Lyst ute nå
-    answer_index: 0
-  - text_md: '. Developing condition this evening: '
-  - blank_id: changing-condition
-    options:
-    - Det blir kaldt i kveld
-    - Det blir mørkt i kveld
-    - Det er mørkt i kveld
-    - Blir mørkt i kveld
-    answer_index: 1
-  - text_md: .
+  stem_md: 'Kl. 15: Det er lyst ute. Kl. 17: Det begynner å bli mørkt.'
+  options:
+  - id: two-current
+    text: Det er lyst klokka 15. Det er mørkt klokka 17.
+    correct: false
+    why: The second sentence presents darkness as a state rather than a change in progress.
+  - id: two-changing
+    text: Det blir lyst klokka 15. Det blir mørkt klokka 17.
+    correct: false
+    why: The first observation says it is already light, not that it is becoming light.
+  - id: reversed-change
+    text: Det blir mørkt klokka 15. Det er lyst klokka 17.
+    correct: false
+    why: This reverses the supplied observations.
+  - id: current-then-change
+    text: Det er lyst klokka 15. Det blir mørkt klokka 17.
+    correct: true
+    why: The first sentence reports the current light; the second reports increasing darkness.
 - handle: respond_to_local_weather_questions
   op: write
   objective: obj-dummy-det-weather-ambient-clauses-01
   bloom: apply
-  prompt_md: Answer these three questions in Norwegian. Write one complete weather
-    or ambient statement for each. Include the requested place or time information,
-    and use rain for the first answer, cold for the second, and wind for the third.
-    Include Bergen and i dag in the first answer, hytta and om morgenen in the second,
-    and sjøen and i dag in the third. 1. «Hvordan er været i Bergen i dag?» — What
-    is the weather like in Bergen today? 2. «Hvordan er det på hytta om morgenen?»
-    — What is it like at the cabin in the morning? 3. «Hvordan er det ved sjøen i
-    dag?» — What is it like by the sea today?
+  prompt_md: "Lea writes: «Hei! Hvordan er været i Bergen i dag? Kan vi spise ute?» Notes: rain, low temperature, outdoor seating closed. Reply to Lea so she can decide where to eat. Write the weather and condition details in a natural way."
   derived_from:
   - section_id: adding-place-and-time
-  response_language: 'no'
+  response_language: "no"
   min_words: 12
-  max_words: 40
-  judge_prompt: Check the three answers separately and report evidence for every required
-    weather, place, time, and fixed-«det» criterion. Accept natural Bokmål variants
-    when the requested numbered answer remains clear.
+  max_words: 30
+  judge_prompt: "Judge only the visible reply task using criteria reply-to-lea, fixed-det, supplied-facts."
   criteria:
-  - id: three-complete-answers
-    instruction: Gives one complete Norwegian weather or ambient statement for each
-      of the three questions.
-  - id: fixed-det-each-answer
-    instruction: Uses fixed «det» as the grammatical subject in every statement instead
-      of omitting it.
-  - id: requested-settings
-    instruction: Includes Bergen and i dag in the first answer, hytta and om morgenen
-      in the second, and sjøen and i dag in the third.
-  - id: first-rain-answer
-    instruction: Makes answer 1 a complete rain statement about Bergen i dag with
-      fixed «det».
-  - id: second-cold-answer
-    instruction: Makes answer 2 a complete cold ambient statement about hytta om morgenen
-      with fixed «det».
-  - id: third-wind-answer
-    instruction: Makes answer 3 a complete wind statement about sjøen i dag with fixed
-      «det».
+  - id: reply-to-lea
+    instruction: Writes a coherent Norwegian reply to Lea that helps her decide where to eat.
+  - id: fixed-det
+    instruction: Weather and ambient clauses in the reply use fixed «det».
+  - id: supplied-facts
+    instruction: 'Reports all three facts: it is raining, it is cold, and the café terrace is closed.'
 - handle: restore_det_in_minas_updates
   op: find_fix
   objective: obj-dummy-det-weather-ambient-clauses-01
   bloom: analyze
-  prompt_md: Select the one token that is wrong/needs changing.
+  prompt_md: "Choose the word that needs a word before it."
   derived_from:
   - section_id: returning-to-mina-and-jonas
+  stem_md: 'Jonas: «Regner det fortsatt? Blåser det også?» Mina: «Ja, regner fortsatt, og det blåser mer enn før.»'
   tokens:
   - token_id: tok-1
     text: Ja,
   - token_id: tok-2
-    text: det
-  - token_id: tok-3
     text: regner
-  - token_id: tok-4
+  - token_id: tok-3
     text: fortsatt,
-  - token_id: tok-5
+  - token_id: tok-4
     text: og
+  - token_id: tok-5
+    text: det
   - token_id: tok-6
     text: blåser
   - token_id: tok-7
@@ -221,82 +188,173 @@
     text: enn
   - token_id: tok-9
     text: før.
-  error_token_id: tok-6
-  feedback: 'The second clause needs fixed «det» before «blåser»: «Ja, det regner
-    fortsatt, og det blåser mer enn før.»'
+  error_token_id: tok-2
+  feedback: 'A weather statement needs fixed «det» when no subject is already present: «Ja, det regner fortsatt, og det blåser mer enn før.» A coordinated verb can share that subject.'
 - handle: repair_incomplete_weather_messages
   op: find_fix
   objective: obj-dummy-det-weather-ambient-clauses-01
   bloom: analyze
-  prompt_md: Select the one token that is wrong/needs changing.
+  prompt_md: "Choose the word that needs a word before it."
   derived_from:
   - section_id: common-mistakes-to-avoid
+  stem_md: "The hiking group asks about the weather on the mountain. Reply: «Snør på fjellet.»"
   tokens:
   - token_id: tok-1
-    text: Regner
+    text: Snør
   - token_id: tok-2
     text: på
   - token_id: tok-3
     text: fjellet.
   error_token_id: tok-1
-  feedback: 'The weather verb needs fixed «det» as its grammatical subject. Add «det»
-    before «regner»: «Det regner på fjellet.»'
+  feedback: 'A complete weather statement needs fixed «det»: «Det snør på fjellet.»'
 - handle: report_conditions_from_the_cabin
   op: write
   objective: obj-dummy-det-weather-ambient-clauses-01
   bloom: apply
-  prompt_md: 'You are at a mountain cabin before deciding whether to go for a walk.
-    Write a short connected report in Norwegian with four complete statements: report
-    snow outside, cold outdoors, warmth inside, and darkness that is increasing. Use
-    fixed «det» in every weather or ambient statement because no particular person
-    or thing is the semantic subject. Use your own natural Bokmål wording and do not
-    copy a lesson sentence verbatim.'
+  prompt_md: "Mina asks if you can go for a walk now. Cabin note: snow and low temperature outside; warm inside; it will be dark soon. Write Mina a message with these details, and say whether you should go now or wait. Use common weather and condition phrases, and describe it getting dark as a change."
   derived_from:
   - section_id: transfer-a-morning-at-the-cabin
-  response_language: 'no'
-  min_words: 12
-  max_words: 40
-  judge_prompt: Check the response against the task and report evidence for each criterion.
-    Accept natural Bokmål variants that express the four requested conditions and
-    use fixed «det» appropriately.
+  response_language: "no"
+  min_words: 15
+  max_words: 35
+  judge_prompt: "Judge only the visible message task using criteria message-to-mina, all-cabin-facts, fixed-det, change-form, recommendation."
   criteria:
-  - id: reports-snow
-    instruction: Reports snow outside with a complete Norwegian weather statement.
-  - id: reports-outdoor-cold
-    instruction: Reports that it is cold outdoors with a complete ambient statement.
-  - id: reports-indoor-warmth
-    instruction: Reports that it is warm inside with a complete ambient statement.
-  - id: reports-increasing-darkness
-    instruction: Reports increasing darkness with a complete statement using the change
-      pattern.
-  - id: fixed-det-all-statements
-    instruction: Uses fixed «det» as the grammatical subject in all four statements.
+  - id: message-to-mina
+    instruction: Writes a coherent Norwegian message to Mina about the proposed walk.
+  - id: all-cabin-facts
+    instruction: 'Reports all four facts: it is snowing outside, it is cold outside, it is warm inside, and the daylight is fading or it is getting dark.'
+  - id: fixed-det
+    instruction: Weather and ambient clauses in the message use fixed «det».
+  - id: change-form
+    instruction: The fading daylight is expressed as a changing condition with «blir».
+  - id: recommendation
+    instruction: Recommends either going now or waiting.
 - handle: retrieve_fixed_det_weather_rule
   op: write
   objective: obj-dummy-det-weather-ambient-clauses-01
   bloom: apply
-  prompt_md: 'Forklar regelen om fast «det» på norsk. Gi deretter tre egne Bokmål-eksempler:
-    ett med et værverb, ett med «det er» for en tilstand i omgivelsene, og ett med
-    «det blir» for en tilstand i omgivelsene som endrer seg. Ikke kopier hele eksempelsetninger
-    fra leksjonen.'
+  prompt_md: "Mina is writing to Jonas from Bergen. Note: rain and low temperature. Write a natural message. Use one sentence about the weather and one sentence about the conditions."
   derived_from:
   - section_id: final-retrieval
-  response_language: 'no'
-  min_words: 20
-  max_words: 65
-  judge_prompt: Check the Norwegian rule explanation and the three original Bokmål
-    examples against every criterion. Accept natural Norwegian wording and do not
-    require sentences from the lesson verbatim.
+  response_language: "no"
+  min_words: 7
+  max_words: 12
+  judge_prompt: "Judge the correction using criteria two-correct-clauses. A valid variant that must pass is «Det regner i Bergen, og det er kaldt ute.» A near-miss that must fail is «Det er regner i Bergen, og det er kaldt.» because the rain clause still has the wrong form «er regner»; the cold clause «det er kaldt» is itself correct."
   criteria:
-  - id: explains-fixed-det-rule
-    instruction: Explains in Norwegian that fixed «det» is used when weather or an
-      ambient condition has no semantic subject.
-  - id: weather-verb-example
-    instruction: Gives one original complete Bokmål sentence with fixed «det» directly
-      followed by regner, snør, or blåser, without «er» before the weather verb.
-  - id: det-er-example
-    instruction: Gives one original complete Bokmål sentence using fixed «det» plus
-      «er» for an ambient condition.
-  - id: det-blir-example
-    instruction: Gives one original complete Bokmål sentence using fixed «det» plus
-      «blir» for a changing ambient condition.
+  - id: two-correct-clauses
+    instruction: The corrected message has a complete rain clause with fixed «det» and no «er», and a complete cold ambient clause with the neuter form «kaldt».
+- handle: review_weather_verb_det
+  op: recall_fill
+  objective: obj-dummy-det-weather-ambient-clauses-01
+  bloom: apply
+  prompt_md: "Complete the reply."
+  explanation_md: Et værverb står direkte etter det faste «det», uten «er».
+  derived_from:
+  - section_id: final-retrieval
+  stem_md: 'A: «Hvordan er været i Tromsø?»'
+  segments:
+  - text_md: 'B:'
+  - blank_id: hail-reply
+    options:
+    - Det er hagler.
+    - Det hagler.
+    - Hagler.
+    answer_index: 1
+  audio_target: 'B: Det hagler.'
+- handle: review_ambient_det_or_named_subject
+  op: choose
+  objective: obj-dummy-det-weather-ambient-clauses-01
+  bloom: analyze
+  prompt_md: "A asks why you are putting on your jacket: «Hvorfor tar du på deg jakken?» Choose the most natural reply."
+  derived_from:
+  - section_id: final-retrieval
+  stem_md: "A asks why you are putting on your jacket: «Hvorfor tar du på deg jakken?»"
+  options:
+  - id: jacket
+    text: Jakken er kald ute.
+    correct: false
+    why: This describes the jacket rather than the outdoor temperature.
+  - id: weather-noun
+    text: Været er kaldt ute.
+    correct: false
+    why: This makes været a named subject instead of using the ordinary ambient expression.
+  - id: ambient
+    text: Det er kjølig ute.
+    correct: true
+    why: This reports the general outdoor temperature without naming a thing.
+- handle: review_ambient_adjective_form
+  op: recall_fill
+  objective: obj-dummy-det-weather-ambient-clauses-01
+  bloom: apply
+  prompt_md: "Complete the reply."
+  explanation_md: Med fast «det» bruker vi intetkjønnsformen «varmt».
+  derived_from:
+  - section_id: final-retrieval
+  stem_md: 'A: «Hvordan er temperaturen inne på kafeen?»'
+  segments:
+  - text_md: 'B: Det er '
+  - blank_id: warm-form
+    options:
+    - varm
+    - varmt
+    - varme
+    answer_index: 1
+  - text_md: ' her.'
+  audio_target: 'B: Det er varmt her.'
+- handle: review_current_or_changing
+  op: choose
+  objective: obj-dummy-det-weather-ambient-clauses-01
+  bloom: analyze
+  prompt_md: "Choose the sentence that fits Jonas's observation."
+  derived_from:
+  - section_id: final-retrieval
+  stem_md: 'Mina: «Det er fortsatt varmt i rommet.» Jonas: «Ja, men varmen forsvinner nå som ovnen er av.»'
+  options:
+  - id: already-dark
+    text: Det er kaldt.
+    correct: false
+    why: «Er» presents cold as an existing state, which conflicts with the remaining warmth.
+  - id: becoming-light
+    text: Det blir varmt.
+    correct: false
+    why: This describes the opposite change.
+  - id: becoming-dark
+    text: Det blir kaldt.
+    correct: true
+    why: «Blir» presents cold as a developing condition.
+- handle: review_det_with_place
+  op: recall_fill
+  objective: obj-dummy-det-weather-ambient-clauses-01
+  bloom: apply
+  prompt_md: "Complete the weather report."
+  explanation_md: Et stedsuttrykk erstatter ikke det grammatiske subjektet «det».
+  derived_from:
+  - section_id: final-retrieval
+  stem_md: 'Kari: «Hvordan er været på Vestlandet i dag?» Ola: «___»'
+  segments:
+  - blank_id: bergen-snow
+    options:
+    - Snør på Vestlandet i dag
+    - Det snør på Vestlandet i dag
+    - Vestlandet snør i dag
+    answer_index: 1
+  - text_md: .
+  audio_target: Det snør på Vestlandet i dag.
+- handle: review_det_in_each_clause
+  op: recall_fill
+  objective: obj-dummy-det-weather-ambient-clauses-01
+  bloom: apply
+  prompt_md: "Complete the second main clause."
+  explanation_md: Hver enkelt værsetning trenger sitt eget faste subjekt «det».
+  derived_from:
+  - section_id: final-retrieval
+  stem_md: 'Kari: «Hvordan er været ved kysten?» Ola: «Det snør. ___»'
+  segments:
+  - text_md: 'Det snør. '
+  - blank_id: wind-clause
+    options:
+    - Det hagler.
+    - Hagler.
+    - Det er hagler.
+    answer_index: 0
+  audio_target: Det snør. Det hagler.

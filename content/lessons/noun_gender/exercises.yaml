@@ -2,9 +2,7 @@
   op: categorize
   objective: obj-noun-gender-01
   bloom: analyze
-  prompt_md: Maja and Jonas are choosing objects in the second-hand shop. Group each
-    complete Norwegian singular object phrase under its indefinite article. Classify
-    the full phrase, not the noun alone.
+  prompt_md: 'Sort the nouns under en, ei, or et.'
   derived_from:
   - section_id: checkpoint-notice-the-article
   buckets:
@@ -16,37 +14,32 @@
     label: et
   items:
   - item_id: shop-chair
-    text: en stol
+    text: stol
     bucket_id: bucket-en
   - item_id: shop-lamp
-    text: ei lampe
+    text: lampe
     bucket_id: bucket-ei
   - item_id: shop-shelf
-    text: ei hylle
+    text: hylle
     bucket_id: bucket-ei
   - item_id: shop-table
-    text: et bord
+    text: bord
     bucket_id: bucket-et
-  - item_id: shop-book
-    text: ei bok
-    bucket_id: bucket-ei
+  - item_id: shop-rug
+    text: teppe
+    bucket_id: bucket-et
   - item_id: shop-picture
-    text: et bilde
+    text: bilde
     bucket_id: bucket-et
 - handle: choose_en_or_ei_for_known_objects
   op: recall_fill
   objective: obj-noun-gender-01
   bloom: remember
-  prompt_md: Maja is making a list of small items for her flat. Fill each blank with
-    the missing indefinite article. Recall each article-noun unit rather than using
-    an English-style default. This exercise uses the traditional three-gender
-    convention, so choose ei for feminine nouns; en is also a valid common-gender
-    Bokmål variant in general.
-  derived_from:
-  - section_id: checkpoint-retrieve-en-and-ei
-  audio_target: "Maja skriver en liste: Jeg trenger en stol. Jeg trenger en nøkkel. Jeg trenger ei lampe. Jeg trenger ei bok. Jeg trenger ei hylle. Jeg trenger ei avis."
+  prompt_md: 'Fill in the articles according to traditional Bokmål with three genders.'
+  audio_target: 'Maja lager en oversikt: Jeg trenger en stol. Jeg trenger en nøkkel. Jeg trenger ei lampe.
+    Jeg trenger ei bok. Jeg trenger ei hylle. Jeg trenger ei avis.'
   segments:
-  - text_md: 'Maja skriver en liste: Jeg trenger '
+  - text_md: 'Maja lager en oversikt: Jeg trenger '
   - blank_id: article-stol
     options:
     - en
@@ -83,18 +76,17 @@
     - ei
     answer_index: 1
   - text_md: ' avis.'
+  explanation_md: "I denne oversikten brukes en med substantivene som følger hankjønnsmønsteret, og ei med substantivene som følger hunkjønnsmønsteret. Mange hunkjønnsord kan også ha en i bokmål."
+  derived_from:
+  - section_id: checkpoint-retrieve-en-and-ei
 - handle: supply_en_ei_et_in_room_descriptions
   op: recall_fill
   objective: obj-noun-gender-01
   bloom: apply
-  prompt_md: Complete this short description of Maja's flat by supplying the missing
-    indefinite article before each familiar noun. Use the connected context, but focus
-    on the gender article. This exercise uses the traditional three-gender convention,
-    so choose ei for feminine nouns; en is also a valid common-gender Bokmål variant
-    in general.
-  derived_from:
-  - section_id: checkpoint-distinguish-all-three-genders
-  audio_target: "På rommet står en stol ved et vindu. Ved siden av stolen står ei lampe. På gulvet ligger et teppe. Ved veggen står ei hylle. På hylla ligger ei bok. Ved siden av boka ligger en nøkkel. Over hylla henger et bilde. Midt i rommet står et bord."
+  prompt_md: 'Fill in the articles according to traditional Bokmål with three genders.'
+  audio_target: På rommet står en stol ved et vindu. Ved siden av stolen står ei lampe. På gulvet ligger
+    et teppe. Ved veggen står ei hylle. På hylla ligger ei bok. Ved siden av boka ligger en nøkkel. Over
+    hylla henger et bilde. Midt i rommet står et bord.
   segments:
   - text_md: 'På rommet står '
   - blank_id: room-chair
@@ -160,139 +152,125 @@
     - et
     answer_index: 2
   - text_md: ' bord.'
+  explanation_md: "Lær hvert substantiv sammen med artikkelen. Her brukes tradisjonelle hunkjønnsformer."
+  derived_from:
+  - section_id: checkpoint-distinguish-all-three-genders
 - handle: correct_gender_errors_on_majas_list
   op: choose
   objective: obj-noun-gender-01
   bloom: analyze
-  prompt_md: 'Maja writes `en hylle` in a Bokmål shopping list. Which statement correctly
-    describes the article choice? Remember that Bokmål permits both common-gender `en`
-    and feminine `ei` for this noun.'
+  prompt_md: 'Maja wrote the shopping list «en stol, ei lampe, en hylle, et bord, ei bok». Choose the correct description of the article in «en hylle».'
+  stimulus:
+  - kind: dialogue
+    turns:
+    - speaker: Maja
+      text_md: '«Handleliste: en stol, ei lampe, en hylle, et bord, ei bok.»'
+  explanation_md: "«Hylle» kan ha tradisjonell hunkjønnsform med ei eller felleskjønnsform med en i bokmål."
   derived_from:
   - section_id: checkpoint-repair-article-mistakes
   options:
-  - id: both-accepted
-    text: Both `en hylle` and `ei hylle` are valid Bokmål forms.
-    correct: true
-    why: Hylle can use common gender with en or feminine gender with ei in Bokmål.
-  - id: feminine-only
-    text: Only `ei hylle` is valid; `en hylle` must be corrected.
-    correct: false
-    why: Common-gender `en hylle` is also an accepted Bokmål form.
   - id: common-only
-    text: Only `en hylle` is valid; `ei hylle` must be corrected.
+    text: Bare «en hylle» er riktig; «ei hylle» må rettes.
     correct: false
-    why: Feminine `ei hylle` is also an accepted Bokmål form.
+    why: Dette utelukker den godkjente tradisjonelle hunkjønnsformen «ei hylle».
+  - id: both-accepted
+    text: Både «en hylle» og «ei hylle» er gyldige bokmålsformer.
+    correct: true
+    why: Bokmål godtar både felleskjønnsformen og den tradisjonelle hunkjønnsformen av «hylle».
+  - id: feminine-only
+    text: Bare «ei hylle» er riktig; «en hylle» må rettes.
+    correct: false
+    why: Dette utelukker den godkjente felleskjønnsformen «en hylle».
 - handle: complete_majas_purchase_summary
   op: recall_fill
   objective: obj-noun-gender-01
   bloom: apply
-  prompt_md: Complete Maja's new message by filling each blank with en, ei, or et.
-    Each target noun appears in a new sentence; carry the known article-noun units
-    into this everyday shopping message. This exercise uses the traditional three-
-    gender convention, so choose ei for feminine nouns; en is also a valid common-
-    gender Bokmål variant in general.
-  derived_from:
-  - section_id: controlled-production
-  audio_target: "Maja sender en melding: I dag kjøpte jeg en stol. Jeg tok også med ei bok. Nå trenger jeg et bord. Jeg fant en nøkkel, men jeg mangler ei hylle."
+  prompt_md: 'Fill in the correct article before each noun.'
+  audio_target: 'Maja sender en melding: I dag kjøpte jeg en stol. Nå trenger jeg ei lampe. Jeg fant et
+    bord, men jeg kjøpte en nøkkel og et teppe.'
   segments:
   - text_md: 'Maja sender en melding: I dag kjøpte jeg '
   - blank_id: summary-chair
     options:
     - en
-    - ei
     - et
     answer_index: 0
-  - text_md: ' stol. Jeg tok også med '
-  - blank_id: summary-book
+  - text_md: ' stol. Nå trenger jeg '
+  - blank_id: summary-lamp
     options:
-    - en
+    - et
+    - ei
+    answer_index: 1
+  - text_md: ' lampe. Jeg fant '
+  - blank_id: summary-table
+    options:
     - ei
     - et
     answer_index: 1
-  - text_md: ' bok. Nå trenger jeg '
-  - blank_id: summary-table
-    options:
-    - en
-    - ei
-    - et
-    answer_index: 2
-  - text_md: ' bord. Jeg fant '
+  - text_md: ' bord, men jeg kjøpte '
   - blank_id: summary-key
     options:
     - en
     - ei
-    - et
     answer_index: 0
-  - text_md: ' nøkkel, men jeg mangler '
-  - blank_id: summary-shelf
+  - text_md: ' nøkkel og '
+  - blank_id: summary-rug
     options:
-    - en
-    - ei
     - et
-    answer_index: 1
-  - text_md: ' hylle.'
+    - en
+    answer_index: 0
+  - text_md: ' teppe.'
+  explanation_md: "Artikkelen følger substantivet: stol og nøkkel har en, lampe har ei, og bord og teppe har et."
+  derived_from:
+  - section_id: controlled-production
 - handle: describe_missing_items_in_the_study_room
   op: write
   objective: obj-noun-gender-01
   bloom: apply
-  prompt_md: 'Jonas is checking a study room. Write three short Norwegian sentences:
-    say whether a chair is present or missing, do the same for a shelf, and do the
-    same for a table. Use complete phrases with the correct indefinite articles for
-    stol, hylle, and bord. You may use either traditional three-gender Bokmål with ei
-    for feminine nouns or consistent common-gender Bokmål with en. Communicate about
-    this study room rather than copying the shop dialogue.'
-  derived_from:
-  - section_id: transfer-to-a-new-situation
+  prompt_md: 'Write a message to a colleague. Say which of the three items—the lamp, rug, and key—are in the room and which two are missing. Use an article and a noun. Use the traditional feminine form of «lampe».'
+  stimulus:
+  - kind: dialogue
+    turns:
+    - speaker: Jonas
+      text_md: «Jeg har sjekket studierommet. Det står ei lampe på pulten, og den virker. Gulvet er bart, og jeg finner ikke det som åpner skapet.»
+    - speaker: Ida
+      text_md: «Takk. Så det står ei lampe på pulten, men det ligger ikke noe teppe på gulvet, og skapet kan ikke låses opp?»
+    - speaker: Jonas
+      text_md: «Ja, det stemmer.»
   response_language: 'no'
   min_words: 12
   max_words: 35
-  judge_prompt: Check the response against the task and report evidence for each criterion.
-    Accept natural Bokmål wording and ordinary word order. This exercise uses the
-    traditional three-gender convention, so prefer en stol, ei hylle, and et bord; also
-    accept consistent common-gender en with feminine nouns as valid Bokmål. Require clear
-    statements about whether each object is present or missing.
+  judge_prompt: "Evaluate the response against study-audience, study-purpose, study-facts, study-articles."
   criteria:
-  - id: study-chair
-    instruction: Uses the correct indefinite article with stol in a complete Norwegian
-      sentence about the study room.
-  - id: study-shelf
-    instruction: Uses the correct indefinite article with hylle in a complete Norwegian
-      sentence about the study room.
-  - id: study-table
-    instruction: Uses the correct indefinite article with bord in a complete Norwegian
-      sentence about the study room.
-  - id: study-status
-    instruction: States whether each of the three objects is present or missing in
-      new Norwegian sentences about the study room.
+  - id: study-audience
+    instruction: Is written as a message that can be sent to a colleague.
+  - id: study-purpose
+    instruction: Reports what is present and missing in the study room.
+  - id: study-facts
+    instruction: Says that the rug and key are missing and the lamp is present.
+  - id: study-articles
+    instruction: Uses the requested traditional article-noun phrases ei lampe, et teppe, and en nøkkel.
+  derived_from:
+  - section_id: transfer-to-a-new-situation
 - handle: retrieve_three_gender_patterns
   op: write
   objective: obj-noun-gender-01
   bloom: apply
-  prompt_md: 'Complete all three parts in Norwegian. First write
-    the article-noun phrases for stol (chair), lampe (lamp), and bord (table). Then
-    add the correct article to bok (book), nøkkel (key), teppe (rug), hylle (shelf),
-    vindu (window), and bilde (picture). Finally write three short sentences about
-    objects needed in a room: one with an en noun, one with an ei noun, and one with
-    an et noun. You may use either traditional three-gender Bokmål with ei for feminine
-    nouns or consistent common-gender Bokmål with en.'
-  derived_from:
-  - section_id: retrieval-and-review
+  prompt_md: 'Write a note to a classmate. Include chair, lamp, table, book, key, rug, shelf, window, and picture with the traditional article. Also write three short sentences about things needed in a room. Use one noun from the list in each sentence, and use en, ei, and et once each.'
   response_language: 'no'
   min_words: 25
   max_words: 70
-  judge_prompt: Check every requested phrase and sentence. Accept ordinary natural
-    Bokmål wording and word order. This exercise uses the traditional three-gender
-    convention, so the taught forms are en stol, ei lampe, et bord, ei bok, en nøkkel,
-    et teppe, ei hylle, et vindu, and et bilde; also accept consistent common-gender en
-    with feminine nouns as valid Bokmål. For the final part, require three Norwegian
-    room-object sentences about what is needed, with one en phrase, one feminine phrase,
-    and one et phrase. Report evidence for each criterion.
+  judge_prompt: "Evaluate the response against note-audience-purpose, note-nine-nouns, note-three-sentences, note-article-accuracy. For each of the three sentences, require one singular article-noun phrase from the listed nouns, with one en, one ei, and one et phrase across the set. Accept natural short sentences and correct traditional Bokmål forms."
   criteria:
-  - id: first-three-phrases
-    instruction: Writes the correct article-noun phrases for stol, lampe, and bord.
-  - id: remaining-six-phrases
-    instruction: Writes the correct articles with bok, nøkkel, teppe, hylle, vindu,
-      and bilde.
-  - id: three-gender-sentences
-    instruction: Writes three short Norwegian sentences about objects needed in a
-      room, with one masculine en phrase, one feminine ei or en phrase, and one et phrase.
+  - id: note-audience-purpose
+    instruction: Is a Norwegian study note intended to help a classmate practise the nine nouns taught
+      in this lesson.
+  - id: note-nine-nouns
+    instruction: Includes stol, lampe, bord, bok, nøkkel, teppe, hylle, vindu, and bilde as article-noun
+      phrases.
+  - id: note-three-sentences
+    instruction: Includes three short sentences about objects needed in a room, each with a singular article-noun phrase from the list.
+  - id: note-article-accuracy
+    instruction: Uses correct traditional article-noun phrases for all nine listed nouns and includes one en, one ei, and one et phrase across the three sentences.
+  derived_from:
+  - section_id: retrieval-and-review

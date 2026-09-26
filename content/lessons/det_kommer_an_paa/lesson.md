@@ -373,3 +373,19 @@ Continue Nora and Amir’s cabin-trip exchange. In each answer, use **det kommer
 Without looking back, answer three new practical questions with **det kommer an på**. Name a different deciding factor each time, and make one answer precise with **om**, **hva**, **hvem**, **hvor**, **når**, or **hvordan**. Use the complete expression when the answer genuinely varies with the factor you name.
 
 {{exercise: final_retrieval}}
+
+## Repetisjon {#repetisjon role=recap objectives=obj-det-kommer-an-paa-01}
+
+{{exercise: choose_direct_or_dependent_answer}}
+
+{{exercise: discriminate_complete_expression}}
+
+{{exercise: revise_cabin_reply}}
+
+{{exercise: review_choose_direct_or_dependent_answer}}
+
+{{exercise: review_fixed_expression}}
+
+{{exercise: review_complete_answer_with_named_noun}}
+
+{{exercise: review_precise_condition}}

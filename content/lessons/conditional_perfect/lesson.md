@@ -84,7 +84,9 @@ These forms concern past actions or outcomes. This lesson combines each modal wi
 
 The forms overlap in some situations, but these target readings do not present the failed past from the same perspective.
 
-{{exercise: notice_modal_perspective}}
+{{exercise: read_dinner_line}}
+
+{{exercise: read_jonas_line}}
 
 ## Unfulfilled plans and expectations: skulle ha {#unfulfilled-plans-and-expectations role=model objectives=obj-conditional-perfect-01}
 
@@ -150,9 +152,7 @@ If she instead says:
 
 she is giving retrospective criticism or advice. There may have been no fixed arrangement for five o’clock.
 
-{{exercise: complete_unfulfilled_arrangements}}
-
-{{exercise: contrast_arrangement_and_retrospective_advice}}
+{{exercise: skulle_arrangements}}
 
 ## Unreal past outcomes: ville ha {#unreal-past-outcomes-ville-ha role=model objectives=obj-conditional-perfect-01}
 
@@ -211,9 +211,7 @@ There was a plan or expectation.
 
 Taking the bus was an unreal result dependent on different knowledge.
 
-{{exercise: build_unreal_past_outcomes}}
-
-{{exercise: contrast_expected_and_conditional_actions}}
+{{exercise: ville_unreal_outcomes}}
 
 ## Regret, advice, and criticism: burde ha {#regret-advice-and-criticism-burde-ha role=model objectives=obj-conditional-perfect-01}
 
@@ -285,9 +283,7 @@ The context establishes that the desired action did not happen.
 
 The context establishes that the call happened, and the speaker now judges it negatively.
 
-{{exercise: express_past_regret}}
-
-{{exercise: separate_duty_from_judgment}}
+{{exercise: regret_completed_action}}
 
 ## Missed possibilities: kunne ha {#missed-possibilities-kunne-ha role=model objectives=obj-conditional-perfect-01}
 
@@ -346,9 +342,7 @@ Sometimes *kunne ha* refers to a possible outcome rather than a deliberate choic
 
 In the readings practiced here, context establishes that the outcome did not occur, while *kunne ha* presents it as possible.
 
-{{exercise: identify_missed_possibilities}}
-
-{{exercise: contrast_possible_and_advisable_actions}}
+{{exercise: kunne_missed_possibilities}}
 
 ## Keeping the structure together {#keeping-structure-together role=contrast objectives=obj-conditional-perfect-01}
 
@@ -409,8 +403,6 @@ In main clauses with negation, *ikke* normally follows the modal verb:
 - en: They could not have known that.
 :::
 
-{{exercise: assemble_modal_perfect_forms}}
-
 ## Returning to Mina and Jonas {#returning-to-mina-and-jonas role=recap objectives=obj-conditional-perfect-01}
 
 The doorbell rings. Nora arrives and sees that Mina and Jonas are still preparing the food.
@@ -443,20 +435,40 @@ Each speaker looks at the same unsuccessful preparation from a different angle:
 - *ville ha tatt med* describes an unreal outcome under different circumstances.
 - *kunne ha reddet* presents a possible result that did not occur.
 
-{{exercise: interpret_dinner_postmortem}}
+{{exercise: interpret_nora_visit}}
+
+{{exercise: categorize_modal_perspectives}}
 
 ## Changed situation: after a missed appointment {#changed-situation-after-a-missed-appointment role=recap objectives=obj-conditional-perfect-01}
 
 The next day, Jonas misses an appointment at a bicycle repair shop. The shop had reserved a time for him, his phone was working, a later bus was available, and he now realizes that leaving home earlier would have prevented the problem.
 
-{{exercise: report_missed_appointment_expectations}}
+{{exercise: workshop_email_skulle}}
 
-{{exercise: evaluate_missed_appointment_choices}}
+{{exercise: regret_reply_burde}}
 
-{{exercise: describe_unused_travel_options}}
-
-{{exercise: state_changed_circumstance_outcomes}}
+{{exercise: afternoon_message_kunne}}
 
 ## Retrieval and review {#retrieval-and-review role=recap objectives=obj-conditional-perfect-01}
 
-{{exercise: retrieve_four_past_perspectives}}
+{{exercise: hike_regret_story}}
+
+## Quick review {#quick-review role=recap objectives=obj-conditional-perfect-01}
+
+Without looking back, complete one line for each perspective: the failed arrangement, the unreal outcome, the regret, and the unused option.
+
+{{exercise: review_skulle_choice}}
+
+{{exercise: review_ville_condition}}
+
+{{exercise: review_burde_regret}}
+
+{{exercise: review_kunne_possibility}}
+
+## Repetisjon {#repetisjon role=recap objectives=obj-conditional-perfect-01}
+
+{{exercise: distinguish_skulle_burde}}
+
+{{exercise: distinguish_skulle_ville}}
+
+{{exercise: review_modal_order}}

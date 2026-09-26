@@ -491,3 +491,17 @@ The situation now changes. A group of students is planning an evening at the lib
 Without looking back, write one Norwegian sentence for each of these purposes: identify an occupation, name a language someone speaks, name a sport someone plays, mention an unspecified food or drink, say that someone travels med buss, med tog, med bil, med fly, or på sykkel, and mention several unspecified objects.
 
 Then reread your six sentences. Check that target nouns have no article and that indefinite plural nouns use correct plural forms.
+
+## Repetisjon {#repetisjon role=recap objectives=obj-zero-article-01}
+
+{{exercise: review_role_zero_article}}
+
+{{exercise: review_language_zero_article}}
+
+{{exercise: review_sport_zero_article}}
+
+{{exercise: review_mass_noun_zero_article}}
+
+{{exercise: review_transport_zero_article}}
+
+{{exercise: review_indefinite_plural_zero_article}}

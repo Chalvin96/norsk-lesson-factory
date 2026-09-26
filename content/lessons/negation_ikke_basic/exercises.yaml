@@ -1,163 +1,79 @@
 - handle: notice_ikke_in_anchor_statements
-  op: recall_fill
+  op: choose
   objective: obj-negation-ikke-basic-01
   bloom: understand
-  prompt_md: Use the taught statements below. For each complete Norwegian statement,
-    select its subject, its finite verb, and the order around ikke. Do not rewrite
-    or produce the sentences. The target pattern is subject + finite verb + ikke +
-    rest.
+  prompt_md: 'Choose the word order used in both sentences.'
+  stimulus:
+  - kind: dialogue
+    turns:
+    - speaker: Context
+      text_md: "«Elias har ikke matpakke.» «Kantina er ikke åpen.»"
+  options:
+  - id: notice-subject-ikke-finite
+    text: subjekt + ikke + finit verb
+    correct: false
+    why: Da måtte ikke stått foran har eller er, men setningene har det etter
+      verbet.
+  - id: notice-ikke-subject-finite
+    text: ikke + subjekt + finit verb
+    correct: false
+    why: Begge setningene begynner med subjektet, ikke med ikke.
+  - id: notice-subject-finite-ikke
+    text: subjekt + finit verb + ikke
+    correct: true
+    why: I begge setningene står ikke rett etter det finitte verbet (har, er).
   derived_from:
   - section_id: statements-finite-verb-subject
-  audio_target: "Elias har ikke matpakke. Kantina er ikke åpen. Vi går ikke nå. Maja spiser ikke i kantina. Jeg drikker ikke kaffe."
-  segments:
-  - text_md: 'Elias har ikke matpakke. Subject: '
-  - blank_id: notice-elias-subject
-    options:
-    - Elias
-    - Kantina
-    - Maja
-    answer_index: 0
-  - text_md: ' Finite verb: '
-  - blank_id: notice-elias-finite
-    options:
-    - har
-    - er
-    - går
-    answer_index: 0
-  - text_md: ' Order: '
-  - blank_id: notice-elias-order
-    options:
-    - subjekt + finit verb + ikke
-    - subjekt + ikke + finit verb
-    - ikke + subjekt + finit verb
-    answer_index: 0
-  - text_md: ' Next statement: Kantina er ikke åpen. Subject: '
-  - blank_id: notice-kantina-subject
-    options:
-    - Kantina
-    - Elias
-    - Maja
-    answer_index: 0
-  - text_md: ' Finite verb: '
-  - blank_id: notice-kantina-finite
-    options:
-    - er
-    - har
-    - går
-    answer_index: 0
-  - text_md: ' Order: '
-  - blank_id: notice-kantina-order
-    options:
-    - subjekt + finit verb + ikke
-    - subjekt + ikke + finit verb
-    - ikke + subjekt + finit verb
-    answer_index: 0
-  - text_md: ' Next statement: Vi går ikke nå. Subject: '
-  - blank_id: notice-vi-subject
-    options:
-    - Vi
-    - Jeg
-    - du
-    answer_index: 0
-  - text_md: ' Finite verb: '
-  - blank_id: notice-vi-finite
-    options:
-    - går
-    - har
-    - er
-    answer_index: 0
-  - text_md: ' Order: '
-  - blank_id: notice-vi-order
-    options:
-    - subjekt + finit verb + ikke
-    - subjekt + ikke + finit verb
-    - ikke + subjekt + finit verb
-    answer_index: 0
-  - text_md: ' Next statement: Maja spiser ikke i kantina. Subject: '
-  - blank_id: notice-maja-subject
-    options:
-    - Maja
-    - Elias
-    - Kantina
-    answer_index: 0
-  - text_md: ' Finite verb: '
-  - blank_id: notice-maja-finite
-    options:
-    - spiser
-    - drikker
-    - jobber
-    answer_index: 0
-  - text_md: ' Order: '
-  - blank_id: notice-maja-order
-    options:
-    - subjekt + finit verb + ikke
-    - subjekt + ikke + finit verb
-    - ikke + subjekt + finit verb
-    answer_index: 0
-  - text_md: ' Next statement: Jeg drikker ikke kaffe. Subject: '
-  - blank_id: notice-jeg-subject
-    options:
-    - Jeg
-    - Vi
-    - du
-    answer_index: 0
-  - text_md: ' Finite verb: '
-  - blank_id: notice-jeg-finite
-    options:
-    - drikker
-    - spiser
-    - jobber
-    answer_index: 0
-  - text_md: ' Order: '
-  - blank_id: notice-jeg-order
-    options:
-    - subjekt + finit verb + ikke
-    - subjekt + ikke + finit verb
-    - ikke + subjekt + finit verb
-    answer_index: 0
 - handle: place_ikke_in_basic_statements
   op: recall_fill
   objective: obj-negation-ikke-basic-01
   bloom: apply
-  prompt_md: Complete these office and cafeteria statements with the negative adverb
-    ikke. The first element varies, but ikke must follow the finite verb and subject.
-    Select ikke in each blank and leave every other word unchanged.
+  prompt_md: "Complete the sentences so they match the information."
+  audio_target: 1. Jeg drikker ikke kaffe. 2. På tirsdager har ikke Nora
+    norsktime. 3. Etter lunsj jobber ikke Maja hjemme.
+  stimulus:
+  - kind: dialogue
+    turns:
+    - speaker: Context
+      text_md: "Jeg tar te i stedet for kaffe. Nora har ingen norsktime på tirsdager.
+        Maja jobber på biblioteket etter lunsj."
+  segments:
+  - text_md: 'Jeg '
+  - blank_id: place-basic-statement
+    options:
+    - drikker kaffe ikke.
+    - drikker ikke kaffe.
+    - ikke drikker kaffe.
+    answer_index: 1
+  - text_md: ' På tirsdager '
+  - blank_id: place-fronted-statement
+    options:
+    - har ikke norsktime Nora.
+    - ikke har Nora norsktime.
+    - har ikke Nora norsktime.
+    answer_index: 2
+  - text_md: ' Etter lunsj '
+  - blank_id: place-fronted-work
+    options:
+    - ikke jobber Maja hjemme.
+    - ikke jobber hjemme Maja.
+    - jobber ikke Maja hjemme.
+    answer_index: 2
+  explanation_md: Etter et innledende tidsuttrykk kommer det finitte verbet på
+    andre plass. Med et fullt substantivsubjekt står **ikke** vanligvis før
+    subjektet. Med et trykksvakt pronomen står pronomenet før **ikke**.
   derived_from:
   - section_id: initial-element-statements
-  audio_target: "Jeg drikker ikke kaffe. I dag har Elias ikke matpakke. Vi går ikke til kantina nå. På mandager jobber Maja ikke hjemme."
-  segments:
-  - text_md: 'Item 1: Jeg drikker '
-  - blank_id: place-statement-1
-    options:
-    - ikke
-    - snart
-    answer_index: 0
-  - text_md: ' kaffe. 2. I dag har Elias '
-  - blank_id: place-statement-2
-    options:
-    - ikke
-    - snart
-    answer_index: 0
-  - text_md: ' matpakke. 3. Vi går '
-  - blank_id: place-statement-3
-    options:
-    - ikke
-    - snart
-    answer_index: 0
-  - text_md: ' til kantina nå. 4. På mandager jobber Maja '
-  - blank_id: place-statement-4
-    options:
-    - ikke
-    - snart
-    answer_index: 0
-  - text_md: ' hjemme.'
 - handle: distinguish_finite_verb_position
   op: build
   objective: obj-negation-ikke-basic-01
   bloom: apply
-  prompt_md: Build the negative form of the positive two-verb statement Maja kan vente.
-    Place ikke after the finite verb kan and before the second verb vente. Keep the
-    final punctuation.
+  prompt_md: 'Put together the sentence that fits the new fact.'
+  stimulus:
+  - kind: dialogue
+    turns:
+    - speaker: Context
+      text_md: "Maja kan vente. Det er ikke mulig likevel."
   derived_from:
   - section_id: statements-two-verbs
   tokens:
@@ -174,36 +90,40 @@
   - distinguish-kan
   - distinguish-ikke
   - distinguish-vente
+  explanation_md: '**Kan** er det finitte verbet, så **ikke** står mellom **kan**
+    og infinitiven **vente**.'
 - handle: repair_statement_word_order
   op: write
   objective: obj-negation-ikke-basic-01
   bloom: analyze
-  prompt_md: Write one natural Norwegian sentence beginning with I dag that means
-    Elias does not have a lunchbox. After the sentence, briefly explain in Norwegian
-    why ikke follows the finite verb har and the subject Elias.
+  prompt_md: "Correct the word order in a colleague's draft: «I kveld jeg kan ikke komme. Jeg ikke kan hente maten.» Keep the facts."
   derived_from:
   - section_id: statements-two-verbs
   response_language: 'no'
-  min_words: 10
-  max_words: 30
-  judge_prompt: Check the Norwegian sentence and explanation. Report evidence for
-    every criterion. Accept natural Bokmål variants that preserve the requested
-    meaning and word order.
+  min_words: 9
+  max_words: 15
+  judge_prompt: "Vurder bare kriteriene statement-facts, fronted-order, modal-order. Rapporter evidens og dom for hver id. Alle fire er bindende."
   criteria:
-  - id: time-initial-sentence
-    instruction: Writes a Norwegian sentence beginning with I dag that says Elias does
-      not have a lunchbox.
-  - id: negative-placement
-    instruction: Places finite verb har before subject Elias and ikke after Elias.
-  - id: norwegian-explanation
-    instruction: Explains briefly in Norwegian why ikke follows har and Elias.
+  - id: statement-facts
+    instruction: Beholder begge faktaene i utkastet uten å legge til
+      motstridende informasjon.
+  - id: fronted-order
+    instruction: Den første setningen følger norsk rekkefølge etter et
+      innledende tidsuttrykk, med ikke etter det finitte verbet.
+  - id: modal-order
+    instruction: Den andre setningen har ikke etter det finitte modalverbet og
+      før infinitiven.
 - handle: build_negative_pronoun_questions
   op: build
   objective: obj-negation-ikke-basic-01
   bloom: apply
-  prompt_md: Turn the positive yes-no question Skal du spise? into a negative question.
-    Build the complete question with finite verb + pronoun subject + ikke + rest,
-    and keep the question punctuation.
+  prompt_md: 'Build a neutral negative question.'
+  stimulus:
+  - kind: dialogue
+    turns:
+    - speaker: Context
+      text_md: Maja forventer at du skal spise med gruppen. Hun spør om dette
+        likevel.
   derived_from:
   - section_id: negative-pronoun-questions
   tokens:
@@ -214,227 +134,363 @@
   - token_id: pronoun-question-ikke
     text: ikke
   - token_id: pronoun-question-spise
-    text: spise?
+    text: spise
+  - token_id: pronoun-question-med
+    text: med
+  - token_id: pronoun-question-oss
+    text: oss?
   answer_order:
   - pronoun-question-skal
   - pronoun-question-du
   - pronoun-question-ikke
   - pronoun-question-spise
+  - pronoun-question-med
+  - pronoun-question-oss
+  explanation_md: I et nøytralt ja–nei-spørsmål med pronomen står **ikke** etter
+    pronomenet **du**.
 - handle: contrast_question_subject_types
-  op: build
+  op: recall_fill
   objective: obj-negation-ikke-basic-01
-  bloom: apply
-  prompt_md: 'Build one paired neutral negative question. In the first clause, use
-    the pronoun subject hun; in the second clause, use the full-noun subject Maja.
-    Preserve the taught contrast: pronoun + ikke, but ikke + full noun subject.'
+  bloom: analyze
+  prompt_md: "Write a neutral negative question for each situation."
+  audio_target: 'A: Blir hun ikke med på turen? B: Blir ikke Sander med på turen?'
+  stimulus:
+  - kind: dialogue
+    turns:
+    - speaker: Context
+      text_md: "Situasjon A: Spør om hun blir med på turen. Situasjon B: Spør om Sander
+        blir med på turen."
+  segments:
+  - text_md: 'A:'
+  - blank_id: contrast-pronoun-question
+    options:
+    - Blir ikke hun med på turen?
+    - Hun blir ikke med på turen?
+    - Blir hun ikke med på turen?
+    answer_index: 2
+  - text_md: ' B:'
+  - blank_id: contrast-full-noun-question
+    options:
+    - Blir ikke Sander med på turen?
+    - Blir Sander ikke med på turen?
+    - Sander blir ikke med på turen?
+    answer_index: 0
+  explanation_md: Med pronomen er den nøytrale rekkefølgen **verb + pronomen +
+    ikke**. «Blir ikke hun» fremhever *hun*. Med navnet Sander er den nøytrale
+    rekkefølgen **verb + ikke + navn**. Alternativene som begynner med
+    subjektet, har utsagnsrekkefølge.
   derived_from:
   - section_id: negative-full-noun-questions
-  tokens:
-  - token_id: contrast-verb-1
-    text: Kommer
-  - token_id: contrast-pronoun
-    text: hun
-  - token_id: contrast-ikke-1
-    text: ikke
-  - token_id: contrast-i-1
-    text: i
-  - token_id: contrast-dag-1
-    text: dag,
-  - token_id: contrast-eller
-    text: eller
-  - token_id: contrast-verb-2
-    text: kommer
-  - token_id: contrast-ikke-2
-    text: ikke
-  - token_id: contrast-full-noun
-    text: Maja
-  - token_id: contrast-i-2
-    text: i
-  - token_id: contrast-dag-2
-    text: dag?
-  answer_order:
-  - contrast-verb-1
-  - contrast-pronoun
-  - contrast-ikke-1
-  - contrast-i-1
-  - contrast-dag-1
-  - contrast-eller
-  - contrast-verb-2
-  - contrast-ikke-2
-  - contrast-full-noun
-  - contrast-i-2
-  - contrast-dag-2
 - handle: complete_negative_wh_questions
   op: recall_fill
   objective: obj-negation-ikke-basic-01
   bloom: apply
-  prompt_md: Complete these negative hvorfor questions about delayed lunch plans.
-    The question word comes first, followed by the finite verb. Use pronoun + ikke
-    for pronoun subjects and ikke + full noun subject for names.
+  prompt_md: "Turn the statements into neutral why-questions with normal word order."
+  audio_target: 1. Hvorfor sover du ikke nå? 2. Hvorfor venter ikke Elias ved
+    inngangen? 3. Hvorfor jobber dere ikke hjemme i dag? 4. Hvorfor tar ikke
+    Maja bilen?
+  stimulus:
+  - kind: dialogue
+    turns:
+    - speaker: Context
+      text_md: "Maja spør: Du sover ikke nå. Elias venter ikke ved inngangen. Dere
+        jobber ikke hjemme i dag. Maja tar ikke bilen."
+  segments:
+  - text_md: ''
+  - blank_id: wh-question-pronoun-singular
+    options:
+    - Hvorfor ikke sover du nå?
+    - Hvorfor du sover ikke nå?
+    - Hvorfor sover du ikke nå?
+    answer_index: 2
+  - text_md: ''
+  - blank_id: wh-question-name-singular
+    options:
+    - Hvorfor Elias venter ikke ved inngangen?
+    - Hvorfor venter ikke Elias ved inngangen?
+    - Hvorfor venter Elias ikke ved inngangen?
+    answer_index: 1
+  - text_md: ''
+  - blank_id: wh-question-pronoun-plural
+    options:
+    - Hvorfor jobber ikke dere hjemme i dag?
+    - Hvorfor dere jobber ikke hjemme i dag?
+    - Hvorfor jobber dere ikke hjemme i dag?
+    answer_index: 2
+  - text_md: ''
+  - blank_id: wh-question-name
+    options:
+    - Hvorfor Maja tar ikke bilen?
+    - Hvorfor tar ikke Maja bilen?
+    - Hvorfor tar bilen ikke Maja?
+    answer_index: 1
+  explanation_md: Etter **hvorfor + finit verb** står et pronomen før **ikke**,
+    mens et navn normalt står etter **ikke**. Alternativene med subjektet foran
+    verbet bruker ikke den lærte spørsmålsrekkefølgen; de andre
+    feilalternativene bytter plass på subjektet og **ikke**.
   derived_from:
   - section_id: negative-question-word-questions
-  audio_target: "Hvorfor kommer du ikke? Hvorfor kommer ikke Elias? Hvorfor spiser dere ikke nå? Hvorfor spiser ikke Maja nå?"
-  segments:
-  - text_md: 'Item 1: Hvorfor kommer du '
-  - blank_id: wh-question-1
-    options:
-    - ikke
-    - snart
-    answer_index: 0
-  - text_md: '? 2. Hvorfor kommer '
-  - blank_id: wh-question-2
-    options:
-    - ikke
-    - snart
-    answer_index: 0
-  - text_md: ' Elias? 3. Hvorfor spiser dere '
-  - blank_id: wh-question-3
-    options:
-    - ikke
-    - snart
-    answer_index: 0
-  - text_md: ' nå? 4. Hvorfor spiser '
-  - blank_id: wh-question-4
-    options:
-    - ikke
-    - snart
-    answer_index: 0
-  - text_md: ' Maja nå?'
 - handle: complete_return_to_cafeteria
   op: recall_fill
   objective: obj-negation-ikke-basic-01
   bloom: apply
-  prompt_md: Continue the cafeteria exchange by selecting ikke in each blank. Keep
-    the speaker turns and all other words unchanged so the statements and questions
-    remain connected to the scene.
+  prompt_md: Choose the lines that use neutral, standard Norwegian word order.
+  audio_target: 'Maja: Bestiller du ikke suppe? Elias: Jeg velger ikke suppe i dag.
+    Maja: Hvorfor tar du ikke en salat?'
+  stimulus:
+  - kind: dialogue
+    turns:
+    - speaker: Maja
+      text_md: Klokka er elleve, og kantina er åpen. Skal vi spise sammen?
+    - speaker: Elias
+      text_md: Gjerne, men jeg vil ha noe lett i dag.
+  segments:
+  - text_md: 'Maja:'
+  - blank_id: return-pronoun-question
+    options:
+    - Bestiller ikke du suppe?
+    - Du bestiller ikke suppe?
+    - Bestiller du ikke suppe?
+    answer_index: 2
+  - text_md: ' Elias:'
+  - blank_id: return-subject-statement
+    options:
+    - Jeg ikke velger suppe i dag.
+    - Ikke jeg velger suppe i dag.
+    - Jeg velger ikke suppe i dag.
+    answer_index: 2
+  - text_md: ' Maja:'
+  - blank_id: return-wh-question
+    options:
+    - Hvorfor du tar ikke en salat?
+    - Hvorfor tar du ikke en salat?
+    - Hvorfor tar ikke du en salat?
+    answer_index: 1
+  explanation_md: 'Replikkene bruker den nøytrale rekkefølgen for et pronomen: **verb
+    + du + ikke**. Utsagnet bruker **jeg + verb + ikke**. Feilalternativene flytter
+    **ikke** eller bruker utsagnsrekkefølge i spørsmålene.'
   derived_from:
   - section_id: back-at-cafeteria
-  audio_target: "Maja: Spiser du ikke varm mat til lunsj? Elias: Jeg kjøper ikke varm mat. Maja: Hvorfor kjøper du ikke et rundstykke? Elias: Da trenger jeg ikke å vente mer."
-  segments:
-  - text_md: 'Maja: Spiser du '
-  - blank_id: return-cafeteria-1
-    options:
-    - ikke
-    - snart
-    answer_index: 0
-  - text_md: ' varm mat til lunsj? Elias: Jeg kjøper '
-  - blank_id: return-cafeteria-2
-    options:
-    - ikke
-    - snart
-    answer_index: 0
-  - text_md: ' varm mat. Maja: Hvorfor kjøper du '
-  - blank_id: return-cafeteria-3
-    options:
-    - ikke
-    - snart
-    answer_index: 0
-  - text_md: ' et rundstykke? Elias: Da trenger jeg '
-  - blank_id: return-cafeteria-4
-    options:
-    - ikke
-    - snart
-    answer_index: 0
-  - text_md: ' å vente mer.'
 - handle: diagnose_ikke_across_sentence_types
   op: write
   objective: obj-negation-ikke-basic-01
   bloom: analyze
-  prompt_md: Write four natural Norwegian lines about Maja and Elias. Include a
-    subject-first negative statement with Jeg, a neutral negative question with pronoun
-    subject du, a neutral negative question with full-noun subject Maja, and a negative
-    modal statement beginning with Vi kan. Use ikke in each line. After each line,
-    briefly identify its sentence type and subject form in Norwegian.
+  prompt_md: "Correct the word order in these four questions: «Spiser ikke du nå?» «Spiser Maja ikke nå?» «Hvorfor sover ikke du?» «Hvorfor sover Maja ikke?»."
   derived_from:
   - section_id: common-placement-mistakes
   response_language: 'no'
-  min_words: 24
-  max_words: 70
-  judge_prompt: Check the four Norwegian lines and their short Norwegian labels.
-    Report evidence for every criterion. Accept natural Bokmål variants when each
-    requested sentence type, subject, meaning, and ikke placement are clear.
+  min_words: 12
+  max_words: 20
+  judge_prompt: "Vurder bare kriteriene four-questions, pronoun-yes-no, noun-yes-no, pronoun-wh, noun-wh. Rapporter evidens og dom for hver id. Alle kriteriene er bindende."
   criteria:
-  - id: subject-first-statement
-    instruction: Includes a subject-first negative statement with Jeg and places ikke
-      after the finite verb and subject.
-  - id: pronoun-question
-    instruction: Includes a neutral negative yes-no question with pronoun subject du
-      and places ikke after du.
-  - id: full-noun-question
-    instruction: Includes a neutral negative yes-no question with full-noun subject
-      Maja and places ikke after the finite verb and before Maja.
-  - id: modal-statement
-    instruction: Includes a negative statement beginning with Vi kan and places ikke
-      after kan.
-  - id: sentence-labels
-    instruction: Identifies each line's sentence type and subject form in Norwegian.
+  - id: four-questions
+    instruction: Leverer fire spørsmål som bevarer faktaene og
+      spørsmålsfunksjonene i utkastet.
+  - id: pronoun-yes-no
+    instruction: Retter ja–nei-spørsmålet med pronomenet du til nøytral,
+      ikke-kontrastiv rekkefølge.
+  - id: noun-yes-no
+    instruction: Retter ja–nei-spørsmålet med det fulle substantivet Maja til
+      nøytral, ikke-kontrastiv rekkefølge.
+  - id: pronoun-wh
+    instruction: Retter hvorfor-spørsmålet med du til nøytral, ikke-kontrastiv
+      rekkefølge.
+  - id: noun-wh
+    instruction: Retter hvorfor-spørsmålet med Maja til nøytral, ikke-kontrastiv
+      rekkefølge.
 - handle: transfer_ikke_to_evening_plans
   op: write
   objective: obj-negation-ikke-basic-01
   bloom: apply
-  prompt_md: 'Write a short four-line exchange in natural Bokmål about Maja and Elias
-    making plans after work. Include: a subject-first negative statement saying that
-    Elias cannot come; a negative statement beginning with the time expression I kveld,
-    saying that the shop is not open; a neutral yes-no negative question with pronoun
-    subject du, asking whether du will go to the shop; and a neutral negative question
-    with full-noun subject Maja, asking whether Maja is coming to the shop. The exchange
-    should show that one person is unavailable, the shop is closed, and the original
-    plan changes. Use ikke and your own wording.'
+  prompt_md: "Elias is busy tonight, the shop is closed, and Maja and Elias can meet tomorrow at 5 p.m. Write a message in Norwegian to Maja. Explain why Elias cannot follow the plan tonight, and use «ikke» in the sentence about him. Suggest a new time."
   derived_from:
   - section_id: transfer-evening-plans
   response_language: 'no'
-  min_words: 16
-  max_words: 35
-  judge_prompt: Check the response against the task and report evidence for every
-    criterion. Accept natural Bokmål variants only when they preserve the requested
-    meaning, sentence type, and ikke placement.
+  min_words: 25
+  max_words: 40
+  judge_prompt: "Vurder kriteriene evening-facts, audience-purpose og statement-placement-observation. Id-en varied-placement-observation rapporteres diagnostisk og inngår ikke i beståttregelen. Godta enhver naturlig melding som formidler faktaene og den nye tiden. Vurder plasseringen av «ikke» etter leddtypen: I en helsetning følger hovedsetningsordstillingen, for eksempel «Elias har ikke tid» eller «I kveld har ikke Elias tid». I en leddsetning som innledes med «fordi», står subjektet før «ikke» og det finitte verbet, for eksempel «fordi Elias ikke har tid». Ikke krev en bestemt ordlyd."
   criteria:
-  - id: transfer-subject-statement
-    instruction: Includes a subject-first negative statement with ikke after the finite
-      verb and subject.
-  - id: transfer-fronted-time
-    instruction: Includes a negative statement beginning with I kveld, with the finite
-      verb before the subject and ikke after the subject.
-  - id: transfer-pronoun-question
-    instruction: Includes a neutral negative yes-no question with pronoun du in the
-      order finite verb + du + ikke.
-  - id: transfer-full-noun-question
-    instruction: Includes a neutral negative question with full-noun subject Maja
-      in the order finite verb + ikke + Maja.
-  - id: transfer-evening-context
-    instruction: Uses the requested after-work situation with an unavailable person,
-      a closed shop, and a changed plan in original wording.
-- handle: retrieve_basic_ikke_patterns
-  op: write
+  - id: evening-facts
+    instruction: Formidler at Elias er utilgjengelig i kveld, at butikken er
+      stengt, og at møtet kan flyttes til i morgen klokka 17.
+  - id: audience-purpose
+    instruction: Er en forståelig melding til Maja som forklarer endringen og
+      foreslår den nye tiden.
+  - id: statement-placement-observation
+    instruction: >-
+      Plasserer «ikke» etter leddtypen i setningen om Elias: hovedsetningsordstilling
+      i en helsetning,
+      eller subjekt + «ikke» + finitt verb i en leddsetning som «fordi Elias ikke
+      har tid».
+  - id: varied-placement-observation
+    instruction: Registrerer diagnostisk eventuell korrekt bruk av ikke i andre
+      setningstyper; dette kriteriet kan ikke alene føre til underkjenning.
+- handle: review_subject_first_statement
+  op: recall_fill
   objective: obj-negation-ikke-basic-01
   bloom: apply
-  prompt_md: 'Write four natural Bokmål sentences, one for each meaning. First write
-    a negative statement meaning I am not going to the shop. Then write a negative
-    yes-no question meaning Aren’t you going to the shop?, using pronoun du. Switch
-    to a different evening-plans situation for the last pair: write a negative statement
-    meaning Elias is not coming this evening, then a neutral negative yes-no question
-    meaning Isn’t Elias coming this evening?, using full-noun Elias. Use the stated
-    statement and question patterns and your own wording.'
+  prompt_md: 'Complete the sentence with neutral Norwegian word order.'
+  audio_target: Mina bruker ikke bilen.
+  stimulus:
+  - kind: dialogue
+    turns:
+    - speaker: Context
+      text_md: 'Situasjon: Mina tar bussen i stedet for å kjøre.'
+  segments:
+  - text_md: 'Mina '
+  - blank_id: review-subject-first
+    options:
+    - bruker ikke bilen.
+    - ikke bruker bilen.
+    - bruker bilen ikke.
+    answer_index: 0
+  explanation_md: I et enkelt subjektførst utsagn står **ikke** etter det
+    finitte verbet. De to andre alternativene plasserer **ikke** henholdsvis før
+    og etter verbfrasen.
   derived_from:
   - section_id: retrieval-review
-  response_language: 'no'
-  min_words: 18
-  max_words: 35
-  judge_prompt: Check the response against the task and report evidence for every
-    criterion. Accept natural Bokmål variants with the same meanings when they preserve
-    the required statement order, question order, and subject type.
-  criteria:
-  - id: retrieval-first-statement
-    instruction: Reconstructs the first negative statement with subject + finite verb
-      + ikke + rest.
-  - id: retrieval-pronoun-question
-    instruction: Reconstructs the first negative question with finite verb + pronoun
-      du + ikke.
-  - id: retrieval-second-statement
-    instruction: Writes the evening-plans negative statement with ikke after the finite
-      verb and subject.
-  - id: retrieval-full-noun-question
-    instruction: Writes the evening-plans neutral negative question with finite verb
-      + ikke + full-noun subject Elias.
-  - id: retrieval-new-situation
-    instruction: Uses a different evening-plans situation with original wording.
+- handle: review_fronted_statement
+  op: recall_fill
+  objective: obj-negation-ikke-basic-01
+  bloom: apply
+  prompt_md: 'Complete the negative sentence with neutral Norwegian word order.'
+  audio_target: I morgen tar ikke Sara toget.
+  stimulus:
+  - kind: dialogue
+    turns:
+    - speaker: Context
+      text_md: 'Situasjon: Sara reiser med buss til Bergen i morgen.'
+  segments:
+  - text_md: 'I morgen '
+  - blank_id: review-fronted
+    options:
+    - tar Sara ikke toget.
+    - Sara tar ikke toget.
+    - tar ikke Sara toget.
+    answer_index: 2
+  explanation_md: Etter **I morgen** står det finitte verbet først. Med et fullt
+    substantivsubjekt står **ikke** vanligvis før subjektet; et trykksvakt
+    pronomen ville stått før **ikke**.
+  derived_from:
+  - section_id: retrieval-review
+- handle: review_two_verb_statement
+  op: recall_fill
+  objective: obj-negation-ikke-basic-01
+  bloom: apply
+  prompt_md: 'Complete the negative sentence with neutral Norwegian word order.'
+  audio_target: Amir kan ikke spise nå.
+  stimulus:
+  - kind: dialogue
+    turns:
+    - speaker: Context
+      text_md: 'Situasjon: Amir har dårlig tid og må utsette måltidet.'
+  segments:
+  - text_md: 'Amir '
+  - blank_id: review-two-verbs
+    options:
+    - kan ikke spise nå.
+    - kan spise ikke nå.
+    - ikke kan spise nå.
+    answer_index: 0
+  explanation_md: '**Ikke** står etter det finitte modalverbet **kan** og før infinitiven
+    **spise**. De andre alternativene setter negasjonen etter infinitiven eller foran
+    det finitte verbet.'
+  derived_from:
+  - section_id: retrieval-review
+- handle: review_pronoun_yes_no_question
+  op: recall_fill
+  objective: obj-negation-ikke-basic-01
+  bloom: apply
+  prompt_md: 'Complete the neutral question.'
+  audio_target: Blir du ikke med?
+  stimulus:
+  - kind: dialogue
+    turns:
+    - speaker: Context
+      text_md: 'Situasjon: Maja regner med at du deltar, men vil kontrollere det.'
+  segments:
+  - text_md: 'Blir '
+  - blank_id: review-pronoun-yes-no
+    options:
+    - du ikke med?
+    - ikke du med?
+    - du med ikke?
+    answer_index: 0
+  explanation_md: Med pronomenet **du** står **ikke** etter subjektet. «Ikke du»
+    gir en markert kontrast, mens «du med ikke» setter negasjonen for sent.
+  derived_from:
+  - section_id: retrieval-review
+- handle: review_full_noun_yes_no_question
+  op: recall_fill
+  objective: obj-negation-ikke-basic-01
+  bloom: apply
+  prompt_md: 'Complete the neutral question.'
+  audio_target: Kommer ikke læreren i dag?
+  stimulus:
+  - kind: dialogue
+    turns:
+    - speaker: Context
+      text_md: 'Situasjon: Maja regner med at læreren dukker opp, men vil kontrollere
+        det.'
+  segments:
+  - text_md: 'Kommer '
+  - blank_id: review-noun-yes-no
+    options:
+    - ikke læreren i dag?
+    - læreren ikke i dag?
+    - læreren i dag ikke?
+    answer_index: 0
+  explanation_md: Med et fullt substantiv som subjekt står **ikke** normalt før
+    subjektet. De andre alternativene behandler substantivet som et pronomen
+    eller setter negasjonen sist.
+  derived_from:
+  - section_id: retrieval-review
+- handle: review_pronoun_wh_question
+  op: recall_fill
+  objective: obj-negation-ikke-basic-01
+  bloom: apply
+  prompt_md: 'Complete the question with neutral word order.'
+  audio_target: Hvorfor drikker dere ikke kaffe?
+  stimulus:
+  - kind: dialogue
+    turns:
+    - speaker: Context
+      text_md: 'Situasjon: Gruppen lar kaffen stå, og Maja spør etter grunnen.'
+  segments:
+  - text_md: 'Hvorfor '
+  - blank_id: review-pronoun-wh
+    options:
+    - drikker dere ikke kaffe?
+    - drikker ikke dere kaffe?
+    - dere drikker ikke kaffe?
+    answer_index: 0
+  explanation_md: Etter **hvorfor** kommer det finitte verbet, pronomenet og
+    **ikke**. «Ikke dere» fremhever subjektet, mens alternativet med **dere**
+    først mangler spørsmålsinversjon.
+  derived_from:
+  - section_id: retrieval-review
+- handle: review_full_noun_wh_question
+  op: recall_fill
+  objective: obj-negation-ikke-basic-01
+  bloom: apply
+  prompt_md: 'Complete the question with neutral word order.'
+  audio_target: Hvorfor stopper ikke bussen her?
+  stimulus:
+  - kind: dialogue
+    turns:
+    - speaker: Context
+      text_md: 'Situasjon: Kollektivtrafikken har endret ruten, og Elias spør etter
+        grunnen.'
+  segments:
+  - text_md: 'Hvorfor '
+  - blank_id: review-noun-wh
+    options:
+    - stopper ikke bussen her?
+    - stopper bussen ikke her?
+    - bussen stopper ikke her?
+    answer_index: 0
+  explanation_md: Med et fullt substantiv står **ikke** før subjektet etter
+    spørreordet og verbet. Det andre alternativet bruker pronomenmønsteret; det
+    tredje beholder utsagnsrekkefølge.
+  derived_from:
+  - section_id: retrieval-review

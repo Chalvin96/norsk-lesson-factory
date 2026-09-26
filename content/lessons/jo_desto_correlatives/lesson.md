@@ -381,3 +381,25 @@ Imagine that Nora and Elias are arranging a weekend train journey. Ticket prices
 ## Final retrieval {#final-retrieval role=recap objectives=obj-jo-desto-correlatives-01}
 
 {{exercise: recall_and_apply}}
+
+## Repetisjon {#repetisjon role=recap objectives=obj-jo-desto-correlatives-01}
+
+{{exercise: identify_the_first_clause_order}}
+
+{{exercise: distinguish_jo_desto_and_jo_jo}}
+
+{{exercise: select_comparative_forms}}
+
+{{exercise: revise_the_kitchen_message}}
+
+{{exercise: review_linked_change_direction}}
+
+{{exercise: review_first_clause_order}}
+
+{{exercise: review_repair_the_clause_order}}
+
+{{exercise: review_pairing_boundary}}
+
+{{exercise: review_comparative_choice}}
+
+{{exercise: review_connect_two_facts}}

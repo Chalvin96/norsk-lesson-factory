@@ -588,3 +588,15 @@ First describe an unspecified choice, such as wanting a small one or needing two
 Without looking back, give Norwegian phrases for an indefinite common-gender one, an indefinite neuter one, a definite common-gender one, a definite neuter one, indefinite plural ones, and definite plural ones, using one familiar adjective.
 
 {{exercise: recall_the_core_patterns}}
+
+## Repetisjon {#repetisjon role=recap objectives=obj-adjectives-as-nouns-01}
+
+{{exercise: review_definite_gender_and_number}}
+
+{{exercise: review_contrast_indefinite_and_definite_singular}}
+
+{{exercise: review_forms_of_liten}}
+
+{{exercise: review_core_patterns}}
+
+{{exercise: speak_core_chunk}}

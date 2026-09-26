@@ -449,3 +449,11 @@ Your paragraph should use **sette** only for placing actions, **sitte** for seat
 Close the chapter and write one sentence with **sette**, one with **sitte**, and one with **stå**. Make all three sentences part of the same scene. Make each physical role clear in Norwegian.
 
 {{exercise: retrieval_and_review}}
+
+## Repetisjon {#repetisjon role=recap objectives=obj-sette-vs-sitte-vs-sta-01}
+
+{{exercise: review_sette_counter}}
+
+{{exercise: review_sitte_window}}
+
+{{exercise: review_sta_bottle}}

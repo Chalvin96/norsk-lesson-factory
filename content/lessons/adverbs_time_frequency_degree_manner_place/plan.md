@@ -45,7 +45,7 @@ success_criteria:
 exclusions:
 - open speaking assessment
 - learner-specific scoring
-approved_source_hash: b48aaf36335b110b1b5c2e03a3d5f7e001465002b511265b29a512e0abc33370
+approved_source_hash: 2051692211c1e3651f8b5523d603e2116fbdb4b0a44d861fc27f5983e81c770f
 ---
 
 # Plan — Time, Frequency, Degree, Manner, and Place Adverbs

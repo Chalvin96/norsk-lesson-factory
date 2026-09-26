@@ -42,7 +42,7 @@ success_criteria:
 exclusions:
 - open speaking assessment
 - learner-specific scoring
-approved_source_hash: 2ad1e934ef2e4e2b4e66b2182e560467839ccd99aab4211c37ad3a756e4b8801
+approved_source_hash: 5bc12df4e4e27aeb3b716129d382be3b6aa64f3ec6a429d3f047d6438d80acc6
 ---
 
 # Plan — Ordering Things with Første, Andre, and More

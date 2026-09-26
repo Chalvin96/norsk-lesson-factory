@@ -2,38 +2,32 @@
   op: choose
   objective: obj-progressive-aspect-01
   bloom: understand
-  prompt_md: Read the comparison in the stem and choose the interpretation that matches
-    the contrast between neutral tense reporting and explicit ongoing focus.
+  prompt_md: "Velg tolkningen som beskriver kontrasten."
   derived_from:
   - section_id: main-meaning-choice
-  stem_md: At a past moment, Jonas compares «Jeg lagde kaffe.» with «Jeg holdt på
-    å lage kaffe.». Which interpretation matches the stated contrast?
+  stem_md: "Nora spør hva Jonas holdt på med klokka sju. Han svarer enten «Jeg lagde kaffe» eller «Jeg holdt på å lage kaffe». Hva viser uttrykket holdt på å?"
   options:
   - id: reversed-contrast
-    text: '«Jeg lagde kaffe.» — I was in the middle of making coffee. «Jeg holdt på
-      å lage kaffe.» — I made coffee: a neutral report.'
+    text: «Jeg lagde kaffe» framhever en aktivitet som pågikk, mens «Jeg holdt på å lage kaffe» forteller nøytralt om noe som ble ferdig.
     correct: false
-    why: This reverses the meanings of the simple past and the activity frame.
-  - id: no-focus-contrast
-    text: «Jeg lagde kaffe.» and «Jeg holdt på å lage kaffe.» both report the action
-      neutrally; the frame adds no extra ongoing focus.
+    why: Dette snur forskjellen mellom enkel preteritum og aktivitetsrammen.
+  - id: completion-contrast
+    text: «Jeg holdt på å lage kaffe» sier at Jonas ble ferdig før klokka sju.
     correct: false
-    why: The frame explicitly highlights the activity as ongoing.
+    why: Aktivitetsrammen framhever det som pågikk rundt klokka sju, uten å si at handlingen ble fullført.
   - id: neutral-versus-focus
-    text: '«Jeg lagde kaffe.» — I made coffee: a neutral report. «Jeg holdt på å lage
-      kaffe.» — I was in the middle of making coffee: explicit ongoing focus.'
+    text: «Jeg lagde kaffe» forteller om handlingen, mens «Jeg holdt på å lage kaffe» viser at den pågikk rundt klokka sju.
     correct: true
-    why: The simple past reports the action, while holdt på å highlights the activity
-      as ongoing around the past moment.
+    why: «Holdt på å» viser at aktiviteten pågikk på det oppgitte tidspunktet.
+  explanation_md: "Preteritum kan fortelle om en handling. Holdt på å framhever at handlingen var i gang."
 - handle: build_holde_pa_a_frame
   op: recall_fill
   objective: obj-progressive-aspect-01
   bloom: apply
-  prompt_md: Complete both Norwegian recasts. Select the form of holde that matches
-    each time expression, and keep the activity verb in the infinitive after å.
+  prompt_md: "Fullfør setningene om aktiviteter nå og tidligere."
   derived_from:
   - section_id: using-holde-pa-a
-  audio_target: "Nå holder Sara på å lage kaffe. I går holdt Amir på å lage kaffe."
+  audio_target: Nå holder Sara på å lage kaffe. I går holdt Amir på å lage kaffe.
   segments:
   - text_md: 'Nå '
   - blank_id: present-holde
@@ -60,48 +54,55 @@
     - lagde
     answer_index: 0
   - text_md: ' kaffe.'
+  explanation_md: "Holder viser nåtid, holdt viser fortid, og aktivitetsverbet står i infinitiv etter å."
 - handle: choose_meaningful_activity_frame
   op: choose
   objective: obj-progressive-aspect-01
   bloom: analyze
-  prompt_md: Choose the pair that best matches both physical situations. Treat stated
-    posture as meaningful, and use a neutral frame when posture is unknown.
+  prompt_md: Velg paret som gjengir både aktiviteten og den oppgitte kroppsstillingen i scenene.
   derived_from:
   - section_id: showing-posture-as-well-as-activity
-  stem_md: 'Scene 1: a person is standing at a bus stop and waiting. Scene 2: Amir
-    is making coffee, but his posture is unknown. Which pair matches both scenes?'
+  stimulus:
+  - kind: dialogue
+    turns:
+    - speaker: Nora
+      text_md: «Hva ser du, Tom?»
+    - speaker: Tom
+      text_md: «Liv er ved bussholdeplassen. Hun står og ser etter bussen.»
+    - speaker: Nora
+      text_md: «Og Amir?»
+    - speaker: Tom
+      text_md: «Han er på kjøkkenet og bruker kaffemaskinen, men jeg ser ham ikke, så jeg vet ikke hvilken
+        stilling han har.»
   options:
   - id: neutral-and-unsupported-posture
-    text: 1. Hun holder på å vente på bussen. — She is waiting for the bus. 2. Amir
-      sitter og lager kaffe. — Amir is sitting and making coffee.
+    text: Liv holder på å se etter bussen. 2. Amir sitter og lager kaffe.
     correct: false
-    why: The first sentence omits the stated posture, and the second adds a posture
-      that the scene does not provide.
+    why: Den første formuleringen utelater den synlige kroppsstillingen, mens den andre finner på at Amir
+      sitter.
   - id: wrong-posture-and-neutral
-    text: 1. Hun sitter og venter på bussen. — She is sitting and waiting for the
-      bus. 2. Amir holder på å lage kaffe. — Amir is making coffee.
+    text: Liv sitter og ser etter bussen. 2. Amir holder på å lage kaffe.
     correct: false
-    why: The first sentence gives the wrong posture for the person at the bus stop.
+    why: Den nøytrale formuleringen passer den andre scenen, men sitter passer ikke med at Liv står.
   - id: posture-and-unsupported-posture
-    text: 1. Hun står og venter på bussen. — She is standing and waiting for the bus.
-      2. Amir står og lager kaffe. — Amir is standing and making coffee.
+    text: Liv står og ser etter bussen. 2. Amir står og lager kaffe.
     correct: false
-    why: The second sentence unnecessarily claims that Amir is standing.
+    why: Den første formuleringen passer, men den andre finner på at Amir står.
   - id: posture-and-neutral
-    text: 1. Hun står og venter på bussen. — She is standing and waiting for the bus.
-      2. Amir holder på å lage kaffe. — Amir is making coffee.
+    text: Liv står og ser etter bussen. 2. Amir holder på å lage kaffe.
     correct: true
-    why: The first frame shows visible standing posture; the second highlights the
-      activity without claiming a posture.
+    why: Den første formuleringen tar med den synlige kroppsstillingen, mens den andre unngår å påstå
+      en ukjent stilling.
+  explanation_md: En formulering med kroppsstilling passer når stillingen er synlig. «Holder på å» framhever
+    aktiviteten uten å påstå en ukjent kroppsstilling.
 - handle: match_tense_posture_frame
   op: recall_fill
   objective: obj-progressive-aspect-01
   bloom: apply
-  prompt_md: Complete both posture frames. Use present forms after Nå and past forms
-    after I går.
+  prompt_md: "Fullfør setningene om kroppsstilling med riktig verbtid."
   derived_from:
   - section_id: posture-frames-present-past
-  audio_target: "Nå sitter Ida og leser meldinger. I går satt Ida og leste meldinger."
+  audio_target: Nå sitter Ida og leser meldinger. I går satt Ida og leste meldinger.
   segments:
   - text_md: 'Nå '
   - blank_id: now-posture
@@ -128,15 +129,15 @@
     - leste
     answer_index: 1
   - text_md: ' meldinger.'
+  explanation_md: "I situasjonen nå står begge verbene i presens, og i fortid står begge i preteritum."
 - handle: distinguish_a_from_og
   op: recall_fill
   objective: obj-progressive-aspect-01
   bloom: apply
-  prompt_md: Complete both activity frames. Use å with an infinitive after holde på,
-    and use og with a tense-marked activity verb after a posture verb.
+  prompt_md: "Fullfør aktivitetsbeskrivelsene med riktig bindeord og verbform."
   derived_from:
   - section_id: posture-frames-present-past
-  audio_target: "Jeg holder på å lese meldingene. Amir står og venter ved døra."
+  audio_target: Jeg holder på å lese meldingene. Amir står og venter ved døra.
   segments:
   - text_md: 'Jeg holder på '
   - blank_id: a-connector
@@ -153,25 +154,25 @@
   - text_md: ' meldingene. Amir står '
   - blank_id: og-connector
     options:
-    - og
     - å
-    answer_index: 0
+    - og
+    answer_index: 1
   - text_md: ' '
   - blank_id: og-verb
     options:
-    - venter
     - vente
-    answer_index: 0
+    - venter
+    answer_index: 1
   - text_md: ' ved døra.'
+  explanation_md: "Holde på følges av å og infinitiv. Et stillingsverb følges av og og et verb i samme tid."
 - handle: place_activity_right_time
   op: recall_fill
   objective: obj-progressive-aspect-01
   bloom: apply
-  prompt_md: Complete one current and one past scene. Use present forms for the current
-    situation and past forms after the past reference point.
+  prompt_md: "Fullfør beskrivelsen av situasjonen nå og tidligere."
   derived_from:
   - section_id: choosing-present-or-past-focus
-  audio_target: "Akkurat nå holder jeg på å lage kaffe. Da telefonen ringte, satt Sara og leste spørsmålene."
+  audio_target: Akkurat nå holder jeg på å lage kaffe. Da telefonen ringte, satt Sara og leste spørsmålene.
   segments:
   - text_md: 'Akkurat nå '
   - blank_id: current-holde
@@ -188,138 +189,353 @@
   - text_md: ' kaffe. Da telefonen ringte, '
   - blank_id: past-posture
     options:
-    - satt
     - sitter
-    answer_index: 0
+    - satt
+    answer_index: 1
   - text_md: ' Sara og '
   - blank_id: past-activity
     options:
-    - leste
     - leser
-    answer_index: 0
+    - leste
+    answer_index: 1
   - text_md: ' spørsmålene.'
+  explanation_md: "Akkurat nå viser til presens. Telefonsamtalen gir fortidsreferansen for stillingskonstruksjonen."
 - handle: repair_mixed_activity_frames
   op: find_fix
   objective: obj-progressive-aspect-01
   bloom: analyze
-  prompt_md: Select the one token that is wrong/needs changing.
+  prompt_md: "Finn ordet som står feil i setningen."
   derived_from:
   - section_id: back-at-quiz-night
   tokens:
   - token_id: tok-1
-    text: Da
+    text: Mens
   - token_id: tok-2
     text: du
   - token_id: tok-3
     text: ringte,
   - token_id: tok-4
-    text: sto
+    text: satt
   - token_id: tok-5
     text: jeg
   - token_id: tok-6
     text: å
   - token_id: tok-7
-    text: ventet
+    text: sorterte
   - token_id: tok-8
-    text: på
-  - token_id: tok-9
-    text: bussen.
+    text: bildene.
   error_token_id: tok-6
-  feedback: 'Replace å with og: sto og ventet is the posture frame, so both verbs
-    must be in the past.'
+  feedback: >-
+    Bytt ut «å» med «og»: Mens du ringte, satt jeg og sorterte bildene. Begge verbene i stillingskonstruksjonen står i fortid.
 - handle: report_current_preparations
   op: write
   objective: obj-progressive-aspect-01
   bloom: apply
-  prompt_md: 'Write a short Norwegian description of a new birthday-visit scene. Describe
-    several people preparing a meal now: someone is decorating the room, someone is
-    cooking, someone is waiting by the door, and someone is resting briefly on a sofa.
-    Use holder på å + infinitive when posture is irrelevant, and use a present posture
-    frame such as sitter og, står og, or ligger og when posture is meaningful. Use
-    birthday-visit wording.'
+  prompt_md: "Mari spør: «Hva skjer hjemme før bursdagsbesøket?» Nora pynter rommet, Per lager suppe, Eva venter ved døra, og Ali ligger på sofaen og hviler. til Mari om hva alle gjør nå. Bruk både holder på å + infinitiv og en passende stillingskonstruksjon, for eksempel ligger og hviler."
   derived_from:
   - section_id: cumulative-transfer-preparing-birthday-visit
   response_language: 'no'
-  min_words: 25
-  max_words: 60
-  judge_prompt: Check the Norwegian response against the task and report evidence
-    for each criterion. Accept natural Bokmål variants when they preserve the requested
-    meanings and frame forms; do not require exact wording.
+  min_words: 35
+  max_words: 55
+  judge_prompt: "Judge the criteria message-purpose, fact-coverage, current-time, progressive-aspect as gating requirements. Valid anchor that must pass: «Hei Mari! Nå holder Nora på å pynte rommet med ballonger og bannere. Per holder på å lage suppe på kjøkkenet, Eva venter ved døra på gjestene, og Ali ligger på sofaen og hviler. Alt blir klart snart. Vi gleder oss!» Near-miss that must fail fact-coverage: «Hei! Alle gjør seg klare til festen nå.»"
   criteria:
-  - id: scene-coverage
-    instruction: Describes decorating, cooking, waiting by the door, and resting on
-      a sofa in natural Norwegian.
-  - id: present-activity-frames
-    instruction: Uses present-time activity frames to show actions happening now.
-  - id: neutral-frame
-    instruction: Uses at least one present holder på å + infinitive frame when posture
-      is irrelevant.
-  - id: posture-frame
-    instruction: Uses at least one present posture frame with sitter og, står og,
-      or ligger og when posture is meaningful.
-  - id: transfer-wording
-    instruction: Uses wording appropriate to the birthday-visit situation.
+  - id: message-purpose
+    instruction: The response is a Norwegian reply to Mari that helps her picture the current preparation
+      scene.
+  - id: fact-coverage
+    instruction: The response covers Nora decorating, Per making soup, Eva waiting by the door, and Ali
+      resting on the sofa.
+  - id: current-time
+    instruction: The response presents the supplied activities as happening now.
+  - id: neutral-frame-observation
+    instruction: Observe whether a present holder på å + infinitive frame appears and flag any form error
+      without failing the response.
+  - id: posture-frame-observation
+    instruction: Observe whether a suitable present posture frame appears and flag any form error without
+      failing the response.
+  - id: progressive-aspect
+    instruction: The response uses both a natural Norwegian present holder på å + infinitive construction
+      for an ongoing activity and a suitable present posture construction, such as «ligger og» for Ali
+      resting on the sofa.
 - handle: reconstruct_arrival_moment
   op: write
   objective: obj-progressive-aspect-01
   bloom: apply
-  prompt_md: Write a connected Norwegian account of the moment an unexpected birthday
-    guest arrived while preparations were underway. Describe what different people
-    were doing at that past moment. Use at least one holdt på å + infinitive frame
-    and at least one past posture frame, such as satt og skrev or sto og ventet; keep
-    both verbs in the past in every posture frame. Use birthday-visit wording.
+  prompt_md: "Mari spør: «Hva skjedde da bursdagsgjesten kom klokka sju?» Da pyntet Nora rommet, Per sto ved komfyren og laget suppe, Eva satt ved døra og sjekket gjestelista, og Ali hvilte på sofaen. til Mari om hva som var i gang da gjesten kom. Bruk holdt på å + infinitiv om Nora, og og mellom verbene i stillingskonstruksjonene."
   derived_from:
   - section_id: cumulative-transfer-preparing-birthday-visit
   response_language: 'no'
-  min_words: 30
+  min_words: 40
   max_words: 70
-  judge_prompt: Check the Norwegian response against the task and report evidence
-    for each criterion. Accept natural Bokmål variants that satisfy the required past-time
-    meanings and frame forms; do not require exact wording.
+  judge_prompt: 'Judge all criteria as gating requirements. The response must use holdt på å + infinitive
+    for Nora’s past ongoing activity and past posture frames with og and past forms for both verbs. Valid
+    anchor that must pass: «Da gjesten kom klokka sju, holdt Nora på å pynte rommet. Per sto ved komfyren
+    og lagde suppe, Eva satt ved døra og sjekket gjestelista, og Ali lå og hvilte på sofaen. Alt var nesten
+    klart da hun ringte på døra.»'
   criteria:
-  - id: coherent-past-scene
-    instruction: Describes a connected scene around the birthday guest's arrival in
-      natural Norwegian.
-  - id: past-holde-frame
-    instruction: Uses at least one holdt på å + infinitive frame for an activity in
-      progress at the past moment.
-  - id: past-posture-frame
-    instruction: Uses at least one posture frame with a past posture verb and a past
-      activity verb.
-  - id: tense-consistency
-    instruction: Keeps each activity frame internally consistent with the shared past
-      reference point.
-  - id: transfer-wording
-    instruction: Uses wording appropriate to the birthday-visit situation.
+  - id: reply-purpose
+    instruction: The response is a connected Norwegian reply explaining the scene to Mari.
+  - id: fact-coverage
+    instruction: The response covers all four supplied activities without contradicting the facts.
+  - id: arrival-reference
+    instruction: The response relates the activities to the guest’s arrival at seven.
+  - id: past-holde-frame-observation
+    instruction: The response uses holdt på å + infinitive for Nora’s past ongoing activity.
+  - id: past-posture-frame-observation
+    instruction: The response uses og with past forms for both verbs in each past posture frame.
 - handle: retrieval_and_review
   op: write
   objective: obj-progressive-aspect-01
   bloom: apply
-  prompt_md: Write a short Norwegian review. First explain the difference between holder
-    på å lage and står og lager. Then change both frames
-    to describe a past moment. Finish with one sentence using a taught present-time
-    activity frame about something happening around you now and one sentence using
-    a taught past-time activity frame about what you were doing at a specific time
-    yesterday.
+  prompt_md: "Studiepartneren spør om forskjellen mellom holder på å og står og, og hvordan uttrykkene brukes i fortid. Svar studiepartneren. Forklar forskjellen, oppgi fortidsformene, og lag egne eksempler på noe som skjer nå og noe som skjedde på et bestemt tidspunkt i går."
   derived_from:
   - section_id: retrieval-and-review
   response_language: 'no'
   min_words: 45
-  max_words: 90
-  judge_prompt: Check the Norwegian response against the task and report evidence
-    for each criterion. Accept natural Bokmål variants when they preserve the requested
-    meanings and grammar; do not require exact wording.
+  max_words: 80
+  judge_prompt: "Judge all criteria reply-purpose, meaning-difference, past-recasts, time-examples, example-form-observation as gating requirements. Valid anchor that must pass: «Holder på å lage framhever aktiviteten uten å si noe om kroppsstilling. Står og lager viser også at personen står. I fortid heter det holdt på å lage og sto og lagde. Nå holder jeg på å lage middag. Klokka åtte i går sto jeg og lagde middag.» The named activity forms illustrate the pattern; accept other suitable verbs. Near-miss that must fail meaning-difference: «De betyr akkurat det samme. I fortid bruker vi holdt og sto. Nå holder jeg på å lage middag, og i går sto jeg og lagde middag.» Good-message-with-form-error anchor that must fail example-form-observation: «Holder på å lage fokuserer på aktiviteten, mens står og lager viser stillingen. Fortidsformene er holdt på å lage og sto og lagde. Nå holder jeg på å lager middag. Klokka ni i går sto jeg og lagde middag.»"
   criteria:
-  - id: frame-difference
-    instruction: Explains that holder på å lage highlights ongoing activity without
-      stating posture, while står og lager presents standing posture and uses og with
-      a tense-marked activity verb.
-  - id: past-forms
-    instruction: Changes holder på å lage to holdt på å lage and står og lager to
-      sto og lagde.
-  - id: present-example
-    instruction: Writes one sentence about something happening now using a taught
-      present-time activity frame.
-  - id: past-example
-    instruction: Writes one sentence about what the learner was doing at a specific
-      time yesterday using a taught past-time activity frame.
+  - id: reply-purpose
+    instruction: The response is a Norwegian reply that answers the study partner’s full question.
+  - id: meaning-difference
+    instruction: The response explains that holde på å highlights an ongoing activity without specifying
+      posture, while står og also presents standing posture.
+  - id: past-recasts
+    instruction: The response gives the past forms for both patterns, using holdt på å + infinitive and a past posture verb + og + a past activity verb. Accept any suitable activity verb.
+  - id: time-examples
+    instruction: The response includes one current example and one past example tied to a specific time
+      yesterday.
+  - id: example-form-observation
+    instruction: The current and past examples use grammatical Norwegian verb forms and connectors appropriate to the described activity and time.
+- handle: review_notice_ongoing_focus
+  op: choose
+  objective: obj-progressive-aspect-01
+  bloom: understand
+  prompt_md: "Velg tolkningen som beskriver kontrasten i situasjonen."
+  derived_from:
+  - section_id: main-meaning-choice
+  stem_md: Da telefonen ringte klokka åtte, beskrev Amir ryddingen med enten enkel preteritum eller uttrykket
+    «holdt på å». Hvilken kontrast uttrykker aktivitetsrammen?
+  options:
+  - id: reversed-contrast
+    text: «Jeg ryddet kjøkkenet» fremhever en aktivitet som var i gang, mens «Jeg holdt på å rydde kjøkkenet»
+      rapporterer en avsluttet handling nøytralt.
+    correct: false
+    why: Dette snur kontrasten mellom enkel preteritum og aktivitetsrammen.
+  - id: completion-contrast
+    text: «Jeg holdt på å rydde kjøkkenet» sier at Amir var ferdig med ryddingen før klokka åtte.
+    correct: false
+    why: Aktivitetsrammen fremhever det som pågikk rundt det oppgitte tidspunktet; den sier ikke at handlingen
+      ble avsluttet.
+  - id: neutral-versus-focus
+    text: «Jeg ryddet kjøkkenet» rapporterer handlingen, mens «Jeg holdt på å rydde kjøkkenet» fremhever
+      at den pågikk rundt klokka åtte.
+    correct: true
+    why: Holdt på å plasserer aktiviteten i gang rundt det oppgitte tidspunktet i fortiden.
+  explanation_md: "Preteritum kan fortelle om en handling. Holdt på å framhever at handlingen var i gang."
+- handle: review_build_holde_pa_a_frame
+  op: recall_fill
+  objective: obj-progressive-aspect-01
+  bloom: apply
+  prompt_md: "Fullfør setningene om nåtid og fortid med riktig verbform."
+  derived_from:
+  - section_id: using-holde-pa-a
+  audio_target: Nå holder Jonas på å skrive brev. I går holdt Ida på å skrive brev.
+  segments:
+  - text_md: 'Nå '
+  - blank_id: present-holde
+    options:
+    - holder
+    - holdt
+    answer_index: 0
+  - text_md: ' Jonas på å '
+  - blank_id: present-activity
+    options:
+    - skrive
+    - skrev
+    answer_index: 0
+  - text_md: ' brev. I går '
+  - blank_id: past-holde
+    options:
+    - holder
+    - holdt
+    answer_index: 1
+  - text_md: ' Ida på å '
+  - blank_id: past-activity
+    options:
+    - skrive
+    - skrev
+    answer_index: 0
+  - text_md: ' brev.'
+  explanation_md: "Holder viser nåtid, holdt viser fortid, og aktivitetsverbet står i infinitiv etter å."
+- handle: review_choose_meaningful_activity_frame
+  op: choose
+  objective: obj-progressive-aspect-01
+  bloom: analyze
+  prompt_md: Velg paret som passer til begge scenene i dialogen.
+  derived_from:
+  - section_id: showing-posture-as-well-as-activity
+  stimulus:
+  - kind: dialogue
+    turns:
+    - speaker: Sara
+      text_md: «Ser du hva Ida og Jonas gjør?»
+    - speaker: Per
+      text_md: «Ida ligger på sofaen og leser i ei bok. Jonas lager mat på kjøkkenet, men jeg ser ham
+        ikke.»
+    - speaker: Sara
+      text_md: «Så vi vet ikke hvilken stilling Jonas har mens han lager maten?»
+    - speaker: Per
+      text_md: «Nettopp.»
+  options:
+  - id: neutral-and-unsupported-posture
+    text: Ida holder på å lese på sofaen. 2. Jonas sitter og lager mat.
+    correct: false
+    why: Den første setningen utelater stillingen, men den andre legger til en stilling vi ikke kjenner.
+  - id: wrong-posture-and-neutral
+    text: Ida sitter og leser på sofaen. 2. Jonas holder på å lage mat.
+    correct: false
+    why: Den nøytrale formuleringen passer til Jonas, men «sitter» stemmer ikke med at Ida har lagt seg
+      på sofaen.
+  - id: posture-and-unsupported-posture
+    text: Ida er på sofaen med ei bok. 2. Jonas står og lager mat.
+    correct: false
+    why: Den første setningen unngår en ubekreftet stilling, men den andre legger til at Jonas står.
+  - id: posture-and-neutral
+    text: Ida ligger og leser på sofaen. 2. Jonas holder på å lage mat.
+    correct: true
+    why: Stillingsformen bevarer den synlige opplysningen om at Ida ligger, mens den nøytrale formen unngår
+      å legge til en ukjent stilling for Jonas.
+  explanation_md: En stillingsform passer der stillingen er viktig; «holde på å» kan framheve en aktivitet
+    uten å si noe om stillingen.
+- handle: review_match_tense_posture_frame
+  op: recall_fill
+  objective: obj-progressive-aspect-01
+  bloom: apply
+  prompt_md: "Fullfør begge setningene om kroppsstilling med riktige presens- og preteritumsformer."
+  derived_from:
+  - section_id: posture-frames-present-past
+  audio_target: Nå står Per og venter på bussen. I går sto Per og ventet på bussen.
+  segments:
+  - text_md: 'Nå '
+  - blank_id: now-posture
+    options:
+    - står
+    - sto
+    answer_index: 0
+  - text_md: ' Per og '
+  - blank_id: now-activity
+    options:
+    - venter
+    - ventet
+    answer_index: 0
+  - text_md: ' på bussen. I går '
+  - blank_id: past-posture
+    options:
+    - står
+    - sto
+    answer_index: 1
+  - text_md: ' Per og '
+  - blank_id: past-activity
+    options:
+    - venter
+    - ventet
+    answer_index: 1
+  - text_md: ' på bussen.'
+  explanation_md: "I nåtidssituasjonen står begge verbene i presens, og i fortidssituasjonen står begge i preteritum."
+- handle: review_distinguish_a_from_og
+  op: recall_fill
+  objective: obj-progressive-aspect-01
+  bloom: apply
+  prompt_md: "Fullfør begge setningene med riktig bindeord og verbform."
+  derived_from:
+  - section_id: posture-frames-present-past
+  audio_target: Sara holder på å skrive brev. Jonas sitter og leser avisa.
+  segments:
+  - text_md: 'Sara holder på '
+  - blank_id: a-connector
+    options:
+    - å
+    - og
+    answer_index: 0
+  - text_md: ' '
+  - blank_id: a-verb
+    options:
+    - skrive
+    - skriver
+    answer_index: 0
+  - text_md: ' brev. Jonas sitter '
+  - blank_id: og-connector
+    options:
+    - å
+    - og
+    answer_index: 1
+  - text_md: ' '
+  - blank_id: og-verb
+    options:
+    - lese
+    - leser
+    answer_index: 1
+  - text_md: ' avisa.'
+  explanation_md: "Holde på følges av å og infinitiv. Et stillingsverb følges av og og et aktivitetsverb i samme tid."
+- handle: review_place_activity_right_time
+  op: recall_fill
+  objective: obj-progressive-aspect-01
+  bloom: apply
+  prompt_md: "Fullfør scenene fra nåtid og fortid med passende verbformer."
+  derived_from:
+  - section_id: choosing-present-or-past-focus
+  audio_target: Akkurat nå sitter jeg og leser. Da du ringte, holdt Per på å lage mat.
+  segments:
+  - text_md: 'Akkurat nå '
+  - blank_id: current-posture
+    options:
+    - sitter
+    - satt
+    answer_index: 0
+  - text_md: ' jeg og '
+  - blank_id: current-activity
+    options:
+    - leser
+    - leste
+    answer_index: 0
+  - text_md: '. Da du ringte, '
+  - blank_id: past-holde
+    options:
+    - holder
+    - holdt
+    answer_index: 1
+  - text_md: ' Per på å '
+  - blank_id: past-activity
+    options:
+    - lagde
+    - lage
+    answer_index: 1
+  - text_md: ' mat.'
+  explanation_md: "Akkurat nå viser til presens. Telefonsamtalen gir fortidsreferansen for uttrykket holdt på å."
+- handle: review_repair_mixed_activity_frames
+  op: choose
+  objective: obj-progressive-aspect-01
+  bloom: analyze
+  prompt_md: "Velg det riktige svaret."
+  derived_from:
+  - section_id: back-at-quiz-night
+  stem_md: "Ida spør: «Hva gjorde du mens jeg var ute?» Jonas satt ved skrivebordet og sorterte fotografier."
+  options:
+  - id: wrong-connector
+    text: Mens du var ute, satt jeg å sorterte bildene.
+    correct: false
+    why: I en stillingskonstruksjon i fortid forbindes verbene med «og», ikke «å».
+  - id: wrong-activity-tense
+    text: Mens du var ute, satt jeg og sorterer bildene.
+    correct: false
+    why: Når situasjonen er i fortid, må også aktivitetsverbet stå i fortid.
+  - id: infinitive-after-og
+    text: Mens du var ute, satt jeg og sortere bildene.
+    correct: false
+    why: Aktivitetsverbet etter «og» skal stå i fortid, ikke infinitiv.
+  - id: corrected-posture-frame
+    text: Mens du var ute, satt jeg og sorterte bildene.
+    correct: true
+    why: "Begge verbene står i fortid: «satt» og «sorterte»."
+  explanation_md: "I en stillingskonstruksjon i fortid står begge verbene i fortid, her satt og sorterte."

@@ -422,3 +422,19 @@ Imagine a different everyday situation. You arrive at a friend’s flat while se
 Without looking back, explain the difference between holder på å lage and står og lager. Then change both frames to describe a past moment. Finish by writing one sentence with a taught present-time activity frame about something happening around you now and one sentence with a taught past-time activity frame about what you were doing at a specific time yesterday.
 
 {{exercise: retrieval_and_review}}
+
+## Repetisjon {#repetisjon role=recap objectives=obj-progressive-aspect-01}
+
+{{exercise: review_notice_ongoing_focus}}
+
+{{exercise: review_build_holde_pa_a_frame}}
+
+{{exercise: review_choose_meaningful_activity_frame}}
+
+{{exercise: review_match_tense_posture_frame}}
+
+{{exercise: review_distinguish_a_from_og}}
+
+{{exercise: review_place_activity_right_time}}
+
+{{exercise: review_repair_mixed_activity_frames}}

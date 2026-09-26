@@ -41,7 +41,7 @@ success_criteria:
 exclusions:
 - open speaking assessment
 - learner-specific scoring
-approved_source_hash: af6e3f3b24d14f0b2fde2ebc47952b40aa30f17e24a06d593cc7fe4c8e18bb7e
+approved_source_hash: 0cd089d82aaddf60d5562f22da951845e18a87308699d2f258f3836e95ae6c81
 ---
 
 # Plan — Noen, noe, ingen, and ingenting

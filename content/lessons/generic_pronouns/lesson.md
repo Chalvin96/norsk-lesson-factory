@@ -390,4 +390,14 @@ Move to a new everyday situation. A swimming pool needs three kinds of text: dir
 
 Without returning to the explanation, briefly state when **man**, **en**, **du**, and **folk** are appropriate, then use each form in a new everyday sentence.
 
-{{exercise: retrieve-generic-pronoun-rule}}
+## Repetisjon {#repetisjon role=recap objectives=obj-generic-pronouns-01}
+
+{{exercise: notice-singular-agreement}}
+
+{{exercise: recognize-generic-en-subject}}
+
+{{exercise: discriminate-man-en-full-response}}
+
+{{exercise: discriminate-man-folk-full-response}}
+
+{{exercise: revise-generic-pronoun-message}}

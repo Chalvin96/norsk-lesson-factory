@@ -28,56 +28,28 @@ Maja and Eirik are preparing for an important project meeting that begins after 
 Hvordan går det med rapporten?
 :::
 
-::: {.reading translation='How is the report coming along?' dialogue_id='project-meeting' speaker_id='maja' speaker_name="Maja" character_id="maja"}
-How is the report coming along?
-:::
-
 ::: {.reading translation='Good. By tomorrow’s meeting, I will have finished writing the introduction.' dialogue_id='project-meeting' speaker_id='eirik' speaker_name="Eirik" character_id="eirik"}
 Bra. Innen møtet i morgen skal jeg ha skrevet ferdig innledningen.
-:::
-
-::: {.reading translation='Good. By tomorrow’s meeting, I will have finished writing the introduction.' dialogue_id='project-meeting' speaker_id='eirik' speaker_name="Eirik" character_id="eirik"}
-Good. By tomorrow’s meeting, I will have finished writing the introduction.
 :::
 
 ::: {.reading translation='What about the budget?' dialogue_id='project-meeting' speaker_id='maja' speaker_name="Maja" character_id="maja"}
 Hva med budsjettet?
 :::
 
-::: {.reading translation='What about the budget?' dialogue_id='project-meeting' speaker_id='maja' speaker_name="Maja" character_id="maja"}
-What about the budget?
-:::
-
 ::: {.reading translation='When the meeting begins, Nora will have checked all the figures.' dialogue_id='project-meeting' speaker_id='eirik' speaker_name="Eirik" character_id="eirik"}
 Når møtet begynner, vil Nora ha kontrollert alle tallene.
-:::
-
-::: {.reading translation='When the meeting begins, Nora will have checked all the figures.' dialogue_id='project-meeting' speaker_id='eirik' speaker_name="Eirik" character_id="eirik"}
-When the meeting begins, Nora will have checked all the figures.
 :::
 
 ::: {.reading translation='And the tests of the new solution?' dialogue_id='project-meeting' speaker_id='maja' speaker_name="Maja" character_id="maja"}
 Og testene av den nye løsningen?
 :::
 
-::: {.reading translation='And the tests of the new solution?' dialogue_id='project-meeting' speaker_id='maja' speaker_name="Maja" character_id="maja"}
-And the tests of the new solution?
-:::
-
 ::: {.reading translation='At our current rate, we will have completed all the tests before lunch.' dialogue_id='project-meeting' speaker_id='eirik' speaker_name="Eirik" character_id="eirik"}
 Med den farten vi holder nå, kommer vi til å ha gjennomført alle testene før lunsj.
 :::
 
-::: {.reading translation='At our current rate, we will have completed all the tests before lunch.' dialogue_id='project-meeting' speaker_id='eirik' speaker_name="Eirik" character_id="eirik"}
-At our current rate, we will have completed all the tests before lunch.
-:::
-
 ::: {.reading translation='Then we can present the entire project.' dialogue_id='project-meeting' speaker_id='maja' speaker_name="Maja" character_id="maja"}
 Da kan vi presentere hele prosjektet.
-:::
-
-::: {.reading translation='Then we can present the entire project.' dialogue_id='project-meeting' speaker_id='maja' speaker_name="Maja" character_id="maja"}
-Then we can present the entire project.
 :::
 
 Nobody is claiming that the introduction, budget check, or testing is complete now. Each action will be complete before a later point:
@@ -401,48 +373,24 @@ The next morning, before nine o’clock and several hours before the meeting, Ma
 Er vi klare?
 :::
 
-::: {.reading translation='Are we ready?' dialogue_id='project-meeting-next-morning' speaker_id='maja' speaker_name="Maja" character_id="maja"}
-Are we ready?
-:::
-
 ::: {.reading translation='Almost. I will have sent the final version to everyone before the meeting begins.' dialogue_id='project-meeting-next-morning' speaker_id='eirik' speaker_name="Eirik" character_id="eirik"}
 Nesten. Jeg skal ha sendt den siste versjonen til alle før møtet begynner.
-:::
-
-::: {.reading translation='Almost. I will have sent the final version to everyone before the meeting begins.' dialogue_id='project-meeting-next-morning' speaker_id='eirik' speaker_name="Eirik" character_id="eirik"}
-Almost. I will have sent the final version to everyone before the meeting begins.
 :::
 
 ::: {.reading translation='Nora is still working on the budget.' dialogue_id='project-meeting-next-morning' speaker_id='maja' speaker_name="Maja" character_id="maja"}
 Nora jobber fortsatt med budsjettet.
 :::
 
-::: {.reading translation='Nora is still working on the budget.' dialogue_id='project-meeting-next-morning' speaker_id='maja' speaker_name="Maja" character_id="maja"}
-Nora is still working on the budget.
-:::
-
 ::: {.reading translation='Yes, but by nine o’clock she will have checked the final figures.' dialogue_id='project-meeting-next-morning' speaker_id='eirik' speaker_name="Eirik" character_id="eirik"}
 Ja, men innen klokka ni vil hun ha kontrollert de siste tallene.
-:::
-
-::: {.reading translation='Yes, but by nine o’clock she will have checked the final figures.' dialogue_id='project-meeting-next-morning' speaker_id='eirik' speaker_name="Eirik" character_id="eirik"}
-Yes, but by nine o’clock she will have checked the final figures.
 :::
 
 ::: {.reading translation='The testing program is running faster now.' dialogue_id='project-meeting-next-morning' speaker_id='maja' speaker_name="Maja" character_id="maja"}
 Testprogrammet kjører raskere nå.
 :::
 
-::: {.reading translation='The testing program is running faster now.' dialogue_id='project-meeting-next-morning' speaker_id='maja' speaker_name="Maja" character_id="maja"}
-The testing program is running faster now.
-:::
-
 ::: {.reading translation='Great. Then it will have finished running all the tests before the presentation.' dialogue_id='project-meeting-next-morning' speaker_id='eirik' speaker_name="Eirik" character_id="eirik"}
 Flott. Da kommer det til å ha kjørt ferdig alle testene før presentasjonen.
-:::
-
-::: {.reading translation='Great. Then it will have finished running all the tests before the presentation.' dialogue_id='project-meeting-next-morning' speaker_id='eirik' speaker_name="Eirik" character_id="eirik"}
-Great. Then it will have finished running all the tests before the presentation.
 :::
 
 The scene now combines three perspectives:
@@ -547,3 +495,19 @@ A result supported by current evidence can use *kommer til å ha*:
 ## Short retrieval review {#short-retrieval-review role=recap objectives=obj-future-perfect-01}
 
 {{exercise: future_completion_final_retrieval}}
+
+## Repetisjon {#repetisjon role=recap objectives=obj-future-perfect-01}
+
+{{exercise: review_future_completion_timeline}}
+
+{{exercise: review_future_completion_form}}
+
+{{exercise: review_skal_ha_deadline_commitment}}
+
+{{exercise: review_vil_ha_future_viewpoint}}
+
+{{exercise: review_kommer_til_aa_ha_expected_result}}
+
+{{exercise: review_future_completion_viewpoint_choice}}
+
+{{exercise: review_present_future_and_future_completion_contrast}}

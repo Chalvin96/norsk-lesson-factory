@@ -377,3 +377,15 @@ Move to a new everyday situation. Nora and Emil are preparing to visit a friend.
 ## Final retrieval {#final-retrieval role=recap objectives=obj-object-pronoun-position-01}
 
 Without looking back, explain the placement difference among these three sentence types: an affirmative sentence, a negative sentence with one verb, and a negative sentence with two verbs. Then produce one Norwegian example of each using the same object pronoun. Your review should show that you can retrieve the placement pattern and transfer it to a new everyday context.
+
+## Repetisjon {#repetisjon role=recap objectives=obj-object-pronoun-position-01}
+
+{{exercise: review_birthday_pronoun_selection}}
+
+{{exercise: review_affirmative_pronoun_position}}
+
+{{exercise: review_one_verb_negative_position}}
+
+{{exercise: review_two_verb_negative_position}}
+
+{{exercise: review_one_or_two_verbs}}

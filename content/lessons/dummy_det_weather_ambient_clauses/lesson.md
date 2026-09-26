@@ -484,3 +484,17 @@ The next weekend, Jonas is staying at a cabin. Mina asks whether they can go for
 **Retrieve fixed-det weather rule**
 
 {{exercise: retrieve_fixed_det_weather_rule}}
+
+## Repetisjon {#repetisjon role=recap objectives=obj-dummy-det-weather-ambient-clauses-01}
+
+{{exercise: review_weather_verb_det}}
+
+{{exercise: review_ambient_det_or_named_subject}}
+
+{{exercise: review_ambient_adjective_form}}
+
+{{exercise: review_current_or_changing}}
+
+{{exercise: review_det_with_place}}
+
+{{exercise: review_det_in_each_clause}}

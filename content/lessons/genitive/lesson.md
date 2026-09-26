@@ -538,3 +538,13 @@ Without looking back, explain the two patterns in one or two simple English sent
 - the same connection with **til**.
 
 {{exercise: final_retrieval_s_and_til}}
+
+## Repetisjon {#repetisjon role=recap objectives=obj-genitive-01}
+
+{{exercise: review_identify_connection_roles}}
+
+{{exercise: review_form_s_label}}
+
+{{exercise: review_form_til_label}}
+
+{{exercise: review_discriminate_s_and_til}}

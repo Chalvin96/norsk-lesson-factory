@@ -46,7 +46,7 @@ success_criteria:
 exclusions:
 - open speaking assessment
 - learner-specific scoring
-approved_source_hash: 968a0b272557f76c25596fb277ba05e6ea657b6bd3f2b7032f68ef4121ee5934
+approved_source_hash: 528a6ee5a00af4c738d438e3f4573f5750659326ae53c83630b4201eac98ced3
 ---
 
 # Plan — Saying “the” with Norwegian Noun Endings

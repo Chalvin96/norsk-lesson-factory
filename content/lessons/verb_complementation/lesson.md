@@ -447,3 +447,11 @@ Use these questions when choosing a complement:
 3. Is the infinitive immediately after a modal such as kan, skal, vil, må or bør? Use a **bare infinitive**.
 
 {{exercise: final_retrieval}}
+
+## Repetisjon {#repetisjon role=recap objectives=obj-verb-complementation-01}
+
+{{exercise: review_infinitive_form_completion}}
+
+{{exercise: review_clause_structure_identification}}
+
+{{exercise: review_modal_boundary_completion}}

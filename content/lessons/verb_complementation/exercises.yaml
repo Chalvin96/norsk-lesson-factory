@@ -2,212 +2,97 @@
   op: choose
   objective: obj-verb-complementation-01
   bloom: understand
-  prompt_md: 'Read this cabin exchange: Mina asks «Har du bestemt deg for å bli med
-    på hytta?» Erik replies «Jeg håper å bli med, men sjefen sier at vi må levere
-    rapporten på fredag.» Mina asks «Kan du jobbe med rapporten i kveld?» Erik says
-    «Ja, jeg tror at jeg kan bli ferdig før torsdag.» Mina says «Da bør du begynne
-    å pakke også.» Erik promises «Jeg lover at jeg skal gi deg beskjed i morgen.»
-    Choose the complete reading. Identify who performs each action and which complement
-    contains another explicitly stated subject.'
+  prompt_md: "Velg tolkningen som passer til dialogen."
   derived_from:
   - section_id: weekend-deadline
-  stem_md: Choose the complete reading of Mina and Erik's cabin exchange.
+  stem_md: 'Mina: «Jeg håper å bli med på hytta.» Erik: «Sjefen sier at vi må levere rapporten fredag.» Mina: «Da bør du begynne å pakke.»'
   options:
-  - id: mina-reading
-    text: Mina is expected to come, Mina submits the report, Mina works tonight, Mina
-      packs, and Mina gives the answer; all actions have the same understood subject.
+  - id: all-mina
+    text: '«Jeg håper å bli med på hytta» — Mina is understood to come; «vi må levere rapporten fredag» — vi must submit it; «du bør begynne å pakke» — Mina is addressed and should pack.'
     correct: false
-    why: The exchange addresses Erik as du and jeg, and the report clause explicitly
-      states vi.
-  - id: mixed-reading
-    text: Erik comes, Erik alone submits the report, Erik works, Erik packs, and Mina
-      gives the answer; the at-clause has no separate subject.
+    why: The quoted pronoun du addresses Erik, not Mina.
+  - id: all-erik
+    text: '«Jeg håper å bli med på hytta» — Erik is understood to come; «vi må levere rapporten fredag» — vi must submit it; «du bør begynne å pakke» — Erik is addressed and should pack.'
     correct: false
-    why: The report clause has the explicit subject vi, and the final clause has the
-      explicit subject jeg.
-  - id: correct-reading
-    text: «Har du bestemt deg for å bli med på hytta?» — Erik is the person expected
-      to come; «Jeg håper å bli med» — Erik hopes to come; «sjefen sier at vi må levere
-      rapporten på fredag» — vi is the stated subject that has to submit; «Kan du
-      jobbe med rapporten i kveld?» — Erik can work tonight; «Da bør du begynne å
-      pakke også» — Erik should pack; «Jeg lover at jeg skal gi deg beskjed i morgen»
-      — Erik is the person who will give the answer. The report action has another
-      explicitly stated subject, vi.
+    why: Mina says the first-person jeg, so Erik is not the person who hopes to come.
+  - id: same-person-and-clause
+    text: '«Jeg håper å bli med på hytta» — Mina is understood to come; «vi må levere rapporten fredag» — vi must submit it; «du bør begynne å pakke» — Erik is addressed and should pack.'
     correct: true
-    why: The å-actions are understood as Erik’s actions, while the at-clause about
-      submitting explicitly states vi as its subject.
+    why: The å-infinitive links bli to Mina, the at-clause states vi, and du refers to Erik.
 - handle: same_person_infinitive_recognition
   op: choose
   objective: obj-verb-complementation-01
   bloom: understand
-  prompt_md: Classify every statement by identifying whether the person connected
-    to the first verb is the intended or possible performer, and mark which statements
-    use an å-infinitive for that relationship.
+  prompt_md: 'For hvert utsagn: Finn den underforståtte personen etter å, og avgjør om leddet er en å-infinitiv eller en fullstendig at-setning.'
   derived_from:
   - section_id: a-infinitive
-  stem_md: Choose the classification set that correctly marks the same-person å-infinitive
-    relationship.
+  stem_md: 'Erik håper å bli med. Mina planlegger å reise på fredag. Jeg håper at Mina reiser på fredag. Jeg tror at jeg forstår.'
   options:
-  - id: all-same
-    text: All four statements use an å-infinitive, and the first-verb subject performs
-      every second action.
-    correct: false
-    why: The last two statements use at-clauses, and the third explicitly names Mina
-      inside its clause.
-  - id: correct-classification
-    text: «Erik håper å bli med.» — Erik is the understood performer, and this is
-      the å-infinitive relationship. «Mina planlegger å reise på fredag.» — Mina is
-      the understood performer, and this is the å-infinitive relationship. «Jeg håper
-      at Mina reiser på fredag.» — Mina is explicitly stated in an at-clause, not
-      an å-infinitive. «Jeg tror at jeg forstår.» — this is a finite at-clause, not
-      an å-infinitive.
+  - id: speaker
+    text: '«Erik håper å bli med» — Erik er underforstått som den som blir med i en å-infinitiv; «Mina planlegger å reise på fredag» — Mina er underforstått som den som reiser i en å-infinitiv; «Jeg håper at Mina reiser på fredag» — Mina er uttrykt som subjekt i en fullstendig at-setning; «Jeg tror at jeg forstår» — jeg er uttrykt som subjekt i en fullstendig at-setning.'
     correct: true
-    why: The å-infinitive examples link the second action to the person connected
-      to the first verb; the at-clauses state their own finite clause structure.
-  - id: clause-as-infinitive
-    text: The first two statements use å-infinitives, but «Jeg håper at Mina reiser
-      på fredag.» also uses an å-infinitive because Mina is the performer.
+    why: I de to første setningene forstås subjektet til infinitiven ut fra personen knyttet til hovedverbet. At-setningene har hvert sitt uttrykte subjekt.
+  - id: listener
+    text: '«Erik håper å bli med» — Erik er uttrykt i en fullstendig at-setning; «Mina planlegger å reise på fredag» — Mina er uttrykt i en fullstendig at-setning; «Jeg håper at Mina reiser på fredag» — Mina står i en å-infinitiv; «Jeg tror at jeg forstår» — jeg står i en å-infinitiv.'
     correct: false
-    why: A stated subject and finite verb after at form a complete clause, not an
-      å-infinitive.
+    why: De to første setningene har ikke et uttrykt subjekt etter å. Hovedverbet angir hvem som utfører handlingen.
+  - id: earlier-person
+    text: '«Erik håper å bli med» — Erik er underforstått som den som blir med i en å-infinitiv; «Mina planlegger å reise på fredag» — Mina er underforstått som den som reiser i en å-infinitiv; «Jeg håper at Mina reiser på fredag» — jeg er uttrykt som subjekt i en fullstendig at-setning; «Jeg tror at jeg forstår» — jeg er uttrykt som subjekt i en fullstendig at-setning.'
+    correct: false
+    why: I «Jeg håper at Mina reiser» er Mina subjektet i at-setningen; i «Jeg tror at jeg forstår» er jeg subjektet.
 - handle: infinitive_form_completion
-  op: recall_fill
+  op: write
   objective: obj-verb-complementation-01
   bloom: apply
-  prompt_md: Complete each sentence with å and the supplied verb in its infinitive
-    form. Do not use a present-tense ending after å.
-  explanation_md: "Use å before an infinitive, at before a finite content clause, and a bare infinitive directly after a modal."
+  prompt_md: "Fullfør «Maja bestemmer seg for ___ ___ i morgen» med et uttrykk om reisen."
+  explanation_md: Etter «bestemmer seg for» bruker vi å og et verb i infinitiv.
   derived_from:
   - section_id: a-infinitive
-  audio_target: "Hun prøver å komme tidlig. Mina planlegger å reise på fredag. De prøver å bli ferdige tidlig. Jeg håper å lære mer norsk."
-  segments:
-  - text_md: 'Hun prøver '
-  - blank_id: try-marker
-    options:
-    - å
-    - at
-    answer_index: 0
-  - text_md: ' '
-  - blank_id: try-form
-    options:
-    - komme
-    - kommer
-    answer_index: 0
-  - text_md: ' tidlig. Mina planlegger '
-  - blank_id: plan-marker
-    options:
-    - å
-    - at
-    answer_index: 0
-  - text_md: ' '
-  - blank_id: plan-form
-    options:
-    - reise
-    - reiser
-    answer_index: 0
-  - text_md: ' på fredag. De prøver '
-  - blank_id: finish-marker
-    options:
-    - å
-    - at
-    answer_index: 0
-  - text_md: ' '
-  - blank_id: finish-form
-    options:
-    - bli
-    - blir
-    answer_index: 0
-  - text_md: ' ferdige tidlig. Jeg håper '
-  - blank_id: learn-marker
-    options:
-    - å
-    - at
-    answer_index: 0
-  - text_md: ' '
-  - blank_id: learn-form
-    options:
-    - lære
-    - lærer
-    answer_index: 0
-  - text_md: ' mer norsk.'
+  response_language: 'no'
+  judge_prompt: Check infinitive-phrase. Accept harmless capitalization or punctuation differences.
+  criteria:
+  - id: infinitive-phrase
+    instruction: The response is a natural two-word å-infinitive meaning “to travel,” such as «å reise» or «å dra».
 - handle: clause_structure_identification
-  op: recall_fill
+  op: write
   objective: obj-verb-complementation-01
-  bloom: understand
-  prompt_md: In each sentence, fill in the subject and finite verb inside the overt
-    at-clause.
-  explanation_md: "An at-clause contains its own subject and finite verb; it is a complete clause rather than an infinitive phrase."
+  bloom: apply
+  prompt_md: "Erik jobber sent, og Mina vet det. Fullfør «Mina vet ___» med en at-setning på fire ord."
+  explanation_md: En fullstendig at-setning har eget subjekt og finitt verb.
   derived_from:
   - section_id: at-complete-clause
-  audio_target: "Sjefen sier at vi må levere rapporten på fredag. Mina vet at Erik jobber i kveld. Jeg tror at bussen kommer snart."
-  segments:
-  - text_md: 'Sjefen sier at '
-  - blank_id: clause-one-subject
-    options:
-    - vi
-    - han
-    - Erik
-    answer_index: 0
-  - text_md: ' '
-  - blank_id: clause-one-finite
-    options:
-    - må
-    - kan
-    - jobber
-    answer_index: 0
-  - text_md: ' levere rapporten på fredag. Mina vet at '
-  - blank_id: clause-two-subject
-    options:
-    - Erik
-    - vi
-    - bussen
-    answer_index: 0
-  - text_md: ' '
-  - blank_id: clause-two-finite
-    options:
-    - jobber
-    - kommer
-    - må
-    answer_index: 0
-  - text_md: ' i kveld. Jeg tror at '
-  - blank_id: clause-three-subject
-    options:
-    - bussen
-    - han
-    - Mina
-    answer_index: 0
-  - text_md: ' '
-  - blank_id: clause-three-finite
-    options:
-    - kommer
-    - jobber
-    - kan
-    answer_index: 0
-  - text_md: ' snart.'
+  response_language: 'no'
+  judge_prompt: Check finite-clause. Accept harmless capitalization, final punctuation, and natural Norwegian verbs meaning “works.”
+  criteria:
+  - id: finite-clause
+    instruction: The response is a four-word at-clause stating that Erik works late, such as «at Erik jobber sent» or «at Erik arbeider sent».
 - handle: reporting_with_at
   op: build
   objective: obj-verb-complementation-01
   bloom: apply
-  prompt_md: 'Build the sentence that reports this fact: Mina says that Erik is working
-    tonight. Use the full overt at-clause pattern with an explicit subject and a finite
-    verb.'
+  prompt_md: "Sett sammen setningen der Erik forteller Nora at han tar kveldsvakten."
+  stimulus:
+  - kind: dialogue
+    turns:
+    - speaker: Nora
+      text_md: Hva gjør du i kveld?
+    - speaker: Erik
+      text_md: Jeg tar kveldsvakten.
   derived_from:
   - section_id: at-complete-clause
   tokens:
   - token_id: report-1
-    text: Mina
+    text: Erik
   - token_id: report-2
     text: sier
   - token_id: report-3
     text: at
   - token_id: report-4
-    text: Erik
+    text: han
   - token_id: report-5
-    text: jobber
+    text: tar
   - token_id: report-6
-    text: i
-  - token_id: report-7
-    text: kveld.
+    text: kveldsvakten.
   answer_order:
   - report-1
   - report-2
@@ -215,45 +100,45 @@
   - report-4
   - report-5
   - report-6
-  - report-7
 - handle: meaning_contrast_selection
   op: choose
   objective: obj-verb-complementation-01
-  bloom: understand
-  prompt_md: 'Choose the completion set that matches all three meanings. Use the full
-    overt at form for the finite content clause: I hope to leave on Friday; I hope
-    that Mina leaves on Friday; I think that I am leaving early.'
+  bloom: analyze
+  prompt_md: "Velg setningen som gjengir Minas to ønsker riktig."
+  stimulus:
+  - kind: dialogue
+    turns:
+    - speaker: Mina
+      text_md: «Jeg vil gjerne dra på fredag.»
+    - speaker: Mina
+      text_md: «Det hadde vært fint om Leo dro den dagen også.»
   derived_from:
   - section_id: compare-complements
-  stem_md: Choose the completion set that matches all three meanings.
   options:
-  - id: correct-contrast
-    text: «Jeg håper å reise på fredag.» — I hope to leave on Friday. «Jeg håper at
-      Mina reiser på fredag.» — I hope that Mina leaves on Friday. «Jeg tror at jeg
-      drar tidlig.» — I think that I am leaving early.
+  - id: leo-twice
+    text: «Mina håper at Leo reiser fredag, og Leo håper å reise fredag.»
+    correct: false
+    why: This changes both who is expected to make the first journey and whose hope the second statement reports.
+  - id: both-travelers
+    text: «Mina håper å reise fredag, og hun håper at Leo reiser fredag.»
     correct: true
-    why: The first sentence uses an å-infinitive for the same understood performer,
-      while the second and third use complete at-clauses with explicit subjects.
-  - id: wrong-complement-set
-    text: «Jeg håper at jeg reiser på fredag.» — I hope that I leave on Friday. «Jeg
-      håper å reise på fredag.» — I hope to leave on Friday. «Jeg tror å dra tidlig.»
-      — I think to leave early.
+    why: The å-infinitive presents Mina's hoped-for action, while the at-clause explicitly assigns the other trip to Leo.
+  - id: mina-twice
+    text: «Mina håper å reise fredag, og Leo håper at Mina reiser fredag.»
     correct: false
-    why: The second sentence does not state Mina as the performer, and the neutral
-      pattern practised after tro is a finite content clause with overt at.
-  - id: wrong-first-verb
-    text: «Jeg planlegger å dra tidlig.» — I plan to leave early. «Jeg håper at Mina
-      reiser på fredag.» — I hope that Mina leaves on Friday. «Jeg tror at jeg drar
-      tidlig.» — I think that I am leaving early.
-    correct: false
-    why: The first sentence changes the supplied first verb from håper to planlegger,
-      so it does not match the requested meaning.
+    why: This changes whose hope the second statement reports.
 - handle: subject_change_transformation
   op: build
   objective: obj-verb-complementation-01
   bloom: apply
-  prompt_md: 'Build the transformed sentence for this meaning: Mina hopes that Erik
-    leaves on Friday. The new performer is Erik, so use the full overt at-clause.'
+  prompt_md: "Skriv en setning om Minas håp for Eriks reise på fredag, med en fullstendig at-setning."
+  stimulus:
+  - kind: dialogue
+    turns:
+    - speaker: Mina
+      text_md: «Det hadde vært fint om Erik tok turen på fredag.»
+    - speaker: Nora
+      text_md: «Hva håper du på?»
   derived_from:
   - section_id: compare-complements
   tokens:
@@ -280,54 +165,30 @@
   - change-6
   - change-7
 - handle: modal_boundary_completion
-  op: recall_fill
+  op: write
   objective: obj-verb-complementation-01
   bloom: apply
-  prompt_md: Complete each sentence with the supplied verb in its bare infinitive.
-    The sentence already shows that no å is written after the modal.
-  explanation_md: "A modal takes the bare infinitive directly, without å."
+  prompt_md: "Nora har hjemmekontor i dag. Fullfør setningen om at hun kan fortsette slik i morgen: «I morgen kan Nora ___ hjemme.»"
+  explanation_md: Etter et modalverb følger infinitiven uten å.
   derived_from:
   - section_id: bare-infinitives
-  audio_target: "Kan du jobbe med rapporten i kveld? Vi skal prøve å dra før åtte. Jeg må levere rapporten på fredag. Erik bør begynne å pakke. De vil reise tidlig."
-  segments:
-  - text_md: 'Kan du '
-  - blank_id: kan-form
-    options:
-    - jobbe
-    - jobber
-    answer_index: 0
-  - text_md: ' med rapporten i kveld? Vi skal '
-  - blank_id: skal-form
-    options:
-    - prøve
-    - prøver
-    answer_index: 0
-  - text_md: ' å dra før åtte. Jeg må '
-  - blank_id: må-form
-    options:
-    - levere
-    - leverer
-    answer_index: 0
-  - text_md: ' rapporten på fredag. Erik bør '
-  - blank_id: bør-form
-    options:
-    - begynne
-    - begynner
-    answer_index: 0
-  - text_md: ' å pakke. De vil '
-  - blank_id: vil-form
-    options:
-    - reise
-    - reiser
-    answer_index: 0
-  - text_md: ' tidlig.'
+  response_language: 'no'
+  judge_prompt: Check bare-infinitive. Accept harmless capitalization, final punctuation, and natural Norwegian verbs meaning “work.”
+  criteria:
+  - id: bare-infinitive
+    instruction: The response is a bare infinitive meaning “work,” such as «arbeide» or «jobbe».
 - handle: complement_chain_construction
   op: build
   objective: obj-verb-complementation-01
   bloom: apply
-  prompt_md: 'Build the sentence meaning: We will try to leave before eight. Use a
-    bare infinitive immediately after the modal and å before the infinitive after
-    prøve.'
+  prompt_md: "Sett sammen gruppas plan i én setning. Bruk skal med infinitiv uten å, fulgt av en infinitiv med å."
+  stimulus:
+  - kind: dialogue
+    turns:
+    - speaker: Nora
+      text_md: «Rekker dere avgangen før klokken slår åtte?»
+    - speaker: Mina
+      text_md: «Vi gjør et forsøk.»
   derived_from:
   - section_id: bare-infinitives
   tokens:
@@ -357,61 +218,65 @@
   op: recall_fill
   objective: obj-verb-complementation-01
   bloom: apply
-  prompt_md: 'Choose the written marker for each structure: å before an infinitive,
-    overt at before a finite content clause, or a bare infinitive with no å after
-    a modal.'
+  prompt_md: Fullfør hvert tomrom med alternativet som passer.
+  explanation_md: Bruk å foran infinitiv, at foran en fullstendig setning og ingen infinitivsmerke etter et modalverb.
   derived_from:
   - section_id: written-forms
-  audio_target: "Jeg prøver å forstå. Jeg tror at du forstår. Jeg kan komme."
+  audio_target: Lina håper å finne en ledig plass. Naboen sier at døra er åpen. Vi må gå snart.
   segments:
-  - text_md: 'Jeg prøver '
+  - text_md: 'Lina håper '
   - blank_id: written-infinitive
     options:
     - å
     - at
     answer_index: 0
-  - text_md: ' forstå. Jeg tror '
+  - text_md: ' finne en ledig plass. Naboen sier '
   - blank_id: written-clause
     options:
-    - at
     - å
-    answer_index: 0
-  - text_md: ' du forstår. Jeg kan '
+    - at
+    answer_index: 1
+  - text_md: ' døra er åpen. Vi må '
   - blank_id: written-modal
     options:
-    - komme
-    - å komme
+    - gå
+    - å gå
     answer_index: 0
   - text_md: .
 - handle: targeted_error_repair
   op: find_fix
   objective: obj-verb-complementation-01
   bloom: analyze
-  prompt_md: Select the one token that is wrong/needs changing.
+  prompt_md: "Finn ordet som må endres."
   derived_from:
   - section_id: common-mistakes
   tokens:
   - token_id: repair-1
     text: Vi
   - token_id: repair-2
-    text: prøver
+    text: planlegger
   - token_id: repair-3
     text: å
   - token_id: repair-4
-    text: kommer
+    text: reiser
   - token_id: repair-5
-    text: tidlig.
+    text: før siste buss.
   error_token_id: repair-4
-  feedback: Replace «kommer» with the infinitive «komme» after «å»; the corrected
-    sentence is «Vi prøver å komme tidlig.»
+  feedback: Bytt ut «reiser» med infinitiven «reise» etter «å».
 - handle: return_to_scene_reconstruction
   op: build
   objective: obj-verb-complementation-01
   bloom: apply
-  prompt_md: 'Build the three-sentence exchange from these cues: the boss says that
-    the report is approved; you can come along; I will try to leave the office at
-    three. Include one overt at-clause, one modal with a bare infinitive, and one
-    å-infinitive after prøve.'
+  prompt_md: "Sett sammen Eriks tre oppdateringer: Fortell med en at-setning hva sjefen sier om dokumentet, hva Erik kan gjøre nå, og hva han har tenkt å prøve før middag."
+  stimulus:
+  - kind: dialogue
+    turns:
+    - speaker: Sjefen
+      text_md: «Alt ser bra ut; dokumentet trenger ingen flere endringer.»
+    - speaker: Mina
+      text_md: «Betyr det at du får tid til hytteturen?»
+    - speaker: Erik
+      text_md: «Ja, og jeg vil forsøke å være på hytta før middagen begynner.»
   derived_from:
   - section_id: back-to-mina-erik
   tokens:
@@ -422,19 +287,19 @@
   - token_id: scene-3
     text: at
   - token_id: scene-4
-    text: rapporten
+    text: dokumentet
   - token_id: scene-5
     text: er
   - token_id: scene-6
-    text: godkjent.
+    text: ferdig.
   - token_id: scene-7
-    text: Du
+    text: Jeg
   - token_id: scene-8
     text: kan
   - token_id: scene-9
-    text: bli
+    text: dra
   - token_id: scene-10
-    text: med.
+    text: med dere.
   - token_id: scene-11
     text: Jeg
   - token_id: scene-12
@@ -444,15 +309,11 @@
   - token_id: scene-14
     text: å
   - token_id: scene-15
-    text: gå
+    text: komme
   - token_id: scene-16
-    text: fra
+    text: før
   - token_id: scene-17
-    text: kontoret
-  - token_id: scene-18
-    text: klokka
-  - token_id: scene-19
-    text: tre.
+    text: middag.
   answer_order:
   - scene-1
   - scene-2
@@ -471,87 +332,84 @@
   - scene-15
   - scene-16
   - scene-17
-  - scene-18
-  - scene-19
 - handle: dinner_plan_transfer
-  op: build
-  objective: obj-verb-complementation-01
-  bloom: apply
-  prompt_md: 'Build the three-sentence dinner message from these meanings: Nora plans
-    to eat dinner; Jonas says that he is working late; the guests can come at seven.
-    Use an å-infinitive, an overt at-clause, and a modal with a bare infinitive.'
-  derived_from:
-  - section_id: transfer-everyday-situation
-  tokens:
-  - token_id: dinner-1
-    text: Nora
-  - token_id: dinner-2
-    text: planlegger
-  - token_id: dinner-3
-    text: å
-  - token_id: dinner-4
-    text: spise
-  - token_id: dinner-5
-    text: middag.
-  - token_id: dinner-6
-    text: Jonas
-  - token_id: dinner-7
-    text: sier
-  - token_id: dinner-8
-    text: at
-  - token_id: dinner-9
-    text: han
-  - token_id: dinner-10
-    text: jobber
-  - token_id: dinner-11
-    text: sent.
-  - token_id: dinner-12
-    text: Gjestene
-  - token_id: dinner-13
-    text: kan
-  - token_id: dinner-14
-    text: komme
-  - token_id: dinner-15
-    text: klokka
-  - token_id: dinner-16
-    text: sju.
-  answer_order:
-  - dinner-1
-  - dinner-2
-  - dinner-3
-  - dinner-4
-  - dinner-5
-  - dinner-6
-  - dinner-7
-  - dinner-8
-  - dinner-9
-  - dinner-10
-  - dinner-11
-  - dinner-12
-  - dinner-13
-  - dinner-14
-  - dinner-15
-  - dinner-16
-- handle: final_retrieval
   op: write
   objective: obj-verb-complementation-01
   bloom: apply
-  prompt_md: Without looking back, write three short connected sentences in Norwegian
-    about tomorrow's cabin trip. Include one planned action with an å-infinitive,
-    one complete statement with an at-clause, and one modal ability with a bare infinitive.
-    Choose each written complement from its meaning and structure.
+  prompt_md: "Skriv en oppdatering på norsk til vennegjengen ut fra notatene: Nora har ansvar for middagen klokka 19. Jonas er på jobb til klokka 18. Gjestebidrag: brød eller salat. Bruk setningsmønstre fra leksjonen til å beskrive planen, gjengi opplysningen fra Jonas og si hva gjestene kan gjøre."
+  min_words: 45
+  max_words: 65
+  explanation_md: "Velg leddsetningsmønstre som passer naturlig til opplysningene og formålet."
+  derived_from:
+  - section_id: transfer-everyday-situation
+  response_language: 'no'
+  judge_prompt: "Evaluate dinner-facts, audience-purpose, a-infinitive, content-clause, and modal-bare-infinitive as gating criteria. Accept natural Bokmål wording and equivalent phrases that preserve the requested meanings and complement structures."
+  criteria:
+  - id: dinner-facts
+    instruction: The message communicates the dinner time, Jonas's work end time, and what the guests may bring.
+  - id: audience-purpose
+    instruction: The response is a coherent update addressed appropriately to the friend group.
+  - id: a-infinitive
+    instruction: Uses a natural å-infinitive with å followed by an infinitive to express Nora's dinner plan.
+  - id: content-clause
+    instruction: Uses a finite content clause to report Jonas's working hours, with an explicit subject and finite verb. Accept natural use or omission of at.
+  - id: modal-bare-infinitive
+    instruction: Uses a modal followed directly by a bare infinitive to say what the guests may bring.
+- handle: final_retrieval
+  op: write
+  objective: obj-verb-complementation-01
+  bloom: analyze
+  prompt_md: "Til: Mina. Utkast: «Hei! Jeg planlegger at dra klokka fire. Sjefen sier å rapporten er ferdig. Jeg kan å møte deg ved bilen. Vi sees!» Fakta som må beholdes: avreise klokka fire, rapporten er ferdig og møte ved bilen. Skriv om meldingen og rett de tre feilene."
+  min_words: 30
+  max_words: 45
+  explanation_md: "Riktige mønstre er planlegger å dra, sier at rapporten er ferdig og kan møte."
   derived_from:
   - section_id: quick-review
   response_language: 'no'
-  judge_prompt: Check the three sentences against the task. Accept natural Bokmål
-    variants when each requested pattern and meaning is clear, and report evidence
-    for each criterion.
+  judge_prompt: "Evaluate preserved-facts, message-purpose, and complement-corrections; add no other gating requirements."
   criteria:
-  - id: planned-action
-    instruction: Includes one planned action with å followed by an infinitive.
-  - id: overt-content-clause
-    instruction: Includes one complete statement introduced by overt at, with its
-      own subject and finite verb.
-  - id: modal-bare-infinitive
-    instruction: Includes one modal followed directly by a bare infinitive without
-      å.
+  - id: preserved-facts
+    instruction: The revision preserves departure at four, the completed report, and meeting by the car.
+  - id: message-purpose
+    instruction: The response is a coherent message to Mina.
+  - id: complement-corrections
+    instruction: The revision corrects all three visible errors by using an å-infinitive after planlegger, a finite content clause after sier, and a bare infinitive after kan.
+- handle: review_infinitive_form_completion
+  op: write
+  objective: obj-verb-complementation-01
+  bloom: apply
+  prompt_md: "Nora må låse døra før hun legger seg. Fullfør «Nora må huske ___ ___ døra før hun legger seg» med to norske ord."
+  explanation_md: Etter «huske» bruker vi «å» foran et verb i infinitiv.
+  derived_from:
+  - section_id: a-infinitive
+  response_language: 'no'
+  judge_prompt: Check infinitive-phrase. Accept harmless capitalization or punctuation differences.
+  criteria:
+  - id: infinitive-phrase
+    instruction: The response is a natural two-word å-infinitive meaning “to lock,” such as «å låse».
+- handle: review_clause_structure_identification
+  op: write
+  objective: obj-verb-complementation-01
+  bloom: apply
+  prompt_md: "Et fergeselskap opplyser at dagens avgang er klokka ti. Fullfør «Selskapet forteller ___» med en at-setning på fem ord."
+  explanation_md: En fullstendig at-setning har eget subjekt og finitt verb.
+  derived_from:
+  - section_id: at-complete-clause
+  response_language: 'no'
+  judge_prompt: Check finite-clause. Accept harmless capitalization, final punctuation, and natural Bokmål variants stating that the ferry departs at ten.
+  criteria:
+  - id: finite-clause
+    instruction: The response is a five-word at-clause stating that the ferry leaves at ten, such as «at ferga går klokka ti» or «at båten drar klokka ti».
+- handle: review_modal_boundary_completion
+  op: write
+  objective: obj-verb-complementation-01
+  bloom: apply
+  prompt_md: "Maja har fått beskjed om at resepten er klar. Skriv hva hun må gjøre før apoteket stenger: «Maja må ___ resepten før apoteket stenger.»"
+  explanation_md: Et modalverb står rett foran et verb i infinitiv uten å.
+  derived_from:
+  - section_id: bare-infinitives
+  response_language: 'no'
+  judge_prompt: Check bare-infinitive. Accept harmless capitalization, final punctuation, and natural Norwegian verbs meaning “collect or pick up the prescription.”
+  criteria:
+  - id: bare-infinitive
+    instruction: The response is a bare infinitive meaning “collect or pick up the prescription,” such as «hente».

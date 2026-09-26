@@ -543,3 +543,17 @@ The ending would not work naturally if every speaker used seg. Each reflexive pr
 ## Review: Recall reflexive forms {#short-retrieval-and-review role=recap objectives=obj-reflexive-verbs-01}
 
 {{exercise: recall_reflexive_forms}}
+
+## Repetisjon {#repetisjon role=recap objectives=obj-reflexive-verbs-01}
+
+{{exercise: review_notice_reflexive_reference}}
+
+{{exercise: review_match_subject_and_reflexive_pronoun}}
+
+{{exercise: review_complete_everyday_reflexive_actions}}
+
+{{exercise: review_maintain_required_reflexive_expression}}
+
+{{exercise: review_choose_reflexive_or_ordinary_object}}
+
+{{exercise: review_prepare_for_a_new_departure}}

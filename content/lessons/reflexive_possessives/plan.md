@@ -43,7 +43,7 @@ success_criteria:
 exclusions:
 - open speaking assessment
 - learner-specific scoring
-approved_source_hash: 57431259062e196c7adf18fcf0bab0232307f5ea8418b0b1d40b07ba1e724a21
+approved_source_hash: 88365ff13a446925a30a7f26d49d4d12af18112a3a3e638ade062e7a375e6a31
 ---
 
 # Plan — Owning Your Own: sin, si, sitt, sine

@@ -624,3 +624,17 @@ Rewrite a short planning conversation in which every speaker repeats complete ac
 Without looking back, explain what each target form points to: an omitted action, shared information, a repeated action, willing acceptance, a shared reaction or a manner of doing something. Then continue six brief exchanges about a new volunteer event, using omission, det, gjøre det, gjerne, samme her and slik once each in a natural response.
 
 {{exercise: retrieval_and_review}}
+
+## Repetisjon {#repetisjon role=recap objectives=obj-ellipsis-anaphora-01}
+
+{{exercise: review_omission_modal}}
+
+{{exercise: review_det_fact}}
+
+{{exercise: review_gjore_det_action}}
+
+{{exercise: review_gjerne_acceptance}}
+
+{{exercise: review_samme_her_reaction}}
+
+{{exercise: review_slik_method}}

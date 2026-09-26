@@ -46,7 +46,7 @@ success_criteria:
 exclusions:
 - open speaking assessment
 - learner-specific scoring
-approved_source_hash: 6f4646fc36a26fbdcd5ad9d003a6cf7b16f4d3204c1ba24da71588bcd0e81331
+approved_source_hash: 1eb5aaa25def4ad743552dd29abcdff643df7ec6ddac6b41ce65c20034050db9
 ---
 
 # Plan — Present Tense for Now and Habits

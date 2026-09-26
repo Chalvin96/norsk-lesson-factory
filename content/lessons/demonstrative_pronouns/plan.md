@@ -46,7 +46,7 @@ success_criteria:
 exclusions:
 - open speaking assessment
 - learner-specific scoring
-approved_source_hash: 6b9cb3e18df4b780215df288a49093155e7995c0ddfa3d41a4270c24d49f3cee
+approved_source_hash: 06e2f4889924865c3aab01144fe0bae1bfb57ae16fcbfe553510f6b1fcd2eff5
 ---
 
 # Plan — This, That, These, and Those in Norwegian

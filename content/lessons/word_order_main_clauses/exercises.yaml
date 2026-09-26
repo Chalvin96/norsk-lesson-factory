@@ -1,10 +1,36 @@
+- handle: notice_subject_first_order
+  op: recall_fill
+  objective: obj-word-order-main-clauses-01
+  bloom: understand
+  prompt_md: "Choose the sentence with natural placement of the sentence adverb."
+  stimulus:
+  - kind: dialogue
+    turns:
+    - speaker: Context
+      text_md: Maja sier at Sara ikke kommer i dag.
+  explanation_md: I en nøytral subjektførstsetning står setningsadverbet «ikke» etter det finitte verbet.
+  derived_from:
+  - section_id: subject-first-statements
+  segments:
+  - text_md: 'Maja sier: «'
+  - blank_id: subject-first-notice
+    options:
+    - Sara ikke kommer i dag.
+    - Sara kommer ikke i dag.
+    - Kommer Sara ikke i dag?
+    answer_index: 1
+  - text_md: »
+  audio_target: 'Maja sier: «Sara kommer ikke i dag.»'
 - handle: build_subject_first_statements
   op: build
   objective: obj-word-order-main-clauses-01
   bloom: apply
-  prompt_md: At the café, Maja describes people and activities. Build the subject-first
-    statement meaning “Sara is coming at ten.” Reorder all supplied tokens so the
-    subject comes first and the present-tense verb comes immediately after it.
+  prompt_md: "Put together the sentence with the subject first."
+  stimulus:
+  - kind: dialogue
+    turns:
+    - speaker: Context
+      text_md: Sara is coming at ten.
   derived_from:
   - section_id: subject-first-statements
   tokens:
@@ -25,87 +51,60 @@
   op: recall_fill
   objective: obj-word-order-main-clauses-01
   bloom: understand
-  prompt_md: Identify the opening phrase, present-tense verb, and subject in each
-    Norwegian statement. Fill the three slots in that order. Treat each multiword
-    opening phrase as one sentence element; use the English meaning cue to select
-    the intended taught forms.
-  explanation_md: "A Norwegian main clause keeps the finite verb in second position, including after a fronted phrase; yes/no questions put it first."
+  prompt_md: "Choose the sentence with the correct word order in each situation."
+  stimulus:
+  - kind: dialogue
+    turns:
+    - speaker: Maja
+      text_md: «Hvor møter Maja Jonas?»
+    - speaker: Context
+      text_md: Maja møter Jonas på den lille kafeen.
+    - speaker: Maja
+      text_md: «Når møtes gruppen her?»
+    - speaker: Context
+      text_md: Gruppen møtes her hver lørdagsmorgen.
+    - speaker: Maja
+      text_md: «Hvor sitter studentene?»
+    - speaker: Context
+      text_md: Studentene sitter ved vinduet.
+  explanation_md: Etter et foranstilt tids- eller stedsuttrykk kommer verbet før subjektet.
   derived_from:
   - section_id: beginning-with-time-or-place-phrase
-  audio_target: "På den lille kafeen møter Jonas Maja. Hver lørdagsmorgen møtes gruppen her. Ved vinduet sitter gruppen."
+  audio_target: På den lille kafeen møter Maja Jonas. Hver lørdagsmorgen møtes gruppen her. Ved vinduet sitter studentene.
   segments:
-  - text_md: 'Statement 1 — At the little café, Jonas meets Maja: « '
-  - blank_id: fronted-1-opening
+  - text_md: 'Situasjon A: «'
+  - blank_id: fronted-1-order
     options:
-    - På den lille kafeen
-    - Hver lørdagsmorgen
-    - Ved vinduet
+    - På den lille kafeen møter Maja Jonas.
+    - På den lille kafeen Maja møter Jonas.
+    - Møter Maja Jonas på den lille kafeen?
     answer_index: 0
-  - text_md: ' '
-  - blank_id: fronted-1-verb
+  - text_md: '» Situasjon B: «'
+  - blank_id: fronted-2-order
     options:
-    - sitter
-    - møter
-    - drikker
+    - Hver lørdagsmorgen gruppen møtes her.
+    - Hver lørdagsmorgen møtes gruppen her.
+    - Møtes gruppen her hver lørdagsmorgen?
     answer_index: 1
-  - text_md: ' '
-  - blank_id: fronted-1-subject
+  - text_md: '» Situasjon C: «'
+  - blank_id: fronted-3-order
     options:
-    - Maja
-    - Jonas
-    - gruppen
-    answer_index: 1
-  - text_md: ' Maja.» Statement 2 — Every Saturday morning, the group meets here:
-      « '
-  - blank_id: fronted-2-opening
-    options:
-    - Ved vinduet
-    - På den lille kafeen
-    - Hver lørdagsmorgen
+    - Ved vinduet studentene sitter.
+    - Sitter studentene ved vinduet?
+    - Ved vinduet sitter studentene.
     answer_index: 2
-  - text_md: ' '
-  - blank_id: fronted-2-verb
-    options:
-    - drikker
-    - møtes
-    - sitter
-    answer_index: 1
-  - text_md: ' '
-  - blank_id: fronted-2-subject
-    options:
-    - studiegruppen
-    - gruppen
-    - Jonas
-    answer_index: 1
-  - text_md: ' her.» Statement 3 — By the window, the group sits: « '
-  - blank_id: fronted-3-opening
-    options:
-    - Hver lørdagsmorgen
-    - Ved vinduet
-    - På den lille kafeen
-    answer_index: 1
-  - text_md: ' '
-  - blank_id: fronted-3-verb
-    options:
-    - møtes
-    - begynner
-    - sitter
-    answer_index: 2
-  - text_md: ' '
-  - blank_id: fronted-3-subject
-    options:
-    - Maja
-    - gruppen
-    - vi
-    answer_index: 1
-  - text_md: .»
+  - text_md: »
 - handle: reframe_statements_with_time_first
   op: build
   objective: obj-word-order-main-clauses-01
   bloom: apply
-  prompt_md: At the café, restate the subject-first statement «Vi begynner klokka
-    ti.» so the supplied time phrase comes first. Reorder all tokens, preserve the
-    meaning, and keep the present-tense verb immediately after the fronted phrase.
+  prompt_md: "Rewrite the sentence with the time phrase first."
+  stimulus:
+  - kind: dialogue
+    turns:
+    - speaker: Context
+      text_md: 'Utgangspunkt: «Vi begynner klokka ti.» Begynn med tidsuttrykket «Klokka ti».'
+  explanation_md: Når tidsuttrykket står først, følger det finitte verbet. Subjektet «vi» kommer etter verbet.
   derived_from:
   - section_id: beginning-with-time-or-place-phrase
   tokens:
@@ -122,43 +121,111 @@
   - time-first-2
   - time-first-3
   - time-first-4
+- handle: notice_sentence_adverb_position
+  op: recall_fill
+  objective: obj-word-order-main-clauses-01
+  bloom: understand
+  prompt_md: "Choose the neutral sentence in each situation."
+  stimulus:
+  - kind: dialogue
+    turns:
+    - speaker: Context
+      text_md: Studentene blir hjemme i dag i stedet for å bli med på den guidede omvisningen. Laget har faste møter på biblioteket hver mandag.
+  explanation_md: I en subjektførst-setning står «ikke» etter verbet. Etter et foranstilt ledd står «vanligvis» etter verb og subjekt.
+  derived_from:
+  - section_id: placing-common-sentence-adverbs
+  segments:
+  - text_md: «
+  - blank_id: adverb-notice-subject-first
+    options:
+    - Studentene ikke kommer på turen i dag.
+    - Studentene kommer ikke på omvisningen i dag.
+    - Kommer studentene ikke på turen i dag?
+    answer_index: 1
+  - text_md: » 2. «
+  - blank_id: adverb-notice-fronted
+    options:
+    - På mandager laget møtes vanligvis på biblioteket.
+    - På mandager vanligvis møtes laget på biblioteket.
+    - På mandager møtes laget vanligvis på biblioteket.
+    answer_index: 2
+  - text_md: »
+  audio_target: 1. «Studentene kommer ikke på omvisningen i dag.» 2. «På mandager møtes laget vanligvis på biblioteket.»
 - handle: place_sentence_adverbs_in_statements
   op: recall_fill
   objective: obj-word-order-main-clauses-01
   bloom: apply
-  prompt_md: 'Complete both Norwegian statements with the supplied sentence adverb.
-    Keep the neutral order in each frame: subject + verb + adverb, or fronted phrase
-    + verb + subject + adverb.'
-  explanation_md: "In a neutral main clause, the sentence adverb comes after the finite verb."
+  prompt_md: "Choose the sentence with the correct word order in each situation."
+  stimulus:
+  - kind: dialogue
+    turns:
+    - speaker: Context
+      text_md: Hun blir hjemme i dag. På lørdager pleier de å sitte ved vinduet.
+  explanation_md: I en nøytral påstand med subjekt først står setningsadverbet etter det finitte verbet. Etter et foranstilt ledd står det etter subjektet.
   derived_from:
   - section_id: placing-common-sentence-adverbs
-  audio_target: "Hun kommer ikke i dag. På lørdager sitter de vanligvis ved vinduet."
+  audio_target: Hun kommer ikke i dag. På lørdager sitter de vanligvis ved vinduet.
   segments:
-  - text_md: 'Subject-first, meaning “She isn’t coming today”: «Hun kommer '
+  - text_md: 'Situasjon A: «'
   - blank_id: adverb-subject-first
     options:
-    - ikke
-    - alltid
-    - ofte
-    - vanligvis
-    answer_index: 0
-  - text_md: ' i dag.» Fronted, meaning “On Saturdays they usually sit by the window”:
-      «På lørdager sitter de '
+    - Hun ikke kommer i dag.
+    - Hun kommer ikke i dag.
+    - Kommer hun ikke i dag?
+    answer_index: 1
+  - text_md: '» Situasjon B: «'
   - blank_id: adverb-fronted
     options:
-    - ikke
-    - alltid
-    - ofte
-    - vanligvis
-    answer_index: 3
-  - text_md: ' ved vinduet.»'
+    - På lørdager de sitter vanligvis ved vinduet.
+    - På lørdager sitter vanligvis de ved vinduet.
+    - På lørdager sitter de vanligvis ved vinduet.
+    answer_index: 2
+  - text_md: '»'
+- handle: discriminate_yes_no_and_wh_questions
+  op: recall_fill
+  objective: obj-word-order-main-clauses-01
+  bloom: understand
+  prompt_md: "Choose the question that fits each information need."
+  stimulus:
+  - kind: dialogue
+    turns:
+    - speaker: Maja
+      text_md: «Jeg vet ikke om Sara kommer senere.»
+    - speaker: Elias
+      text_md: «Spør henne.»
+    - speaker: Maja
+      text_md: «Hun kommer, men jeg vet ikke når.»
+  explanation_md: Et ja/nei-spørsmål begynner med verbet. Et spørreordsspørsmål begynner med spørreordet, fulgt av verbet og subjektet.
+  derived_from:
+  - section_id: wh-questions-keep-the-verb-in-the-second-slot
+  segments:
+  - text_md: 'Maja spør: «'
+  - blank_id: question-family-yes-no
+    options:
+    - Kommer Sara senere?
+    - Kommer Sara snart?
+    - Når Sara kommer?
+    answer_index: 0
+  - text_md: '» 2. Maja spør: «'
+  - blank_id: question-family-wh
+    options:
+    - Kommer Sara på et senere tidspunkt?
+    - Når kommer Sara?
+    - Når Sara kommer?
+    answer_index: 1
+  - text_md: »
+  audio_target: '1. Maja spør: «Kommer Sara senere?» 2. Maja spør: «Når kommer Sara?»'
 - handle: turn_statements_into_yes_no_questions
   op: build
   objective: obj-word-order-main-clauses-01
   bloom: apply
-  prompt_md: Turn the statement «Hun kommer ikke i dag.» into a neutral yes/no question.
-    Reorder all supplied tokens and keep the sentence-adverb information natural.
-  explanation_md: "A neutral yes/no question moves the finite verb to first position while ikke remains after the subject."
+  prompt_md: "Turn the statement into a yes/no question."
+  stimulus:
+  - kind: dialogue
+    turns:
+    - speaker: Context
+      text_md: 'Utsagn: «Hun kommer ikke i dag.»'
+  explanation_md: Et ja/nei-spørsmål begynner med det finitte verbet. Subjektet kommer etterpå, og ikke står etter subjektet.
   derived_from:
   - section_id: yes-no-questions-begin-with-the-verb
   tokens:
@@ -182,10 +249,13 @@
   op: build
   objective: obj-word-order-main-clauses-01
   bloom: apply
-  prompt_md: Maja needs to ask where the study group is sitting. Build the Norwegian
-    wh-question from the supplied tokens, starting with the supplied question word.
-    Put the present-tense verb before the subject.
-  explanation_md: "A wh-question uses question word + finite verb + subject."
+  prompt_md: "Put together the question that asks for the missing information."
+  stimulus:
+  - kind: dialogue
+    turns:
+    - speaker: Context
+      text_md: Studiegruppen sitter et sted. Spør hvor.
+  explanation_md: Et spørreordsspørsmål begynner med spørreordet, fulgt av det finitte verbet og deretter subjektet.
   derived_from:
   - section_id: wh-questions-keep-the-verb-in-the-second-slot
   tokens:
@@ -203,61 +273,124 @@
   op: write
   objective: obj-word-order-main-clauses-01
   bloom: apply
-  prompt_md: Write four short Norwegian main clauses about Maja and a classmate arranging
-    a weekday meeting at the library. Include one subject-first statement, one statement
-    beginning with a time or place phrase, one yes/no question, and one wh-question.
-    Include one of the common sentence adverbs ikke, alltid, ofte, or vanligvis naturally.
-    Keep all clauses in the simple present tense and use original library/weekday
-    wording throughout.
+  prompt_md: "You are writing to your classmate Maja to arrange a meeting. Wednesday at 5 p.m. at the library works for you. You cannot meet before 4:30 p.m. Ask if Maja has time and where inside the library she wants to meet. Write a message with the plan and questions."
   derived_from:
   - section_id: cumulative-transfer-weekday-appointment
   response_language: 'no'
-  min_words: 20
+  min_words: 25
   max_words: 45
-  judge_prompt: Check the response against the task and report evidence for every
-    criterion. Accept natural Bokmål wording, lexical choices, and punctuation variants
-    when they preserve the requested library/weekday meanings and clause types. Do
-    not require any sentence from the lesson verbatim.
+  judge_prompt: "Check audience-purpose, supplied-facts, and natural main-clause word order as gating criteria. Record sentence-adverb-placement-observation diagnostically. Report a verdict for every criterion id. Anchors: Must pass: «Hei Maja! På onsdag møtes vi på biblioteket klokka fem. Jeg har ikke tid før halv fem. Har du tid da? Hvor vil du møtes inne på biblioteket?» Must fail supplied-facts: «Hei Maja! Skal vi møtes på kafeen på lørdag? Jeg kan hele dagen. Skriv tilbake når du har tid.»"
   criteria:
-  - id: four-clause-sequence
-    instruction: 'Produces four simple present-tense Norwegian main clauses about
-      a weekday meeting at the library: one subject-first statement, one statement
-      beginning with a time or place phrase, one neutral yes/no question, and one
-      wh-question.'
-  - id: clause-specific-order
-    instruction: 'Uses the required order in each clause: subject + verb; fronted
-      phrase + verb + subject; verb + subject; and question word or phrase + verb
-      + subject.'
-  - id: adverb-and-transfer
-    instruction: Uses one of ikke, alltid, ofte, or vanligvis naturally and keeps
-      content in the new weekday-library situation without copying a complete café
-      sentence.
+  - id: audience-purpose
+    instruction: Writes a Norwegian message to Maja whose purpose is to arrange the meeting and obtain the missing information.
+  - id: supplied-facts
+    instruction: States Wednesday, 17:00, the library, and unavailability before 16:30, and asks about Maja's availability and preferred place inside.
+  - id: main-clause-frames-observation
+    instruction: Uses natural main-clause word order in statements, a yes/no question, and a wh-question.
+  - id: sentence-adverb-placement-observation
+    instruction: Diagnostically records whether any sentence adverb is placed naturally; this criterion never controls the pass result.
 - handle: retrieve_main_clause_frames
   op: write
   objective: obj-word-order-main-clauses-01
   bloom: apply
-  prompt_md: 'Without looking back, write four short Norwegian examples, one for each
-    of these frames: subject-first statement, fronted time/place statement, yes/no
-    question, and wh-question. Use a familiar present-tense verb in each example.
-    If you include a sentence adverb, place it naturally.'
+  prompt_md: "Write four sentences: a regular statement about where you are meeting; a statement that starts with a time phrase; a yes/no question with «ofte» about whether you meet; and a question-word question with «vanligvis» about the meeting place."
   derived_from:
   - section_id: final-retrieval-request
   response_language: 'no'
-  min_words: 12
+  min_words: 16
   max_words: 35
-  judge_prompt: Check evidence for every criterion. Accept natural Bokmål examples
-    and different familiar present-tense verbs when each frame and intended meaning
-    are clear. Treat sentence adverbs as optional; when present, require natural placement.
+  judge_prompt: "Check four-requested-meanings, frame-specific-verb-order, required-adverb-placement. All four are gating because the task explicitly requests these meanings and demonstrations. Report a verdict for every criterion id. Accept natural Bokmål lexical and punctuation variants that preserve each requested meaning."
   criteria:
-  - id: four-word-order-frames
-    instruction: 'Provides one short Norwegian example for each frame: subject-first
-      statement, fronted time/place statement, yes/no question, and wh-question.'
+  - id: four-requested-meanings
+    instruction: Includes an ordinary statement, a time-first statement, a yes/no question, and a wh-question expressing the four supplied meanings.
   - id: frame-specific-verb-order
-    instruction: 'Places the present-tense verb correctly: after the subject in a
-      subject-first statement; after the fronted phrase and before the subject in
-      a fronted statement; first in a yes/no question; and after the question word
-      or phrase and before the subject in a wh-question.'
-  - id: natural-adverb-placement
-    instruction: 'Places any included sentence adverb naturally: after the present-tense
-      verb in subject-first statements, and after the subject in fronted statements
-      or questions.'
+    instruction: Places the present-tense verb after the subject in the ordinary statement, after the fronted time phrase and before the subject in the time-first statement, first in the yes/no question, and after the question word and before the subject in the wh-question.
+  - id: required-adverb-placement
+    instruction: Places ofte after the subject in the yes/no question and vanligvis after the subject in the wh-question, or uses meaning-preserving natural variants.
+- handle: review_subject_first_statement
+  op: write
+  objective: obj-word-order-main-clauses-01
+  bloom: apply
+  prompt_md: "Fact: Sara arrives at ten. Write a four-word Norwegian sentence with the subject first, and use the verb «ankommer»."
+  derived_from:
+  - section_id: final-retrieval-request
+  response_language: 'no'
+  min_words: 4
+  max_words: 4
+  judge_prompt: Sjekk at betydningen og ordstillingen er riktig. Begge kriteriene er avgjørende fordi oppgaven ber om både betydning og form. Rapporter en vurdering for hvert kriterie-id. Godta «Sara ankommer klokka ti.» samt varianter med annen tegnsetting eller bruk av store og små bokstaver.
+  criteria:
+  - id: subject-first-meaning
+    instruction: Sier på norsk at Sara ankommer klokken ti.
+  - id: subject-first-order
+    instruction: Bruker Sara som subjekt først og plasserer ankommer rett etter subjektet.
+- handle: review_fronted_phrase_order
+  op: write
+  objective: obj-word-order-main-clauses-01
+  bloom: apply
+  prompt_md: "He is here today. Complete the sentence that starts with «I dag»: «I dag         her.» Write the two words."
+  derived_from:
+  - section_id: final-retrieval-request
+  response_language: 'no'
+  min_words: 2
+  max_words: 2
+  judge_prompt: Check fronted-completion and fronted-order. Both criteria are gating because the task explicitly requests the meaning and form. Report a verdict for each criterion id. Accept «er han» with capitalization or punctuation variants.
+  criteria:
+  - id: fronted-completion
+    instruction: Supplies words that complete the statement with the meaning that a man is here today.
+  - id: fronted-order
+    instruction: Places the present-tense verb before the subject after the fronted time phrase.
+- handle: review_sentence_adverb_order
+  op: recall_fill
+  objective: obj-word-order-main-clauses-01
+  bloom: apply
+  prompt_md: "Choose the sentence with natural placement of the sentence adverb."
+  stimulus:
+  - kind: dialogue
+    turns:
+    - speaker: Context
+      text_md: Sara blir hjemme i dag.
+  explanation_md: In a neutral subject-first statement, ikke follows the present-tense verb.
+  derived_from:
+  - section_id: final-retrieval-request
+  segments:
+  - text_md: '«'
+  - blank_id: review-adverb
+    options:
+    - Sara ikke reiser i dag.
+    - Sara reiser ikke i dag.
+    - Reiser Sara ikke i dag?
+    answer_index: 1
+  - text_md: '»'
+  audio_target: «Sara reiser ikke i dag.»
+- handle: review_yes_no_question_order
+  op: write
+  objective: obj-word-order-main-clauses-01
+  bloom: apply
+  prompt_md: "Ask Maja directly if she has time. Write a three-word question in Norwegian."
+  derived_from:
+  - section_id: final-retrieval-request
+  response_language: 'no'
+  min_words: 3
+  max_words: 3
+  judge_prompt: Check availability-question and yes-no-order. Both criteria are gating because the task explicitly requests this question. Report a verdict for each criterion id. Accept any natural three-word yes-no question asking Maja whether she is available, including «Har du tid?» or «Er du ledig?», and punctuation or capitalization variants.
+  criteria:
+  - id: availability-question
+    instruction: Directly asks Maja in Norwegian whether she has time.
+  - id: yes-no-order
+    instruction: Uses natural yes-no question order, with the finite verb before the subject.
+- handle: review_wh_question_order
+  op: write
+  objective: obj-word-order-main-clauses-01
+  bloom: apply
+  prompt_md: "The study group is sitting somewhere in a café, but you do not know where. Ask the group a three-word question in Norwegian."
+  derived_from:
+  - section_id: final-retrieval-request
+  response_language: 'no'
+  min_words: 3
+  max_words: 3
+  judge_prompt: Check location-question and wh-question-order. Both criteria are gating because the task explicitly requests this question. Report a verdict for each criterion id. Accept any natural three-word wh-question asking where the group is, including «Hvor sitter dere?» or «Hvor er dere?», and punctuation or capitalization variants.
+  criteria:
+  - id: location-question
+    instruction: Asks the group in Norwegian where they are sitting.
+  - id: wh-question-order
+    instruction: Uses a wh-word followed by the finite verb and then the subject.

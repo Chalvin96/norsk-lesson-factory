@@ -475,3 +475,23 @@ Now change the situation. Two friends are packing for a weekend at a cabin. They
 ## Review: Quantity words quick review {#final-retrieval-request-quantity-words-quick-review role=recap objectives=obj-quantity-and-countability-01}
 
 {{exercise: quantity_words_quick_review}}
+
+## Repetisjon {#repetisjon role=recap objectives=obj-quantity-and-countability-01}
+
+{{exercise: review_identify_count_or_amount}}
+
+{{exercise: review_choose_mange_or_mye}}
+
+{{exercise: review_choose_some_for_count_or_amount}}
+
+{{exercise: review_express_small_quantity}}
+
+{{exercise: review_contrast_litt_and_lite}}
+
+{{exercise: review_choose_all_form}}
+
+{{exercise: review_distinguish_all_members_from_whole_item}}
+
+{{exercise: review_choose_begge_or_alle}}
+
+{{exercise: review_repair_dinner_update}}

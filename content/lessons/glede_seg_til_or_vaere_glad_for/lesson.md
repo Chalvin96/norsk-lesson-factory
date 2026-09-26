@@ -419,3 +419,13 @@ Retell the station situation from Sara’s or Jonas’s perspective. Express bot
 Without looking back, explain the difference between **glede seg til** and **være glad for**. Then produce one Norwegian sentence about something you anticipate and one about an existing fact you appreciate. Your review should use the correct preposition and, with **glede seg til**, the correct reflexive pronoun.
 
 {{exercise: retrieval_and_review}}
+
+## Repetisjon {#repetisjon role=recap objectives=obj-glede-seg-til-or-vaere-glad-for-01}
+
+{{exercise: review_identify_anticipation}}
+
+{{exercise: review_existing_fact}}
+
+{{exercise: review_choose_perspective}}
+
+{{exercise: review_reflexive_chunk}}

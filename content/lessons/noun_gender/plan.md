@@ -41,7 +41,7 @@ success_criteria:
 exclusions:
 - open speaking assessment
 - learner-specific scoring
-approved_source_hash: 5aec1119e24b46bdad11af23b0ea1aacec4532a745dfe6d51edbd65aabd21b2d
+approved_source_hash: 22bb4d3bccf0303b5ee97c541673853da6707d5894508a5ec0486c351a88c87a
 ---
 
 # Plan — Noun Gender: en, ei, et

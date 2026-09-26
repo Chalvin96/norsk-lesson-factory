@@ -462,3 +462,17 @@ Imagine that Sara is preparing for guests tonight. She began cleaning this morni
 ## Final review {#final-retrieval-request role=recap objectives=obj-preterite-vs-present-perfect-01}
 
 {{exercise: final_tense_retrieval}}
+
+## Repetisjon {#repetisjon role=recap objectives=obj-preterite-vs-present-perfect-01}
+
+{{exercise: review_completed_past_time_choice}}
+
+{{exercise: review_experience_or_occasion}}
+
+{{exercise: review_present_result_choice}}
+
+{{exercise: review_unfinished_period_viewpoint}}
+
+{{exercise: review_duration_continuation}}
+
+{{exercise: review_narrative_sequence}}

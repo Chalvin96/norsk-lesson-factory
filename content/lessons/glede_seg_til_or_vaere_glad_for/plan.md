@@ -49,7 +49,7 @@ success_criteria:
 exclusions:
 - open speaking assessment
 - learner-specific scoring
-approved_source_hash: 528984e07bb20e5913a438ceae4e2b2cf3987cb71c2c2eac1fdc4481a1eab93d
+approved_source_hash: 5dc6d923cb5bcbb720ac1f9c380cf4a03e6e0af2a02362b99905e364c19db2ac
 ---
 
 # Plan — Glede seg til eller være glad for — anticipation and appreciation

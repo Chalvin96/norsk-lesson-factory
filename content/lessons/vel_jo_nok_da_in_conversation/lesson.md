@@ -363,3 +363,13 @@ Read this exchange a second time and you can hear everything from this chapter w
 These four words are everywhere in Norwegian conversation, and now you know what to listen for: not what they say, but what the speaker is doing — reminding, checking, concluding, settling. The ears you trained on one snowy weekend will work on every bus, office, and kitchen table in the country.
 
 {{exercise: produce_particle_dialogue_in_new_situation}}
+
+## Repetisjon {#repetisjon role=recap objectives=obj-vel-jo-nok-da-in-conversation-01}
+
+{{exercise: review_choose_jo_or_vel_for_stance}}
+
+{{exercise: review_soften_request_with_conversational_da}}
+
+{{exercise: review_nok_likelihood_fill}}
+
+{{exercise: review_produce_dialogue_particles}}

@@ -50,6 +50,8 @@ Ja, vi ses. Ha det!
 
 Mina and Jonas complete a simple first-meeting exchange. Each part has a clear job: they greet each other, give one identity fact—their name—ask for the same information, and close the conversation.
 
+{{exercise: notice_name_question}}
+
 ## The shape of the exchange {#the-shape-of-the-exchange role=model objectives=obj-greet-and-introduce-yourself-01}
 
 A first meeting can be short and still feel complete:
@@ -71,11 +73,11 @@ A first meeting can be short and still feel complete:
 
 You do not need a long introduction. At this stage, the important skill is keeping the exchange moving from opening to closing.
 
-**First checkpoint: Notice the four jobs**
+**First checkpoint: Notice what *jeg heter* means**
 
-Read Mina and Jonas’s conversation again. Identify where they greet, state a name, ask for a name, and close.
+Read one line from the conversation: Mina says «Jeg heter Mina.» Check what this line means in the exchange.
 
-{{exercise: notice_four_jobs}}
+{{exercise: match_line_to_job}}
 
 ## Greeting with *hei* {#greeting-with-hei role=model objectives=obj-greet-and-introduce-yourself-01}
 
@@ -174,8 +176,6 @@ Not:
 
 Norwegian normally states the subject **jeg** here.
 
-{{exercise: add_the_identity_fact}}
-
 ## Asking the other person’s name {#asking-the-other-persons-name role=model objectives=obj-greet-and-introduce-yourself-01}
 
 After giving your name, invite the other person to do the same:
@@ -232,7 +232,7 @@ Another possible mistake is asking the question but never giving your own name. 
 
 Both can be understood, but the second feels more balanced in a first meeting because you offer the same information that you request.
 
-{{exercise: complete_the_opening}}
+{{exercise: answer_aleksander}}
 
 ## Responding to the name question {#responding-to-the-name-question role=model objectives=obj-greet-and-introduce-yourself-01}
 
@@ -272,7 +272,7 @@ Hei, Iben. Hyggelig å møte deg.
 
 The response **Jeg heter Iben** gives exactly the information requested. It does not need to become a longer personal profile.
 
-{{exercise: answer_and_return_the_exchange}}
+{{exercise: choose_next_line}}
 
 ## Marking the meeting as friendly {#marking-the-meeting-as-friendly role=model objectives=obj-greet-and-introduce-yourself-01}
 
@@ -316,8 +316,6 @@ Do not translate English word for word. Use the complete Norwegian expression:
 :::
 
 A learner may be tempted to build a sentence around English “nice,” but **Hyggelig å møte deg** is the natural phrase to remember.
-
-{{exercise: make_the_middle_reciprocal}}
 
 ## Closing the exchange {#closing-the-exchange role=model objectives=obj-greet-and-introduce-yourself-01}
 
@@ -376,8 +374,6 @@ This opens the exchange.
 
 This prepares to close it.
 
-{{exercise: close_at_the_right_moment}}
-
 ## Building the complete first meeting {#building-the-complete-first-meeting role=model objectives=obj-greet-and-introduce-yourself-01}
 
 Now put all four jobs together.
@@ -433,6 +429,8 @@ Ja, ha det!
 :::
 
 The setting changes, but the communicative work stays the same: greeting, name, matching question, and closing.
+
+{{exercise: complete_the_exchange}}
 
 ## Common problems in the complete exchange {#common-problems-in-the-complete-exchange role=contrast objectives=obj-greet-and-introduce-yourself-01}
 
@@ -501,13 +499,11 @@ Return to Mina and Jonas outside the classroom. Retell their meeting in your own
 
 Your exchange should include a greeting, one speaker’s name, a question for the other person’s name, the answer, and a friendly closing.
 
-{{exercise: retell_their_meeting}}
+{{exercise: first_day_exchange}}
 
 Next, imagine that you meet someone at a community event. Begin as the first speaker and produce a short complete exchange for both people.
 
 Your response should sound like one connected conversation, not isolated phrases, with both speakers responding appropriately to what the other has said.
-
-{{exercise: create_a_community_event_exchange}}
 
 Finally, imagine that you are the second speaker. Someone says:
 
@@ -519,8 +515,6 @@ Finally, imagine that you are the second speaker. Someone says:
 Continue and finish the meeting. Give your name, return a friendly meeting expression, and close.
 
 Your response should answer Aleksander’s question and bring the conversation to a natural end.
-
-{{exercise: finish_from_the_second_speaker}}
 
 ## Return to Mina and Jonas {#return-to-mina-and-jonas role=recap objectives=obj-greet-and-introduce-yourself-01}
 
@@ -540,4 +534,22 @@ They no longer need to ask each other’s names. Their first exchange worked: ea
 
 Without looking back, produce a complete first-meeting exchange between two named speakers. Include a greeting, one identity fact from each person in response to the matching question, and a natural closing.
 
-{{exercise: short_review}}
+{{exercise: review_state_name}}
+
+{{exercise: review_friendly_line}}
+
+{{exercise: review_ask_name}}
+
+{{exercise: review_closing_function}}
+
+## Repetisjon {#repetisjon role=recap objectives=obj-greet-and-introduce-yourself-01}
+
+{{exercise: review_opening_greeting}}
+
+{{exercise: review_name_answer}}
+
+{{exercise: review_return_friendly}}
+
+{{exercise: review_name_contrast}}
+
+{{exercise: review_complete_meeting}}

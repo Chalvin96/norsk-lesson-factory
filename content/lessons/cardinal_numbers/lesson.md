@@ -418,3 +418,15 @@ Then compare the larger quantities:
 Without looking back, recall the Norwegian numbers from one to ten. Then imagine a small breakfast table and give quantity phrases for bananas, apples, cups, glasses, eggs, and bread. Include examples with one item and examples with larger quantities.
 
 {{exercise: final-counting-review}}
+
+## Repetisjon {#repetisjon role=recap objectives=obj-cardinal-numbers-01}
+
+{{exercise: review_number-sequence-recall}}
+
+{{exercise: review_contrast-one-and-more}}
+
+{{exercise: review_answer-how-many}}
+
+{{exercise: review_complete-the-checkout-quantities}}
+
+{{exercise: review_repair-the-one-form}}

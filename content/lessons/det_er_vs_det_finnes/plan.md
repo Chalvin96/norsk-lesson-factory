@@ -47,7 +47,7 @@ success_criteria:
 exclusions:
 - open speaking assessment
 - learner-specific scoring
-approved_source_hash: 84b83558ee4859e4c749daa26c81dbbfdb223c2a76b4d09729152d2bf1edc4c8
+approved_source_hash: ddf00707dbd41681b589286d3943a84821b3f5391399ee8a1614f1b4a6643cc6
 ---
 
 # Plan — Using det er and det finnes

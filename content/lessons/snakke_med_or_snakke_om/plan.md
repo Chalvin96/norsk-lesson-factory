@@ -42,7 +42,7 @@ success_criteria:
 exclusions:
 - open speaking assessment
 - learner-specific scoring
-approved_source_hash: da372647d3097e5ef4a3f772e2578891f244e2d9946997afc0b9bd986687786d
+approved_source_hash: 7b5a031746900c94c072c9ea13fcedb1f881c393582c44031e42215bdeaf9148
 ---
 
 # Plan — Snakke med eller snakke om — person and topic

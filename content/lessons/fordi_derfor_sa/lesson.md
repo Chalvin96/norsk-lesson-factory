@@ -442,9 +442,6 @@ In Mina’s next statement, **derfor** begins a result sentence and triggers inv
 - no: Derfor varte møtet lenger.
 - en: Therefore, the meeting lasted longer.
 :::
-
-{{exercise: dialogue_reconstruction}}
-
 ## Transfer to a new situation {#transfer-to-a-new-situation role=recap objectives=obj-fordi-derfor-sa-01}
 
 Emil is hosting dinner for two friends. The supermarket closes earlier than he expected. He cannot buy one ingredient, changes the recipe, and serves dinner later than planned.
@@ -487,4 +484,22 @@ Or the consequence can be highlighted in a separate sentence:
 
 Without looking back, recall the three core patterns. Then reformulate one everyday cause-and-result pair in three ways: first with **fordi**, then with sentence-initial **derfor**, and finally with result-linking **så**.
 
-{{exercise: final_three_form_retrieval}}
+## Repetisjon {#repetisjon role=recap objectives=obj-fordi-derfor-sa-01}
+
+{{exercise: follow_up_response_discrimination}}
+
+{{exercise: revise_dinner_message}}
+
+{{exercise: review_fordi_word_order}}
+
+{{exercise: review_derfor_inversion}}
+
+{{exercise: review_sa_result_order}}
+
+{{exercise: review_connector_meaning_choice}}
+
+{{exercise: review_fordi_retrieval}}
+
+{{exercise: review_derfor_retrieval}}
+
+{{exercise: review_sa_retrieval}}

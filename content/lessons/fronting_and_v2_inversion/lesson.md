@@ -531,3 +531,19 @@ Move away from the repair café. Imagine that Ingrid is meeting Jonas at a railw
 ## Final retrieval {#final-retrieval role=recap objectives=obj-fronting-and-v2-inversion-01}
 
 Without looking back, state the main-clause pattern after fronting. Then write one Norwegian sentence beginning with a negative or restrictive expression and one beginning with a subordinate clause. Check that each main-clause finite verb is second, while each subordinate clause keeps its own subject before its finite verb.
+
+## Repetisjon {#repetisjon role=recap objectives=obj-fronting-and-v2-inversion-01}
+
+{{exercise: distinguish_main_and_subordinate_order}}
+
+{{exercise: reply_to_nora_about_the_delay}}
+
+{{exercise: review_front_a_time_or_place}}
+
+{{exercise: review_move_only_the_finite_verb}}
+
+{{exercise: review_complete_emphatic_openings}}
+
+{{exercise: review_keep_subordinate_order}}
+
+{{exercise: review_two_clause_boundary}}

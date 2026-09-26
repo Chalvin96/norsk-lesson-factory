@@ -575,3 +575,17 @@ Make sure the server understands exactly what the customer wants, how many items
 Without looking back, write one Norwegian expression for each stage: ordering an item, specifying more than one, asking for the total, asking to pay by card, and saying that the order is complete. Then use those expressions in one short transaction.
 
 {{exercise: quick_retrieval_review}}
+
+## Repetisjon {#repetisjon role=recap objectives=obj-order-and-pay-01}
+
+{{exercise: review_making_first_request}}
+
+{{exercise: review_responding_to_choice}}
+
+{{exercise: review_changing_quantities}}
+
+{{exercise: review_item_price_or_total}}
+
+{{exercise: review_confirming_payment}}
+
+{{exercise: review_closing_transaction}}

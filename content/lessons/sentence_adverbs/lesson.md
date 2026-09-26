@@ -552,3 +552,25 @@ Imagine that Nora and Jonas are planning dinner with Emil after work. Emil may b
 Without looking back, write four short Norwegian sentences about a changed plan: one ordinary subject-first main clause with a target sentence adverb; one complete sentence with a target sentence adverb inside an unfronted subordinate clause introduced by **at**, **fordi**, **hvis**, or **om**; one compound sentence with a target sentence adverb in each coordinated main clause; and one sentence with a target sentence adverb inside the opening fronted subordinate clause and another in the following main clause. Use at least three of **ikke**, **aldri**, **vanligvis**, and **kanskje**; you may reuse an adverb where needed. Successful retrieval shows the practiced sentence-adverb placement in every clause named above. Use unstressed pronoun subjects where a fronted main-clause portion is evaluated for one fixed order.
 
 {{exercise: final_retrieval}}
+
+## Repetisjon {#repetisjon role=recap objectives=obj-sentence-adverbs-01}
+
+{{exercise: review_main_clause_placement}}
+
+{{exercise: review_main_or_subordinate_clause}}
+
+{{exercise: review_finite_verb_with_two_verbs}}
+
+{{exercise: review_clause_by_clause_placement}}
+
+{{exercise: review_fronted_main_clauses}}
+
+{{exercise: review_fronted_subordinate_clause_frame}}
+
+{{exercise: review_following_main_clause_placement}}
+
+{{exercise: review_dinner_plan_clause_choices}}
+
+{{exercise: review_dinner_plan_multi_clause_sentences}}
+
+{{exercise: review_dinner_plan_fronting}}

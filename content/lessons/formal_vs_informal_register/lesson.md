@@ -545,9 +545,13 @@ The second version may be better if the aim is to correct a misunderstanding wit
 
 **Checkpoint: control conversational markers**
 
-Review a short exchange between Nora and Jonas containing **bare**, **jo**, **vel**, **altså** and **faktisk**. Decide what attitude each marker adds. Then rewrite the essential information as a neutral professional update to Eirik.
+Review the exchange between Nora and Jonas and decide what attitude each marker adds.
 
 {{exercise: control_conversational_markers}}
+
+Then write a neutral professional update to Eirik that preserves the facts.
+
+{{exercise: markers_neutral_professional_update}}
 
 ## Closings complete the tone {#closings-tone role=model objectives=obj-formal-vs-informal-register-01}
 
@@ -757,6 +761,46 @@ After drafting, compare the three versions. Check whether the chat depends appro
 
 ## Short retrieval and review {#short-retrieval-review role=recap objectives=obj-formal-vs-informal-register-01}
 
-Without returning to the explanations, revise a blunt message asking an unfamiliar professional contact for urgent help. Keep **du**, choose a suitable greeting and closing, state the reason and deadline, and use a request form that is clear but not abrupt. Then note which language choices make your version suitable for its audience, genre and purpose.
+Without returning to the explanations, revise a blunt message asking an unfamiliar professional contact for urgent help. Keep **du**, choose a suitable greeting and closing, state the reason and deadline, and use a request form that is clear but not abrupt.
 
 {{exercise: short_retrieval_review}}
+
+Then explain how the supplied email's language choices fit Liv, the email genre and its purpose.
+
+{{exercise: explain_retrieval_register_choices}}
+
+## Repetisjon {#repetisjon role=recap objectives=obj-formal-vs-informal-register-01}
+
+{{exercise: register_choice}}
+
+{{exercise: greeting_context_choice}}
+
+{{exercise: pronoun_register_choice}}
+
+{{exercise: request_form_choice}}
+
+{{exercise: sentence_style_choice}}
+
+{{exercise: marker_effect_choice}}
+
+{{exercise: closing_consistency_choice}}
+
+{{exercise: confirmation_context_choice}}
+
+{{exercise: review_register_choice}}
+
+{{exercise: review_greeting}}
+
+{{exercise: review_du_professional}}
+
+{{exercise: review_request_form}}
+
+{{exercise: review_sentence_style}}
+
+{{exercise: review_marker_effect}}
+
+{{exercise: review_closing}}
+
+{{exercise: review_confirmation_context}}
+
+{{exercise: review_register_transfer}}

@@ -481,3 +481,15 @@ Now imagine that Amir and Lea are planning dinner after work. They need to choos
 ## Quick retrieval and review {#quick-retrieval-and-review role=recap objectives=obj-coordinating-conjunctions-01}
 
 Without looking back, recall the five joining words. Say which one expresses addition, contrast, choice, reason, and result. Then write two connected Norwegian clauses about tomorrow’s plans: one sentence explaining a reason with **for**, and one sentence showing a result with **så**.
+
+## Repetisjon {#repetisjon role=recap objectives=obj-coordinating-conjunctions-01}
+
+{{exercise: review_og_addition}}
+
+{{exercise: review_men_contrast}}
+
+{{exercise: review_eller_choice}}
+
+{{exercise: review_for_reason}}
+
+{{exercise: review_sa_result}}

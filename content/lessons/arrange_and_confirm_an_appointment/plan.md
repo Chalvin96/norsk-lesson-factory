@@ -48,7 +48,7 @@ success_criteria:
 exclusions:
 - open speaking assessment
 - learner-specific scoring
-approved_source_hash: 3883341426b3caa92d5dce0f76c94a7f6b4817468449691de91a4e194705c1db
+approved_source_hash: 9524ca45c83e8f9675245908743d9313c4a2548a95f6e1ca64a5edb7f433b84e
 ---
 
 # Plan — Avtale og bekrefte en time — arrange and confirm an appointment

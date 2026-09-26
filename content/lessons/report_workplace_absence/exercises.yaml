@@ -2,36 +2,75 @@
   op: choose
   objective: obj-report-workplace-absence-01
   bloom: understand
-  prompt_md: 'Sara says: «Hei, Henrik. Det er Sara. Jeg er dessverre syk og kan ikke
-    komme på jobb i dag.» Choose the option that identifies both the absence and its
-    timing, without using later meeting details.'
+  prompt_md: "Choose the sentence that says Sara is away and which day it is."
+  stimulus:
+  - kind: dialogue
+    turns:
+    - speaker: Context
+      text_md: 'Tirsdag klokka 07.15 sier Sara: «Hei, Henrik. Det er Sara. Jeg er dessverre syk og kan
+        ikke komme på jobb i dag.»'
   derived_from:
   - section_id: sec-essential-absence-message
-  stem_md: Which option states both Sara's absence and its timing?
+  stem_md: "What is the main point of Sara's message?"
   options:
+  - id: absent-unknown
+    text: Sara må holde seg hjemme fra arbeid.
+    correct: false
+    why: This states the absence, but leaves its timing unclear.
+  - id: absent-tomorrow
+    text: Sara blir hjemme fra arbeid onsdag.
+    correct: false
+    why: This changes the absence from today to Wednesday.
   - id: central-today
-    text: Jeg er syk og kan ikke komme på jobb i dag.
+    text: Sara kan ikke komme på jobb tirsdag.
     correct: true
-    why: This identifies both the absence and the fact that it applies today.
-  - id: central-tomorrow
-    text: Jeg kan ikke komme på jobb i morgen.
+    why: Sara says she cannot come to work today, which is Tuesday in the stated context.
+  - id: sick-today
+    text: Sara kommer på jobb senere denne tirsdagen.
     correct: false
-    why: This gives tomorrow as the timing, not today.
-  - id: at-work-now
-    text: Jeg er på jobb nå.
+    why: This says Sara will attend later that day rather than that she will be absent.
+  explanation_md: The central message combines the absence with the day it applies.
+- handle: notice_timing_contrast
+  op: choose
+  objective: obj-report-workplace-absence-01
+  bloom: understand
+  prompt_md: "Choose the sentence that says how long Emil will be away."
+  stimulus:
+  - kind: dialogue
+    turns:
+    - speaker: Context
+      text_md: 'Onsdag lager lederen vaktplanen for torsdag: Emil kan ikke arbeide noen del av vakten 08.00–16.00.'
+  derived_from:
+  - section_id: sec-giving-useful-timing
+  stem_md: "How long will Emil be unable to work?"
+  options:
+  - id: daytime
+    text: Jeg blir borte på dagen.
     correct: false
-    why: This says that the speaker is at work, not absent.
+    why: This describes a general part of the day rather than identifying the Thursday shift.
+  - id: whole-day
+    text: Jeg blir borte hele dagen på torsdag.
+    correct: true
+    why: This covers the full Thursday shift.
+  - id: today
+    text: Jeg blir borte hele dagen i dag.
+    correct: false
+    why: This changes the stated day from Thursday to today.
   - id: after-lunch
-    text: Jeg kan komme på jobb etter lunsj, men ikke før.
+    text: Jeg kommer på jobb etter lunsj.
     correct: false
-    why: This describes coming after lunch rather than being unable to come today.
+    why: This says Emil will attend part of the shift.
+  explanation_md: Useful timing identifies both the relevant day and the known duration.
 - handle: make_timing_precise
   op: build
   objective: obj-report-workplace-absence-01
   bloom: apply
-  prompt_md: Build the complete Norwegian timing message. Say that Sara stays home
-    today (Tuesday) and does not yet know whether she can come tomorrow (Wednesday).
-    Use every token exactly once.
+  prompt_md: "Write a two-sentence update from Sara saying how long she will be away."
+  stimulus:
+  - kind: dialogue
+    turns:
+    - speaker: Context
+      text_md: 'Tirsdag: Sara blir hjemme hele dagen. Hun vet ikke ennå om hun kan arbeide onsdag.'
   derived_from:
   - section_id: sec-giving-useful-timing
   tokens:
@@ -81,12 +120,48 @@
   - tok-13
   - tok-14
   - tok-15
+- handle: notice_contact_deadline
+  op: choose
+  objective: obj-report-workplace-absence-01
+  bloom: understand
+  prompt_md: "Choose the promise that says when Henrik will receive an update at the latest, without promising an exact time."
+  stimulus:
+  - kind: dialogue
+    turns:
+    - speaker: Context
+      text_md: 'Tirsdag morgen: Sara vet ikke om hun kan arbeide onsdag. Henrik trenger svar senest klokka
+        15.00 tirsdag.'
+  derived_from:
+  - section_id: sec-saying-what-happens-next
+  stem_md: "Which reply gives Henrik a deadline without naming an exact time?"
+  options:
+  - id: at-three
+    text: Jeg gir deg beskjed klokka tre.
+    correct: false
+    why: This promises contact at exactly three rather than no later than three.
+  - id: later
+    text: Jeg gir deg beskjed senere.
+    correct: false
+    why: This promises contact but gives no useful deadline.
+  - id: tomorrow
+    text: Jeg gir deg beskjed i morgen.
+    correct: false
+    why: This places the update after Henrik's Tuesday deadline.
+  - id: by-three
+    text: Jeg gir deg beskjed innen klokka tre.
+    correct: true
+    why: This names the contact action and sets three o'clock as the latest time.
+  explanation_md: Innen klokka tre means that the update will arrive no later than three.
 - handle: add_next_contact
   op: build
   objective: obj-report-workplace-absence-01
   bloom: apply
-  prompt_md: Build one Norwegian sentence for Sara to say to her team leader on Tuesday.
-    Promise an update by a specific time.
+  prompt_md: "Write Sara's promise to contact Henrik by the deadline."
+  stimulus:
+  - kind: dialogue
+    turns:
+    - speaker: Context
+      text_md: "Mottaker: Henrik. Frist for oppdatering: tirsdag klokka 15.00."
   derived_from:
   - section_id: sec-saying-what-happens-next
   tokens:
@@ -112,12 +187,47 @@
   - contact-05
   - contact-06
   - contact-07
+- handle: notice_resolved_handover
+  op: choose
+  objective: obj-report-workplace-absence-01
+  bloom: understand
+  prompt_md: "Choose the reply that solves the important task."
+  stimulus:
+  - kind: dialogue
+    turns:
+    - speaker: Context
+      text_md: 'Klokka 10.00: Sara skulle lede et kundemøte. Nora kan lede møtet. Nora har fått notatene.'
+  derived_from:
+  - section_id: sec-arranging-a-handover
+  stem_md: "Which reply tells Henrik who is leading the meeting and has the notes?"
+  options:
+  - id: task-only
+    text: Jeg har et kundemøte klokka ti.
+    correct: false
+    why: This identifies the urgent task but does not say who will handle it.
+  - id: person-only
+    text: Nora er på jobb i dag.
+    correct: false
+    why: This identifies an available colleague but does not assign the meeting.
+  - id: notes-only
+    text: Notatene er ferdige.
+    correct: false
+    why: This describes the notes but does not resolve responsibility for the meeting.
+  - id: resolved
+    text: Nora kan ta kundemøtet, og hun har fått notatene.
+    correct: true
+    why: This names the replacement, the task, and access to the needed information.
+  explanation_md: A useful handover says what will happen to the task, not only that the task exists.
 - handle: complete_handover
   op: build
   objective: obj-report-workplace-absence-01
   bloom: apply
-  prompt_md: Build one short Norwegian handover sentence. State that Nora can take
-    the ten o'clock meeting and that you have sent her the notes.
+  prompt_md: "Write the sentence that makes the handover clear."
+  stimulus:
+  - kind: dialogue
+    turns:
+    - speaker: Context
+      text_md: 'Oppgave: møtet klokka 10.00 Overtar: Nora Notater: sendt til Nora'
   derived_from:
   - section_id: sec-arranging-a-handover
   tokens:
@@ -162,8 +272,12 @@
   op: build
   objective: obj-report-workplace-absence-01
   bloom: apply
-  prompt_md: Build one Norwegian absence statement for Emil. Say that he cannot come
-    to work on Thursday and will be away all day.
+  prompt_md: "Write Emil's absence message."
+  stimulus:
+  - kind: dialogue
+    turns:
+    - speaker: Context
+      text_md: 'Vakt: Ansatt: Emil Dag: torsdag Emil kan ikke møte. Fravær: hele vakten'
   derived_from:
   - section_id: sec-practice-build-a-message-in-stages
   tokens:
@@ -211,8 +325,12 @@
   op: build
   objective: obj-report-workplace-absence-01
   bloom: apply
-  prompt_md: Build one Norwegian handover sentence saying that Lise can receive the
-    delivery.
+  prompt_md: "Write one sentence saying that Lise will receive the delivery."
+  stimulus:
+  - kind: dialogue
+    turns:
+    - speaker: Context
+      text_md: 'Levering torsdag: Emil er borte. Lise er kontaktpersonen for sjåføren.'
   derived_from:
   - section_id: sec-practice-build-a-message-in-stages
   tokens:
@@ -232,52 +350,198 @@
   - lise-03
   - lise-04
   - lise-05
+- handle: discriminate_complete_absence_message
+  op: choose
+  objective: obj-report-workplace-absence-01
+  bloom: apply
+  prompt_md: "Choose the message that gives the manager all the information they need."
+  stimulus:
+  - kind: dialogue
+    turns:
+    - speaker: Context
+      text_md: 'Torsdag morgen: Emil kan ikke arbeide torsdag. Han blir borte hele dagen. Lise kan ta
+        imot leveransen.'
+  derived_from:
+  - section_id: sec-practice-build-a-message-in-stages
+  stem_md: "Which message says Emil is away all Thursday and that Lise will receive the delivery?"
+  options:
+  - id: no-duration
+    text: Jeg kan ikke komme på jobb på torsdag. Lise kan ta imot leveransen.
+    correct: false
+    why: This gives the day and handover but omits the known full-day duration.
+  - id: no-absence
+    text: Leveransen kommer på torsdag. Lise kan ta imot den.
+    correct: false
+    why: This gives the delivery handover but does not state Emil's absence or how long it lasts.
+  - id: unresolved-task
+    text: Jeg kan ikke komme på jobb på torsdag og blir borte hele dagen. Det kommer en levering.
+    correct: false
+    why: This mentions the delivery but does not say who will receive it.
+  - id: complete
+    text: Jeg kan ikke komme på jobb på torsdag og blir borte hele dagen. Lise kan ta imot leveransen.
+    correct: true
+    why: This covers the absence, its full-day timing, and the practical handover.
+  explanation_md: A complete message lets the manager understand what is happening, when it applies, and
+    what happens next.
 - handle: add_next_contact_to_staged_message
   op: write
   objective: obj-report-workplace-absence-01
   bloom: apply
-  prompt_md: Write a concise professional Norwegian message for Emil. State that he
-    cannot come to work on Thursday, will be away all day, and will update his manager
-    by four about whether he can work on Friday.
+  prompt_md: "To Emil's manager: Emil cannot come to work on Thursday and will be away all day. He does not yet know whether he can work on Friday, and will send an update by 4 p.m. on Thursday at the latest. Write a short, clear message in Norwegian."
   derived_from:
   - section_id: sec-practice-build-a-message-in-stages
   response_language: 'no'
   min_words: 15
   max_words: 35
-  judge_prompt: Check the response against the task and report evidence for each criterion.
-    Accept equivalent natural Bokmål wording and either one sentence or several short
-    sentences, provided all requested facts remain clear.
+  judge_prompt: Evaluate criteria emil-absence, emil-timing, and emil-next-contact from the visible task.
+    Record emil-wording-observation diagnostically; it must not affect the pass result. Accept equivalent
+    natural Bokmål and one or more short sentences.
   criteria:
   - id: emil-absence
     instruction: States that Emil cannot come to work on Thursday.
   - id: emil-timing
-    instruction: States that Emil will be away all day.
+    instruction: States that Emil will be away all day Thursday.
   - id: emil-next-contact
-    instruction: States that Emil will update his manager by four about whether he
-      can work on Friday.
+    instruction: States that Emil will provide an update by four on Thursday about Friday.
+  - id: emil-wording-observation
+    instruction: Records whether the message uses a clear workplace-absence expression such as «kan ikke
+      komme på jobb»; this criterion is diagnostic only.
+- handle: revise_vague_absence_message
+  op: write
+  objective: obj-report-workplace-absence-01
+  bloom: apply
+  prompt_md: "Rewrite the message to Henrik so the absence and deadline are clear. Draft: «Hei. Jeg kan ikke komme på jobb. Jeg sier fra senere.» Sara is away all day Tuesday and will send an update by 3 p.m. at the latest."
+  derived_from:
+  - section_id: sec-common-mistakes-in-a-complete-message
+  response_language: 'no'
+  min_words: 14
+  max_words: 32
+  judge_prompt: Evaluate criteria revision-absence, revision-timing, and revision-contact from the visible
+    task. Record revision-style-observation diagnostically; it must not affect the pass result. Accept
+    natural Bokmål variants that preserve the supplied facts.
+  criteria:
+  - id: revision-absence
+    instruction: Clearly states that Sara cannot attend work.
+  - id: revision-timing
+    instruction: Makes clear that the absence covers all of Tuesday.
+  - id: revision-contact
+    instruction: Promises the next update no later than three o'clock on Tuesday.
+  - id: revision-style-observation
+    instruction: Records whether the revision is concise and professionally phrased; this criterion is
+      diagnostic only.
 - handle: final_retrieval_and_review
   op: write
   objective: obj-report-workplace-absence-01
   bloom: apply
-  prompt_md: Imagine you work at a library and cannot attend your Friday shift. Write
-    a short Norwegian workplace absence message for this new situation. Use original
-    wording. State that you cannot come to work, give
-    clear timing, and finish with either a specific next contact or a practical handover.
+  prompt_md: "You cannot work the Friday shift and will be away all day. Jonas can open the library and has the key. Write a short absence message in Norwegian to your manager, Anne."
   derived_from:
   - section_id: sec-final-retrieval-and-review
   response_language: 'no'
-  min_words: 15
-  max_words: 35
-  judge_prompt: Check the response against the task and report evidence for each criterion.
-    Accept equivalent natural Bokmål wording and either a concrete next contact or
-    a concrete handover. Do not require exact lesson wording.
+  min_words: 18
+  max_words: 40
+  judge_prompt: Evaluate criteria library-absence, library-timing, and library-handover from the visible
+    task. Record library-form-observation diagnostically; it must not affect the pass result. Accept equivalent
+    natural Bokmål and do not require exact lesson wording.
   criteria:
-  - id: new-situation
-    instruction: Uses the new library and Friday-shift situation without copying a
-      complete lesson sentence.
-  - id: absence
-    instruction: States that the writer cannot attend work.
-  - id: timing
-    instruction: Gives clear timing for the absence.
-  - id: next-step
-    instruction: Finishes with either a specific next contact or a practical handover.
+  - id: library-absence
+    instruction: States that the writer cannot attend the Friday shift.
+  - id: library-timing
+    instruction: Makes clear that the absence applies all day Friday.
+  - id: library-handover
+    instruction: States that Jonas can open the library and has received the key.
+  - id: library-form-observation
+    instruction: Records whether the message uses «på jobb» correctly if that expression appears; this
+      criterion is diagnostic only.
+- handle: review_state_workplace_absence
+  op: write
+  objective: obj-report-workplace-absence-01
+  bloom: apply
+  prompt_md: "You were supposed to work today, but cannot come in. Write the expression that means you are absent from work: «Jeg kan ____ i dag.»"
+  derived_from:
+  - section_id: sec-essential-absence-message
+  response_language: 'no'
+  min_words: 4
+  max_words: 4
+  judge_prompt: Evaluate criterion absence-chunk only. Accept capitalization and terminal-punctuation
+    variants.
+  criteria:
+  - id: absence-chunk
+    instruction: Supplies a natural expression for being absent from work, such as «ikke komme på jobb» or «ikke møte på jobb».
+- handle: review_make_timing_precise
+  op: write
+  objective: obj-report-workplace-absence-01
+  bloom: apply
+  prompt_md: "The shift is Thursday from 8 a.m. to 4 p.m. You cannot work during that whole time. Fill in two words: «Jeg blir borte ____.»"
+  derived_from:
+  - section_id: sec-giving-useful-timing
+  response_language: 'no'
+  min_words: 2
+  max_words: 2
+  judge_prompt: Evaluate criterion timing-chunk only. Accept capitalization and terminal-punctuation variants.
+  criteria:
+  - id: timing-chunk
+    instruction: Supplies a natural phrase for the full Thursday shift, such as «hele vakten» or «hele dagen».
+- handle: review_add_next_contact
+  op: write
+  objective: obj-report-workplace-absence-01
+  bloom: apply
+  prompt_md: "It is Thursday morning. You will send your next update by 4 p.m. at the latest. Fill in the three missing words: «Jeg sender en oppdatering ____.»"
+  derived_from:
+  - section_id: sec-saying-what-happens-next
+  response_language: 'no'
+  min_words: 3
+  max_words: 3
+  judge_prompt: Evaluate criterion deadline-chunk only. Accept «innen klokka fire» and «senest klokka
+    fire», with capitalization or terminal-punctuation variants.
+  criteria:
+  - id: deadline-chunk
+    instruction: Supplies a three-word phrase meaning no later than four o'clock.
+- handle: review_complete_handover
+  op: write
+  objective: obj-report-workplace-absence-01
+  bloom: apply
+  prompt_md: "Today's deliveries need to be received while Emil is away. Lise takes over the task. Fill in the four missing words: «Lise ____.»"
+  derived_from:
+  - section_id: sec-arranging-a-handover
+  response_language: 'no'
+  min_words: 4
+  max_words: 4
+  judge_prompt: Evaluate criterion handover-chunk only. Accept capitalization and terminal-punctuation
+    variants.
+  criteria:
+  - id: handover-chunk
+    instruction: Says that Lise can receive today's goods or delivery. Accepts natural Bokmål such as «kan ta imot varene» or «kan ta imot leveransen».
+- handle: review_discriminate_complete_message
+  op: choose
+  objective: obj-report-workplace-absence-01
+  bloom: apply
+  prompt_md: "Choose the message that is ready to send."
+  stimulus:
+  - kind: dialogue
+    turns:
+    - speaker: Context
+      text_md: 'Til: Maja, butikksjef Fakta: Du kan ikke arbeide mandag. Du blir borte hele dagen. Du
+        ringer Maja senest klokka 14.00 om tirsdag.'
+  derived_from:
+  - section_id: sec-final-retrieval-and-review
+  stem_md: "Which message says you are away all Monday and tells when you will contact Maja again?"
+  options:
+  - id: wrong-day
+    text: Jeg kan ikke komme på jobb tirsdag og blir borte hele dagen. Jeg ringer deg innen klokka to.
+    correct: false
+    why: This changes the absence from Monday to Tuesday.
+  - id: all-three
+    text: Jeg kan ikke komme på jobb mandag og blir borte hele dagen. Jeg ringer deg innen klokka to om
+      tirsdag.
+    correct: true
+    why: This includes the Monday absence, its duration, and the promised deadline for the next contact.
+  - id: missing-duration
+    text: Jeg kan ikke komme på jobb mandag. Jeg ringer deg innen klokka to om tirsdag.
+    correct: false
+    why: This omits the known fact that the absence lasts all day.
+  - id: vague-contact
+    text: Jeg kan ikke komme på jobb mandag og blir borte hele dagen. Jeg ringer deg senere.
+    correct: false
+    why: This makes the next contact vague instead of preserving the two o'clock deadline.
+  explanation_md: The ready-to-send message preserves every supplied fact without leaving the manager
+    to ask when or what happens next.

@@ -1,193 +1,425 @@
-- handle: notice_four_jobs
+- handle: notice_name_question
   op: choose
   objective: obj-greet-and-introduce-yourself-01
   bloom: understand
-  prompt_md: Identify the communicative job of each selected line in the first-meeting
-    exchange.
+  prompt_md: "Choose what Mina is asking."
+  stimulus:
+  - kind: dialogue
+    turns:
+    - speaker: Mina
+      text_md: «Hei! Jeg heter Mina. Hva heter du?»
+  options:
+  - id: wellbeing
+    text: How the other person feels.
+    correct: false
+    why: A wellbeing question would use Hvordan har du det?
+  - id: other-name
+    text: The other person's name.
+    correct: true
+    why: Hva heter du? asks for the person addressed to give their name.
+  - id: own-name
+    text: Mina's name.
+    correct: false
+    why: Mina gives her own name with Jeg heter Mina.
+  derived_from:
+  - section_id: a-first-meeting
+- handle: match_line_to_job
+  op: match_pairs
+  objective: obj-greet-and-introduce-yourself-01
+  bloom: understand
+  prompt_md: "Match each line to its role in the conversation."
+  stimulus:
+  - kind: dialogue
+    turns:
+    - speaker: Mina
+      text_md: «Hei! Jeg heter Mina. Hva heter du?»
+    - speaker: Jonas
+      text_md: «Hyggelig å møte deg. Vi ses!»
+  left:
+  - left_id: greeting
+    text: Hei!
+  - left_id: own-name
+    text: Jeg heter Mina.
+  - left_id: ask-name
+    text: Hva heter du?
+  - left_id: friendly
+    text: Hyggelig å møte deg.
+  - left_id: closing
+    text: Ha det!
+  right:
+  - right_id: open
+    text: Opens the meeting.
+  - right_id: state
+    text: States the speaker's name.
+  - right_id: ask
+    text: Asks for the other person's name.
+  - right_id: friendly-job
+    text: Marks the meeting as friendly.
+  - right_id: close
+    text: Closes the exchange.
+  pairs:
+  - left_id: greeting
+    right_id: open
+  - left_id: own-name
+    right_id: state
+  - left_id: ask-name
+    right_id: ask
+  - left_id: friendly
+    right_id: friendly-job
+  - left_id: closing
+    right_id: close
   derived_from:
   - section_id: the-shape-of-the-exchange
-  stem_md: 'Read these lines: Hei! Jeg heter Mina. Hva heter du? Jeg heter Jonas.
-    Ha det! Choose the complete mapping of greeting, name statement, name question,
-    and closing.'
-  options:
-  - id: swapped-statement-question
-    text: Hei! = greeting; Jeg heter Mina. and Jeg heter Jonas. = ask for a name;
-      Hva heter du? = state a name; Ha det! = close.
-    correct: false
-    why: Jeg heter states a name, while Hva heter du? asks for one.
-  - id: swapped-greeting-closing
-    text: Hei! = closing; Jeg heter Mina. and Jeg heter Jonas. = state a name; Hva
-      heter du? = ask for a name; Ha det! = greeting.
-    correct: false
-    why: Hei! opens the exchange, while Ha det! closes it.
-  - id: mixed-jobs
-    text: Hei! = greeting; Jeg heter Mina. = close; Jeg heter Jonas. = ask for a name;
-      Hva heter du? = state a name; Ha det! = close.
-    correct: false
-    why: The two Jeg heter lines state names, and Hva heter du? is the question.
-  - id: complete-mapping
-    text: Hei! = greeting; Jeg heter Mina. and Jeg heter Jonas. = state a name; Hva
-      heter du? = ask for a name; Ha det! = close.
-    correct: true
-    why: Each expression is connected to its communicative job in the exchange.
 - handle: begin_the_meeting
   op: speak
   objective: obj-greet-and-introduce-yourself-01
   bloom: apply
-  prompt_md: 'At the door of your first Norwegian class, use Nora as your name. Say exactly: Hei! Jeg heter Nora.'
+  prompt_md: "Say exactly this opening line aloud: «Hei! Jeg heter Nora.»"
+  target: Hei! Jeg heter Nora.
   derived_from:
   - section_id: greeting-with-hei
-  target: Hei! Jeg heter Nora.
-- handle: add_the_identity_fact
-  op: speak
+- handle: answer_aleksander
+  op: write
   objective: obj-greet-and-introduce-yourself-01
   bloom: apply
-  prompt_md: 'At the language-school doorway, use Lea as your name. Say exactly: Hei! Jeg heter Lea.'
-  derived_from:
-  - section_id: saying-your-name-with-jeg-heter
-  target: Hei! Jeg heter Lea.
-- handle: complete_the_opening
-  op: speak
-  objective: obj-greet-and-introduce-yourself-01
-  bloom: apply
-  prompt_md: "From Robin's perspective, greet Sigrid, state your name, and ask Sigrid's name. Say exactly: Hei, Sigrid! Jeg heter Robin. Hva heter du?"
+  prompt_md: "Reply to Aleksander in Norwegian. Say your name and say «Hyggelig å møte deg»."
+  stimulus:
+  - kind: dialogue
+    turns:
+    - speaker: Aleksander
+      text_md: «Hei! Jeg heter Aleksander. Hva heter du?»
+  response_language: 'no'
+  min_words: 5
+  max_words: 10
+  judge_prompt: Check criteria gives-name and returns-friendly. Record friendly-form-observation diagnostically
+    when relevant.
+  criteria:
+  - id: gives-name
+    instruction: The reply gives the writer's name.
+  - id: returns-friendly
+    instruction: The reply includes «Hyggelig å møte deg».
+  - id: friendly-form-observation
+    instruction: 'Observation only: note whether «Hyggelig å møte deg» appears.'
   derived_from:
   - section_id: asking-the-other-persons-name
-  target: Hei, Sigrid! Jeg heter Robin. Hva heter du?
-- handle: answer_and_return_the_exchange
-  op: speak
+- handle: choose_next_line
+  op: choose
   objective: obj-greet-and-introduce-yourself-01
   bloom: apply
-  prompt_md: 'Maja has introduced herself and asked your name. Respond as the second student and use Iben as your name. Say exactly: Jeg heter Iben. Hyggelig å møte deg.'
+  prompt_md: "Choose Erik's reply that returns the friendly greeting."
+  stimulus:
+  - kind: dialogue
+    turns:
+    - speaker: Sigrid
+      text_md: «Jeg heter Sigrid.»
+    - speaker: Erik
+      text_md: «Jeg er Erik.»
+    - speaker: Sigrid
+      text_md: «Hyggelig å møte deg.»
+  options:
+  - id: close-now
+    text: Ha det!
+    correct: false
+    why: Dette avslutter samtalen før Erik svarer vennlig tilbake.
+  - id: return-friendly
+    text: Hyggelig å møte deg også!
+    correct: true
+    why: «Hyggelig å møte deg også» svarer med uttrykket eleven har lært i leksjonen.
+  - id: repeat-name
+    text: Jeg heter Lars.
+    correct: false
+    why: Erik presenterer et annet navn i stedet for å svare på Sigrids vennlige replikk.
   derived_from:
   - section_id: responding-to-the-name-question
-  target: Jeg heter Iben. Hyggelig å møte deg.
-- handle: make_the_middle_reciprocal
-  op: speak
+- handle: complete_the_exchange
+  op: recall_fill
   objective: obj-greet-and-introduce-yourself-01
   bloom: apply
-  prompt_md: "Liv and Erik have exchanged names, and Liv has made a friendly meeting comment. Give Erik's natural reply. Say exactly: Hyggelig å møte deg også."
+  prompt_md: "Fill in the four blanks in the café conversation."
+  audio_target: Hei! Jeg heter Selma. Hva heter du? Jeg er Noah. Hyggelig å møte deg. I like måte! Vi
+    ses.
+  stimulus:
+  - kind: dialogue
+    turns:
+    - speaker: Selma
+      text_md: «Hei! Jeg ___ Selma. Hva ___ du?»
+    - speaker: Noah
+      text_md: «Jeg er Noah. Hyggelig å ___ deg.»
+    - speaker: Selma
+      text_md: «I like måte! ___ ses!»
+  segments:
+  - text_md: '«Hei! Jeg '
+  - blank_id: heter-1
+    options:
+    - heter
+    - het
+    answer_index: 0
+  - text_md: ' Selma. Hva '
+  - blank_id: heter-2
+    options:
+    - heter
+    - har
+    answer_index: 0
+  - text_md: ' du?» Noah: «Jeg er Noah. Hyggelig å '
+  - blank_id: mote
+    options:
+    - møtes
+    - møte
+    answer_index: 1
+  - text_md: ' deg.» Selma: «I like måte! '
+  - blank_id: vi
+    options:
+    - De
+    - Vi
+    answer_index: 1
+  - text_md: ' ses!»'
+  explanation_md: >-
+    «Jeg heter» forteller navnet. «Hva heter du?» spør etter et navn. «Hyggelig å møte deg» er en
+    vennlig hilsen, og «Vi ses» avslutter samtalen.
+  derived_from:
+  - section_id: building-the-complete-first-meeting
+- handle: first_day_exchange
+  op: write
+  objective: obj-greet-and-introduce-yourself-01
+  bloom: apply
+  prompt_md: "You meet a new classmate at your first Norwegian class. Write a conversation. Greet them, ask their name, introduce yourselves, say something nice, and end the conversation."
+  min_words: 15
+  max_words: 30
+  stimulus:
+  - kind: dialogue
+    turns:
+    - speaker: Context
+      text_md: Du møter en ny klassekamerat ved døren på din første norsktime.
+  response_language: 'no'
+  judge_prompt: Check criteria opens-greeting, both-names, friendly-meeting, connected-conversation, and
+    closes.
+  criteria:
+  - id: opens-greeting
+    instruction: The exchange opens with a Norwegian greeting.
+  - id: both-names
+    instruction: One speaker asks for the other person's name, and both speakers give their names.
+  - id: friendly-meeting
+    instruction: The exchange includes a natural friendly meeting expression.
+  - id: connected-conversation
+    instruction: The lines form one connected conversation.
+  - id: closes
+    instruction: The exchange ends with a natural goodbye.
+  derived_from:
+  - section_id: guided-exchange-practice
+- handle: review_state_name
+  op: recall_fill
+  objective: obj-greet-and-introduce-yourself-01
+  bloom: apply
+  prompt_md: "Complete the line with the correct Norwegian verb."
+  audio_target: Hei! Jeg heter Live.
+  stimulus:
+  - kind: dialogue
+    turns:
+    - speaker: Live
+      text_md: «Hei! Jeg ___ Live.»
+  segments:
+  - text_md: '«Hei! Jeg '
+  - blank_id: name-verb
+    options:
+    - heter
+    - har
+    - het
+    answer_index: 0
+  - text_md: ' Live.»'
+  explanation_md: "«Jeg heter» forteller hva taleren heter."
+  derived_from:
+  - section_id: saying-your-name-with-jeg-heter
+- handle: review_friendly_line
+  op: recall_fill
+  objective: obj-greet-and-introduce-yourself-01
+  bloom: apply
+  prompt_md: "Complete the friendly greeting for meeting someone."
+  audio_target: Hyggelig å møte deg.
+  stimulus:
+  - kind: dialogue
+    turns:
+    - speaker: Nora
+      text_md: «Jeg er Nora.»
+    - speaker: Eli
+      text_md: «Hyggelig å ___ deg.»
+  segments:
+  - text_md: '«Hyggelig å '
+  - blank_id: friendly-verb
+    options:
+    - møte
+    - heter
+    - ha
+    answer_index: 0
+  - text_md: ' deg.»'
+  explanation_md: "«Hyggelig å møte deg» er en vennlig hilsen når man møtes."
   derived_from:
   - section_id: marking-the-meeting-as-friendly
-  target: Hyggelig å møte deg også.
-- handle: close_at_the_right_moment
-  op: speak
+- handle: review_ask_name
+  op: write
   objective: obj-greet-and-introduce-yourself-01
   bloom: apply
-  prompt_md: 'After two new students exchange names and the classroom door opens, close the friendly exchange. Say exactly: Hyggelig å møte deg. Ha det!'
+  prompt_md: "Ask the new classmate what their name is. Write only the question in Norwegian."
+  stimulus:
+  - kind: dialogue
+    turns:
+    - speaker: Classmate
+      text_md: «Hei!»
+  response_language: 'no'
+  judge_prompt: Check asks-name. Record taught-question-observation diagnostically.
+  criteria:
+  - id: asks-name
+    instruction: The response asks for the other person's name in natural Norwegian.
+  - id: taught-question-observation
+    instruction: 'Observation only: note whether Hva heter du? appears; do not fail a natural equivalent.'
+  derived_from:
+  - section_id: asking-the-other-persons-name
+- handle: review_closing_function
+  op: choose
+  objective: obj-greet-and-introduce-yourself-01
+  bloom: understand
+  prompt_md: "Choose what the last line does."
+  stimulus:
+  - kind: dialogue
+    turns:
+    - speaker: A
+      text_md: «Jeg heter Eline.»
+    - speaker: B
+      text_md: «Hyggelig å møte deg. Ha det bra!»
+  options:
+  - id: state-name
+    text: It states the speaker's name.
+    correct: false
+    why: The line gives no speaker name.
+  - id: close
+    text: It closes the conversation.
+    correct: true
+    why: Ha det bra is a farewell at the end of the exchange.
+  - id: ask-name
+    text: It asks for the other person's name.
+    correct: false
+    why: The line contains a farewell, not a name question.
   derived_from:
   - section_id: closing-the-exchange
-  target: Hyggelig å møte deg. Ha det!
-- handle: retell_their_meeting
+- handle: review_opening_greeting
+  op: recall_fill
+  objective: obj-greet-and-introduce-yourself-01
+  bloom: apply
+  prompt_md: "Complete the opening line."
+  audio_target: Hei! Jeg heter Omar.
+  stimulus:
+  - kind: dialogue
+    turns:
+    - speaker: Omar
+      text_md: «___! Jeg heter Omar.»
+  segments:
+  - text_md: «
+  - blank_id: greeting
+    options:
+    - Hei
+    - Ha det
+    - Takk
+    answer_index: 0
+  - text_md: '! Jeg heter Omar.»'
+  explanation_md: "Dette korte ordet innleder et vanlig første møte."
+  derived_from:
+  - section_id: greeting-with-hei
+- handle: review_name_answer
   op: write
   objective: obj-greet-and-introduce-yourself-01
   bloom: apply
-  prompt_md: 'Retell Mina and Jonas''s first meeting in your own Norwegian words.
-    Use two names other than Mina and Jonas. Keep the same sequence: greet, state
-    one speaker''s name, ask for the other speaker''s name, answer with the second
-    name, and finish with a friendly closing. Do not add extra identity information.'
-  derived_from:
-  - section_id: guided-exchange-practice
+  prompt_md: "Give Maja a short reply in Norwegian."
+  stimulus:
+  - kind: dialogue
+    turns:
+    - speaker: Maja
+      text_md: «Hva heter du?»
   response_language: 'no'
-  judge_prompt: Check the response as one connected Norwegian exchange. Accept any
-    two names other than Mina and Jonas, and accept the taught forms Hei!, Jeg heter,
-    Hva heter du?, Hyggelig å møte deg, Ha det!, and Vi ses!. Report evidence for
-    every criterion and do not award isolated phrases that do not form an exchange.
+  judge_prompt: Check gives-name. Record name-form-observation diagnostically.
+  criteria:
+  - id: gives-name
+    instruction: The response gives the speaker's name.
+  - id: name-form-observation
+    instruction: 'Observation only: note whether Jeg heter appears; do not fail a natural equivalent.'
+  derived_from:
+  - section_id: responding-to-the-name-question
+- handle: review_return_friendly
+  op: choose
+  objective: obj-greet-and-introduce-yourself-01
+  bloom: apply
+  prompt_md: "A says «Hyggelig å møte deg!» Choose B's reply that returns the greeting."
+  stimulus:
+  - kind: dialogue
+    turns:
+    - speaker: A
+      text_md: «Hyggelig å møte deg!»
+  options:
+  - id: question
+    text: Hva heter du?
+    correct: false
+    why: Dette spør om navn i stedet for å svare vennlig tilbake.
+  - id: also
+    text: I like måte!
+    correct: true
+    why: Dette svarer høflig og vennlig på møtehilsenen.
+  - id: name
+    text: Jeg heter Liv.
+    correct: false
+    why: Dette oppgir et navn uten å returnere møtehilsenen.
+  derived_from:
+  - section_id: marking-the-meeting-as-friendly
+- handle: review_name_contrast
+  op: choose
+  objective: obj-greet-and-introduce-yourself-01
+  bloom: apply
+  prompt_md: "Choose the line where A asks B's name."
+  stimulus:
+  - kind: dialogue
+    turns:
+    - speaker: A
+      text_md: «Hei! Hyggelig å møte deg.»
+    - speaker: B
+      text_md: «Hei!»
+  options:
+  - id: wellbeing
+    text: Hvordan har du det?
+    correct: false
+    why: This asks how B is doing, not what B is called.
+  - id: state
+    text: Jeg heter Runa.
+    correct: false
+    why: This states A's name again instead of asking for B's name.
+  - id: close
+    text: Vi ses!
+    correct: false
+    why: This closes the meeting without asking for B's name.
+  - id: ask
+    text: Hva heter du?
+    correct: true
+    why: This asks B for B's name.
+  derived_from:
+  - section_id: asking-the-other-persons-name
+- handle: review_complete_meeting
+  op: write
+  objective: obj-greet-and-introduce-yourself-01
+  bloom: apply
+  prompt_md: "Ada and Leo are new neighbours. They meet while waiting for a delayed lift and have only a moment to talk. Write a conversation: greet each other, ask names, introduce yourselves, say something nice, and finish before the lift arrives."
+  min_words: 12
+  max_words: 24
+  stimulus:
+  - kind: dialogue
+    turns:
+    - speaker: Context
+      text_md: Ada og Leo er nye naboer. De møtes mens de venter på en forsinket heis og har bare et øyeblikk til å snakke.
+  response_language: 'no'
+  judge_prompt: Check that the exchange includes a greeting, a natural two-way introduction of Ada and Leo, a friendly line, and a closing. One name question with the other person’s answer is enough; do not require both people to repeat the same question.
   criteria:
   - id: greeting
-    instruction: Includes a natural Norwegian greeting.
-  - id: first_name_statement
-    instruction: Has one speaker state their name with Jeg heter and a name other
-      than Mina or Jonas.
-  - id: name_question
-    instruction: Has a speaker ask for the other person's name with Hva heter du?.
-  - id: second_name_answer
-    instruction: Has the other speaker answer with Jeg heter and their own different
-      name.
-  - id: friendly_closing
-    instruction: Finishes with a taught friendly ending, using Hyggelig å møte deg.
-      followed by Ha det! or using Vi ses!.
-- handle: create_a_community_event_exchange
-  op: write
-  objective: obj-greet-and-introduce-yourself-01
-  bloom: apply
-  prompt_md: At a community event, write a short complete first-meeting exchange for
-    both speakers in Norwegian. Use two names different from Mina and Jonas. Make
-    it one connected conversation rather than isolated phrases. Include a greeting,
-    each speaker's name in response to the matching question, and a friendly closing.
-  derived_from:
-  - section_id: guided-exchange-practice
-  response_language: 'no'
-  judge_prompt: Check that the response is a connected Norwegian conversation set
-    at a community event. Accept any two names different from Mina and Jonas and the
-    taught forms for greeting, Jeg heter, Hva heter du?, Hyggelig å møte deg, Ha det!,
-    and Vi ses!. Report evidence for each criterion.
-  criteria:
-  - id: community_setting
-    instruction: Frames the exchange at a community event.
-  - id: greeting
-    instruction: Opens with a natural Norwegian greeting.
-  - id: first_name_and_question
-    instruction: Has the first speaker state a name and ask for the other speaker's
-      name.
-  - id: second_name_response
-    instruction: Has the second speaker answer the matching question with their name.
-  - id: connected_exchange
-    instruction: Presents both speakers' lines as one connected conversation with
-      appropriate responses.
-  - id: friendly_closing
-    instruction: Ends with a taught friendly closing such as Ha det! or Vi ses!, with
-      Hyggelig å møte deg. when used before it.
-- handle: finish_from_the_second_speaker
-  op: write
-  objective: obj-greet-and-introduce-yourself-01
-  bloom: apply
-  prompt_md: 'Aleksander says: Hei! Jeg heter Aleksander. Hva heter du? Continue and
-    finish the meeting as the second speaker. Give your name, return the friendly
-    expression Hyggelig å møte deg, and close with Ha det! or Vi ses!.'
-  derived_from:
-  - section_id: guided-exchange-practice
-  response_language: 'no'
-  judge_prompt: Check that the response continues Aleksander's line coherently. Accept
-    any natural first name after Jeg heter, Hyggelig å møte deg or Hyggelig å møte
-    deg også, and either Ha det! or Vi ses! as the closing. Report evidence for every
-    criterion.
-  criteria:
-  - id: name_answer
-    instruction: Answers Aleksander's question with Jeg heter and a name.
-  - id: friendly_return
-    instruction: Returns the meeting expression with Hyggelig å møte deg or Hyggelig
-      å møte deg også.
+    instruction: The exchange contains a Norwegian greeting.
+  - id: name-exchange
+    instruction: One person asks the other's name and receives an answer, and both Ada and Leo's names are introduced naturally without repeating a name question after the names are known.
+  - id: friendly-line
+    instruction: The exchange contains a natural friendly meeting expression.
   - id: closing
-    instruction: Closes the meeting with Ha det! or Vi ses!.
-  - id: coherent_continuation
-    instruction: Connects the name answer, friendly return, and closing as a natural
-      continuation.
-- handle: short_review
-  op: write
-  objective: obj-greet-and-introduce-yourself-01
-  bloom: apply
-  prompt_md: Write a complete first-meeting exchange in Norwegian between two named
-    speakers. Include a greeting, one identity fact from each person
-    in response to the matching name question, and a natural closing.
+    instruction: The exchange ends with a natural closing.
   derived_from:
-  - section_id: short-review
-  response_language: 'no'
-  judge_prompt: Check the response as a complete Norwegian first-meeting exchange.
-    Accept natural names and the taught forms Hei!, Jeg heter, Hva heter du?, Hyggelig
-    å møte deg, Ha det!, and Vi ses!. Report evidence for every criterion and require
-    the two name facts to answer the matching question.
-  criteria:
-  - id: greeting
-    instruction: Includes a natural Norwegian greeting.
-  - id: first_identity_fact
-    instruction: Includes one named speaker stating their identity fact with Jeg heter.
-  - id: matching_name_question
-    instruction: Includes Hva heter du? as the matching question for the other speaker's
-      name.
-  - id: second_identity_fact
-    instruction: Includes the other named speaker answering with Jeg heter and their
-      name.
-  - id: natural_closing
-    instruction: Ends with a natural taught closing using Ha det! or Vi ses!, with
-      Hyggelig å møte deg. when appropriate.
+  - section_id: building-the-complete-first-meeting

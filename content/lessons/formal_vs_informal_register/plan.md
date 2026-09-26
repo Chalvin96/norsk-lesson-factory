@@ -47,7 +47,7 @@ success_criteria:
 exclusions:
 - open speaking assessment
 - learner-specific scoring
-approved_source_hash: 54bc039acc7eaa8ab030a8d96660f67058e131f1bebb675715f4b5b095e77f1f
+approved_source_hash: 68c8fc745750544cffe6cc4961ca5b01ee3b01dd7d516711905a769f4ba531d7
 ---
 
 # Plan — Professional and Conversational Tone in Norwegian

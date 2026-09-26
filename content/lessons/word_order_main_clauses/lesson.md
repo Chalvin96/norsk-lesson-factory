@@ -786,3 +786,21 @@ Imagine that Maja is arranging a weekday meeting at the library rather than atte
 ## Final review {#final-retrieval-request role=recap objectives=obj-word-order-main-clauses-01}
 
 {{exercise: retrieve_main_clause_frames}}
+
+## Repetisjon {#repetisjon role=recap objectives=obj-word-order-main-clauses-01}
+
+{{exercise: notice_subject_first_order}}
+
+{{exercise: notice_sentence_adverb_position}}
+
+{{exercise: discriminate_yes_no_and_wh_questions}}
+
+{{exercise: review_subject_first_statement}}
+
+{{exercise: review_fronted_phrase_order}}
+
+{{exercise: review_sentence_adverb_order}}
+
+{{exercise: review_yes_no_question_order}}
+
+{{exercise: review_wh_question_order}}

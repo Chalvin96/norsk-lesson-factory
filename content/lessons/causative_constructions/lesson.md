@@ -514,3 +514,7 @@ Without looking back, recall the Bokmål frames for getting someone to act, lett
 ## Review: Retrieve three causative frames {#retrieve-three-causative-frames role=recap objectives=obj-causative-constructions-01}
 
 {{exercise: retrieve_three_causative_frames}}
+
+## Repetisjon {#repetisjon role=recap objectives=obj-causative-constructions-01}
+
+{{exercise: review_retrieve_three_causative_frames}}

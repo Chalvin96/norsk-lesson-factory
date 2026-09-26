@@ -463,3 +463,13 @@ Imagine that four friends planned a weekend at a cabin. Some arrangements change
 ## Final retrieval {#final-retrieval role=recap objectives=obj-skulle-vs-ville-01}
 
 {{exercise: retrieve-skulle-versus-ville}}
+
+## Repetisjon {#repetisjon role=recap objectives=obj-skulle-vs-ville-01}
+
+{{exercise: review_complete_planned_actions}}
+
+{{exercise: review_report_future_from_past}}
+
+{{exercise: review_recognize_willingness}}
+
+{{exercise: review_build_hypothetical_results}}

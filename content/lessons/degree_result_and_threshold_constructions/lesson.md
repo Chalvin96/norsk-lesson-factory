@@ -30,22 +30,10 @@ Mina and Jonas have rented a small cabin for the weekend. Their bus arrives late
 Det er så mørkt at jeg ikke kan se tallene på boksen.
 :::
 
-**Mina:**
-
-::: {.reading translation="It is so dark that I cannot see the numbers on the box." dialogue_id="cabin-key-after-dark" speaker_id="mina" speaker_name="Mina" character_id="mina"}
-It is so dark that I cannot see the numbers on the box.
-:::
-
 **Jonas:**
 
 ::: {.reading translation="Wait a moment. I have a light on my phone, but the battery is almost empty." dialogue_id="cabin-key-after-dark" speaker_id="jonas" speaker_name="Jonas" character_id="jonas"}
 Vent litt. Jeg har lys på mobilen, men batteriet er nesten tomt.
-:::
-
-**Jonas:**
-
-::: {.reading translation="Wait a moment. I have a light on my phone, but the battery is almost empty." dialogue_id="cabin-key-after-dark" speaker_id="jonas" speaker_name="Jonas" character_id="jonas"}
-Wait a moment. I have a light on my phone, but the battery is almost empty.
 :::
 
 **Mina:**
@@ -54,22 +42,10 @@ Wait a moment. I have a light on my phone, but the battery is almost empty.
 Er lyset sterkt nok til å se tallene og taste inn koden vi har fått?
 :::
 
-**Mina:**
-
-::: {.reading translation="Is the light strong enough to see the digits and enter the code we were given?" dialogue_id="cabin-key-after-dark" speaker_id="mina" speaker_name="Mina" character_id="mina"}
-Is the light strong enough to see the digits and enter the code we were given?
-:::
-
 **Jonas:**
 
 ::: {.reading translation="Yes, if I hold the phone closer. Now I can see the digits." dialogue_id="cabin-key-after-dark" speaker_id="jonas" speaker_name="Jonas" character_id="jonas"}
 Ja, hvis jeg holder mobilen nærmere. Nå ser jeg tallene.
-:::
-
-**Jonas:**
-
-::: {.reading translation="Yes, if I hold the phone closer. Now I can see the digits." dialogue_id="cabin-key-after-dark" speaker_id="jonas" speaker_name="Jonas" character_id="jonas"}
-Yes, if I hold the phone closer. Now I can see the digits.
 :::
 
 **Mina:**
@@ -78,34 +54,16 @@ Yes, if I hold the phone closer. Now I can see the digits.
 Bra. Jeg er for kald til å lete etter nøkkelen hele kvelden.
 :::
 
-**Mina:**
-
-::: {.reading translation="Good. I am too cold to look for the key all evening." dialogue_id="cabin-key-after-dark" speaker_id="mina" speaker_name="Mina" character_id="mina"}
-Good. I am too cold to look for the key all evening.
-:::
-
 **Jonas:**
 
 ::: {.reading translation="Here is the key, but the door is so heavy that I cannot get it open." dialogue_id="cabin-key-after-dark" speaker_id="jonas" speaker_name="Jonas" character_id="jonas"}
 Her er nøkkelen, men døra er så tung at jeg ikke får åpnet den.
 :::
 
-**Jonas:**
-
-::: {.reading translation="Here is the key, but the door is so heavy that I cannot get it open." dialogue_id="cabin-key-after-dark" speaker_id="jonas" speaker_name="Jonas" character_id="jonas"}
-Here is the key, but the door is so heavy that I cannot get it open.
-:::
-
 **Mina:**
 
 ::: {.reading translation="Try again. You are strong enough to manage it." dialogue_id="cabin-key-after-dark" speaker_id="mina" speaker_name="Mina" character_id="mina"}
 Prøv igjen. Du er sterk nok til å klare det.
-:::
-
-**Mina:**
-
-::: {.reading translation="Try again. You are strong enough to manage it." dialogue_id="cabin-key-after-dark" speaker_id="mina" speaker_name="Mina" character_id="mina"}
-Try again. You are strong enough to manage it.
 :::
 
 The problem changes several times during this short scene. First, darkness produces a consequence: Mina cannot see the keypad digits. Then Mina asks whether the light reaches the necessary level for seeing the digits and entering the code they were given. After Jonas retrieves the key, Mina describes her cold as beyond an acceptable limit, while the heavy door is presented as leading to another consequence. Finally, she says that Jonas has enough strength to succeed.
@@ -423,22 +381,10 @@ Mina and Jonas finally get inside. An hour later, the cabin is warmer, their pho
 Nå er det så varmt her inne at vinduene dugger.
 :::
 
-**Jonas:**
-
-::: {.reading translation="Now it is so warm in here that the windows are fogging up." dialogue_id="cabin-return" speaker_id="jonas" speaker_name="Jonas" character_id="jonas"}
-Now it is so warm in here that the windows are fogging up.
-:::
-
 **Mina:**
 
 ::: {.reading translation="Then we can turn down the heater. The soup is still too hot to eat." dialogue_id="cabin-return" speaker_id="mina" speaker_name="Mina" character_id="mina"}
 Da kan vi skru ned ovnen. Suppa er fortsatt for varm til å spise.
-:::
-
-**Mina:**
-
-::: {.reading translation="Then we can turn down the heater. The soup is still too hot to eat." dialogue_id="cabin-return" speaker_id="mina" speaker_name="Mina" character_id="mina"}
-Then we can turn down the heater. The soup is still too hot to eat.
 :::
 
 **Jonas:**
@@ -447,34 +393,16 @@ Then we can turn down the heater. The soup is still too hot to eat.
 Er brødet varmt nok til å servere?
 :::
 
-**Jonas:**
-
-::: {.reading translation="Is the bread warm enough to serve?" dialogue_id="cabin-return" speaker_id="jonas" speaker_name="Jonas" character_id="jonas"}
-Is the bread warm enough to serve?
-:::
-
 **Mina:**
 
 ::: {.reading translation="Yes. And it is light enough to find the plates without the phone." dialogue_id="cabin-return" speaker_id="mina" speaker_name="Mina" character_id="mina"}
 Ja. Og det er lyst nok til å finne tallerkenene uten mobilen.
 :::
 
-**Mina:**
-
-::: {.reading translation="Yes. And it is light enough to find the plates without the phone." dialogue_id="cabin-return" speaker_id="mina" speaker_name="Mina" character_id="mina"}
-Yes. And it is light enough to find the plates without the phone.
-:::
-
 **Jonas:**
 
 ::: {.reading translation="Good. I am so hungry that I could eat all of it." dialogue_id="cabin-return" speaker_id="jonas" speaker_name="Jonas" character_id="jonas"}
 Godt. Jeg er så sulten at jeg kunne spist alt sammen.
-:::
-
-**Jonas:**
-
-::: {.reading translation="Good. I am so hungry that I could eat all of it." dialogue_id="cabin-return" speaker_id="jonas" speaker_name="Jonas" character_id="jonas"}
-Good. I am so hungry that I could eat all of it.
 :::
 
 The new dialogue repeats the three meaning choices without repeating the original problem. Warmth is presented as producing a visible result, excessive heat blocks eating, and sufficient warmth and light enable practical actions. In **Jeg er så sulten at jeg kunne spist alt sammen**, **kunne spist** presents a modal, hyperbolic result rather than an actual eating event.
@@ -559,17 +487,11 @@ This says that their late arrival prevented the purchase. To present a consequen
 - no: De kom så sent at billettkontoret var stengt.
 - en: They arrived so late that the ticket office was closed.
 :::
-
-{{exercise: select_pattern_from_intended_message}}
-
-{{exercise: repair_complement_mismatch}}
-
 ## Transfer: getting ready for a train {#sec-transfer-getting-ready-for-a-train role=contrast objectives=obj-degree-result-and-threshold-constructions-01}
 
 Imagine that Mina and Jonas are leaving the cabin on Sunday. Their bus to the station is due soon. The suitcase may be difficult to carry, Jonas’s phone may or may not have enough power to display the tickets, and their departure time may be presented as producing a consequence.
-
-{{exercise: transfer_threshold_choices_to_departure}}
-
 ## Short retrieval and review {#sec-short-retrieval-and-review role=recap objectives=obj-degree-result-and-threshold-constructions-01}
 
-{{exercise: retrieve_three_degree_patterns}}
+## Repetisjon {#repetisjon role=recap objectives=obj-degree-result-and-threshold-constructions-01}
+
+{{exercise: review_negative_sufficiency}}

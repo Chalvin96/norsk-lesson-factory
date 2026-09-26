@@ -394,3 +394,17 @@ Imagine that Sara works in a café. Today she is at home, but she normally works
 ## Short retrieval review {#short-retrieval-review role=recap objectives=obj-present-tense-01}
 
 {{exercise: retrieve_the_present_tense}}
+
+## Repetisjon {#repetisjon role=recap objectives=obj-present-tense-01}
+
+{{exercise: review_identify_present_meaning}}
+
+{{exercise: review_build_regular_present_forms}}
+
+{{exercise: review_keep_verb_unchanged}}
+
+{{exercise: review_select_er_har_gjor}}
+
+{{exercise: review_avoid_english_progressive_pattern}}
+
+{{exercise: review_add_clear_time_frame}}

@@ -79,7 +79,7 @@ inference without blaming the other person.
 
 Choose the reply that prevents Jonas from sending unconfirmed information.
 
-{{exercise: compare_response_consequences}}
+{{exercise: compare_reply_consequences}}
 
 ## Acknowledge, clarify, continue {#acknowledge-clarify-continue role=model objectives=obj-advanced-pragmatics-01}
 
@@ -143,7 +143,7 @@ agreement, or an estimate becomes a promise.
 Choose the response that keeps the client's Tuesday visit undecided and prevents
 premature ticket booking.
 
-{{exercise: identify_three_repair_jobs}}
+{{exercise: compare_client_date_replies}}
 
 ## Adapt after new information {#adapt-after-clarification role=model objectives=obj-advanced-pragmatics-01}
 
@@ -156,6 +156,10 @@ Jeg tenkte at vi kunne sende utkastet i dag.
 
 ::: {.reading translation="Okay, then I'll send it to the client now." dialogue_id="draft_clarification" speaker_id="jonas" speaker_name="Jonas" character_id="jonas"}
 Greit, da sender jeg det til kunden nå.
+:::
+
+::: {.reading translation="Wait, don't send it yet." dialogue_id="draft_clarification" speaker_id="nora" speaker_name="Nora" character_id="nora"}
+Vent litt, ikke send det ennå.
 :::
 
 ::: {.reading translation="Do you mean that it isn't ready?" dialogue_id="draft_clarification" speaker_id="jonas" speaker_name="Jonas" character_id="jonas"}
@@ -173,6 +177,31 @@ Jonas should do.
 
 {{exercise: answer_supplied_clarification}}
 
+## When there is nothing to repair {#confirmed-plan role=model objectives=obj-advanced-pragmatics-01}
+
+Before repairing, check the actual status. If the plan really is confirmed, a
+"repair" would be wrong in the other direction: it would re-open a settled fact
+and slow the arrangement down.
+
+::: {.reading translation="The meeting room is booked — Jonas sent the confirmation this morning." dialogue_id="confirmed_room" speaker_id="jonas" speaker_name="Jonas" character_id="jonas"}
+Møterommet er booket — Jonas sendte bekreftelsen i morges.
+:::
+
+A partner who reports a confirmation states a **settled fact**. Treating it as
+merely possible (*er det helt sikkert?*) can sound distrustful, and stalling a
+confirmed plan wastes the arrangement. Repair is for unsupported inferences, not
+for every statement you did not make yourself.
+
+The decision always starts from the words on the table: what was actually said,
+what status it carries, and what the partner has added. Then choose the move that
+fits — repair, or act on the shared plan.
+
+**Checkpoint: Which plan is confirmed?**
+
+Compare a reported confirmation with a possibility that still has a pending check.
+
+{{exercise: choose_confirmed_plan_reply}}
+
 ## Transfer: protect the arrangement {#protect-arrangement-transfer role=recap objectives=obj-advanced-pragmatics-01}
 
 In a new situation, begin from the exact mismatch rather than searching for a
@@ -183,10 +212,36 @@ particular marker. Ask:
 - What could go wrong if nobody repairs it?
 - What next step would make the arrangement safe and clear?
 
-**Retrieval and transfer: Repair a travel assumption**
+**Retrieval and transfer: Repair a payment misunderstanding**
 
-Respond to a new supplied exchange about a hotel booking. No marker is required.
+Respond to a new supplied message about concert tickets. No marker is required.
 Success depends on restoring an accurate shared plan and establishing what happens
 next.
 
-{{exercise: repair_travel_assumption}}
+{{exercise: repair_payment_reminder}}
+
+## Quick review {#quick-review role=recap objectives=obj-advanced-pragmatics-01}
+
+**Review: Said versus inferred**
+
+Read a new exchange and separate what was said from what the partner added.
+
+{{exercise: review_said_vs_inferred}}
+
+**Review: One status word**
+
+Complete a phone answer with the one word that keeps the status accurate.
+
+{{exercise: review_status_word}}
+
+**Review: The next-step verb**
+
+Complete a repair with the one verb that stops the premature action.
+
+{{exercise: review_next_step_verb}}
+
+**Review: Confirmed or still open?**
+
+Decide which of two reported plans is actually confirmed.
+
+{{exercise: review_confirmed_or_open}}

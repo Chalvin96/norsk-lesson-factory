@@ -43,7 +43,7 @@ success_criteria:
 exclusions:
 - open speaking assessment
 - learner-specific scoring
-approved_source_hash: fab908167fc311cf2c1c10a49df413ced17be00b91fe2c4863d0cac68b340d21
+approved_source_hash: b8efd10b57f587c82062ce414ab8853ea64c7ee599ed54af15a21a753b595847
 ---
 
 # Plan — Double definiteness with adjectives

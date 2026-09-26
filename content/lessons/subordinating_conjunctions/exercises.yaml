@@ -2,90 +2,88 @@
   op: choose
   objective: obj-subordinating-conjunctions-01
   bloom: understand
-  prompt_md: Read the weather, transport, and cabin messages. Select the option that
-    marks each complete dependent clause introduced by at and identifies the content
-    it supplies. Marking only at is incomplete.
+  prompt_md: Choose the marking that shows the full content of each «at» clause.
   derived_from:
   - section_id: reporting-a-thought-or-statement-with-at
-  stem_md: Maja tror at bussen kommer snart. Jonas sier at han er klar. Vi vet at
-    veien er åpen. Which option is correct?
+  stem_md: Maja tror at bussen kommer snart. Jonas sier at han er klar. Vi vet at veien er åpen.
   options:
   - id: conjunction-only
-    text: '[at] bussen kommer snart; [at] han er klar; [at] veien er åpen.'
+    text: 'Maja tror [at bussen kommer] snart; Jonas sier [at han er] klar; Vi vet [at veien er] åpen.'
     correct: false
-    why: Only the conjunction is marked, not the complete dependent clause.
+    why: Each marked span stops before the full reported content is complete.
   - id: complete-content-clauses
-    text: '[at bussen kommer snart] — what Maja thinks; [at han er klar] — what Jonas
-      says; [at veien er åpen] — known information.'
+    text: 'Maja tror [at bussen kommer snart]; Jonas sier [at han er klar]; Vi vet [at veien er åpen].'
     correct: true
-    why: Each marked span includes at and the complete content clause.
+    why: Each span contains the conjunction and the complete reported content.
   - id: whole-sentences
-    text: '[Maja tror at bussen kommer snart]; [Jonas sier at han er klar]; [Vi vet
-      at veien er åpen].'
+    text: '[Maja tror at bussen kommer] snart; [Jonas sier at han er] klar; [Vi vet at veien er] åpen.'
     correct: false
-    why: The marked spans include the main clauses instead of isolating the at-clauses.
+    why: These spans include the reporting clause instead of isolating only its content.
 - handle: choose_at_for_reported_content
   op: recall_fill
   objective: obj-subordinating-conjunctions-01
   bloom: remember
-  prompt_md: Complete each sentence with the conjunction that introduces reported
-    content after saying, believing, or hoping.
-  explanation_md: "Choose the conjunction from the clause relation: content, reason, condition, time, concession, or an unresolved indirect question."
-  derived_from:
-  - section_id: reporting-a-thought-or-statement-with-at
-  audio_target: "Før turen sier Jonas at bussen kommer snart. Maja tror at det blir regn. Henrik håper at butikken ikke er stengt."
+  prompt_md: Fill in the conjunction that introduces what someone says, thinks, or hopes.
+  audio_target: Før turen sier Jonas at bussen kommer snart. Maja tror at det blir regn. Henrik håper at butikken ikke er stengt.
+  stimulus:
+  - kind: dialogue
+    turns:
+    - speaker: Jonas
+      text_md: «Bussen kommer snart, så rekker vi starten på turen.»
+    - speaker: Maja
+      text_md: «Jeg tror det kommer til å regne.»
   segments:
   - text_md: 'Før turen sier Jonas '
   - blank_id: report-content-1
     options:
+    - når
     - at
     - fordi
     - hvis
-    - når
-    answer_index: 0
+    answer_index: 1
   - text_md: ' bussen kommer snart. Maja tror '
   - blank_id: report-content-2
     options:
-    - at
-    - fordi
     - hvis
     - når
-    answer_index: 0
+    - at
+    - fordi
+    answer_index: 2
   - text_md: ' det blir regn. Henrik håper '
   - blank_id: report-content-3
     options:
+    - når
     - at
     - fordi
     - hvis
-    - når
-    answer_index: 0
+    answer_index: 1
   - text_md: ' butikken ikke er stengt.'
+  explanation_md: «At» innleder innholdet i det noen sier, tror eller håper.
+  derived_from:
+  - section_id: reporting-a-thought-or-statement-with-at
 - handle: match_reason_to_fordi_clause
   op: match_pairs
   objective: obj-subordinating-conjunctions-01
   bloom: remember
-  prompt_md: Match each main event with the complete fordi-clause that explains why
-    it happens. Use every clause once.
-  derived_from:
-  - section_id: giving-a-reason-with-fordi
+  prompt_md: Match each event to the reason that fits.
   left:
   - left_id: event-1
     text: Maja tar med støvler.
   - left_id: event-2
     text: Jonas ringer.
   - left_id: event-3
-    text: Vi blir inne.
+    text: Vi ser film inne.
   - left_id: event-4
     text: De vurderer å avlyse turen.
   right:
   - right_id: reason-1
-    text: fordi det har regnet.
+    text: fordi hun skal vade over bekken.
   - right_id: reason-2
-    text: fordi han har et spørsmål.
+    text: fordi han trenger et svar.
   - right_id: reason-3
-    text: fordi det blåser mye.
+    text: fordi vi har planlagt en innendørs filmkveld.
   - right_id: reason-4
-    text: fordi været blir dårlig.
+    text: fordi arrangøren har meldt om rasfare på turstien.
   pairs:
   - left_id: event-1
     right_id: reason-1
@@ -95,158 +93,142 @@
     right_id: reason-3
   - left_id: event-4
     right_id: reason-4
+  derived_from:
+  - section_id: giving-a-reason-with-fordi
 - handle: complete_trip_reasons_with_fordi
   op: recall_fill
   objective: obj-subordinating-conjunctions-01
   bloom: apply
-  prompt_md: Complete each practical travel sentence with the conjunction that gives
-    the stated reason for the action.
-  derived_from:
-  - section_id: giving-a-reason-with-fordi
-  audio_target: "Maja tar med støvler fordi det har regnet. Jonas ringer fordi han har et spørsmål. Vi blir inne fordi det blåser mye. De vurderer å avlyse turen fordi været blir dårlig."
+  prompt_md: Fill in the conjunction that introduces the reason for the action.
+  audio_target: Lina tørker gulvet fordi noen har sølt vann. Per åpner vinduet fordi rommet er varmt. Vi tar trikken fordi bilen står på verksted. De flytter møtet inn fordi det regner nå.
   segments:
-  - text_md: 'Maja tar med støvler '
+  - text_md: 'Lina tørker gulvet '
   - blank_id: trip-reason-1
     options:
     - fordi
     - hvis
     answer_index: 0
-  - text_md: ' det har regnet. Jonas ringer '
+  - text_md: ' noen har sølt vann. Per åpner vinduet '
   - blank_id: trip-reason-2
     options:
     - fordi
     - hvis
     answer_index: 0
-  - text_md: ' han har et spørsmål. Vi blir inne '
+  - text_md: ' rommet er varmt. Vi tar trikken '
   - blank_id: trip-reason-3
     options:
-    - fordi
     - hvis
-    answer_index: 0
-  - text_md: ' det blåser mye. De vurderer å avlyse turen '
+    - fordi
+    answer_index: 1
+  - text_md: ' bilen står på verksted. De flytter møtet inn '
   - blank_id: trip-reason-4
     options:
-    - fordi
     - hvis
-    answer_index: 0
-  - text_md: ' været blir dårlig.'
+    - fordi
+    answer_index: 1
+  - text_md: ' det regner nå.'
+  explanation_md: «Fordi» innleder grunnen til handlingen.
+  derived_from:
+  - section_id: giving-a-reason-with-fordi
 - handle: contrast_fordi_and_hvis
   op: recall_fill
   objective: obj-subordinating-conjunctions-01
   bloom: understand
-  prompt_md: Complete each sentence with fordi for a stated reason or hvis for a possible
-    condition.
-  explanation_md: "Fordi supplies an actual reason; hvis introduces a condition whose outcome is not asserted."
-  derived_from:
-  - section_id: stating-a-condition-with-hvis
-  audio_target: "Vi blir inne fordi det blåser mye. Vi drar hvis veien er åpen. Jeg tar med mat hvis butikken ved hytta er stengt. Jonas ringer fordi han har et spørsmål."
+  prompt_md: 'Fill in «fordi» or «hvis», depending on whether the sentence gives a known reason or a possible condition.'
+  audio_target: Vi blir inne fordi det blåser mye. Vi drar hvis veien er åpen. Jeg tar med mat hvis butikken ved hytta er stengt. Jonas ringer fordi han har et spørsmål.
   segments:
-  - text_md: 'Vi blir inne '
+  - text_md: 'Vinden blåser allerede kraftig. Vi blir inne '
   - blank_id: reason-condition-1
     options:
     - fordi
     - hvis
     answer_index: 0
-  - text_md: ' det blåser mye. Vi drar '
+  - text_md: ' det blåser mye. Veien kan være åpen. Vi drar '
   - blank_id: reason-condition-2
     options:
     - fordi
     - hvis
     answer_index: 1
-  - text_md: ' veien er åpen. Jeg tar med mat '
+  - text_md: ' veien er åpen. Butikken kan være stengt. Jeg tar med mat '
   - blank_id: reason-condition-3
     options:
     - fordi
     - hvis
     answer_index: 1
-  - text_md: ' butikken ved hytta er stengt. Jonas ringer '
+  - text_md: ' butikken ved hytta er stengt. Et spørsmål forklarer hvorfor han ringer. Jonas ringer '
   - blank_id: reason-condition-4
     options:
     - fordi
     - hvis
     answer_index: 0
   - text_md: ' han har et spørsmål.'
+  explanation_md: «Fordi» viser en faktisk grunn. «Hvis» innleder en mulig betingelse.
+  derived_from:
+  - section_id: stating-a-condition-with-hvis
 - handle: locate_hvis_dependency
   op: choose
   objective: obj-subordinating-conjunctions-01
   bloom: understand
-  prompt_md: Read the cabin plans. Select the option that marks every complete hvis-clause
-    and states which event or decision depends on each condition.
+  prompt_md: Choose the marking of each complete «hvis» clause.
+  stem_md: Hvis det blir kaldt, tar Jonas med ved. Hvis butikken ved hytta er stengt, kan vi handle på veien. Hvis veien er åpen, drar vi.
+  options:
+  - id: conjunctions-only
+    text: '[Hvis det blir] kaldt, tar Jonas med ved; [Hvis butikken ved hytta er] stengt, kan vi handle på veien; [Hvis veien er] åpen, drar vi.'
+    correct: false
+    why: Each marked span stops before the condition is complete.
+  - id: whole-sentences
+    text: 'Hvis det blir kaldt, [tar Jonas med ved]; Hvis butikken ved hytta er stengt, [kan vi handle på veien]; Hvis veien er åpen, [drar vi].'
+    correct: false
+    why: These spans mark only the event and leave out the condition it depends on.
+  - id: full-conditions-and-dependent-events
+    text: '[Hvis det blir kaldt], tar Jonas med ved; [Hvis butikken ved hytta er stengt], kan vi handle på veien; [Hvis veien er åpen], drar vi.'
+    correct: true
+    why: Each span contains the complete condition and identifies the event depending on it.
   derived_from:
   - section_id: stating-a-condition-with-hvis
-  stem_md: Hvis det blir kaldt, tar Jonas med ved. Hvis butikken ved hytta er stengt,
-    kan vi handle på veien. Hvis veien er åpen, drar vi. Which option is correct?
-  options:
-  - id: full-conditions-and-dependent-events
-    text: '[Hvis det blir kaldt] → tar Jonas med ved; [Hvis butikken ved hytta er
-      stengt] → kan vi handle på veien; [Hvis veien er åpen] → drar vi.'
-    correct: true
-    why: Each marked span contains the full hvis-clause, and each arrow identifies
-      the event that depends on its condition.
-  - id: conjunctions-only
-    text: '[Hvis] det blir kaldt, tar Jonas med ved; [Hvis] butikken ved hytta er
-      stengt, kan vi handle på veien; [Hvis] veien er åpen, drar vi.'
-    correct: false
-    why: Only Hvis is marked, so the dependent clauses are incomplete.
-  - id: whole-clauses
-    text: '[Hvis det blir kaldt, tar Jonas med ved]; [Hvis butikken ved hytta er stengt,
-      kan vi handle på veien]; [Hvis veien er åpen, drar vi].'
-    correct: false
-    why: Each marked span incorrectly includes the event that depends on the condition.
 - handle: recognize_time_clause_boundaries
   op: choose
   objective: obj-subordinating-conjunctions-01
   bloom: understand
-  prompt_md: Read the Saturday preparation sequence. Select the option that marks
-    each complete dependent clause introduced by når, før, or mens and identifies
-    the main event it places in time.
-  derived_from:
-  - section_id: placing-events-in-time
-  stem_md: Når vi kommer fram, lager vi middag. Vi kjøper mat før vi kjører til hytta.
-    Mens Jonas pakker, sjekker Maja butikken. Which option is correct?
+  prompt_md: Choose the marking of each complete time clause.
+  stem_md: Når vi kommer fram, lager vi middag. Vi kjøper mat før vi kjører til hytta. Mens Jonas pakker, sjekker Maja butikken.
   options:
   - id: conjunctions-only
-    text: '[Når] vi kommer fram, lager vi middag; Vi kjøper mat [før] vi kjører til
-      hytta; [Mens] Jonas pakker, sjekker Maja butikken.'
+    text: 'Når [vi kommer fram, lager vi] middag; Vi kjøper mat [før vi kjører] til hytta; Mens Jonas [pakker, sjekker Maja] butikken.'
     correct: false
-    why: Only the conjunctions are marked, not the complete dependent clauses.
+    why: The marked spans combine incomplete clauses with part of the main event.
   - id: whole-sentences
-    text: '[Når vi kommer fram, lager vi middag]; [Vi kjøper mat før vi kjører til
-      hytta]; [Mens Jonas pakker, sjekker Maja butikken].'
+    text: '[Når vi kommer fram, lager] vi middag; [Vi kjøper mat før vi kjører til] hytta; [Mens Jonas pakker, sjekker] Maja butikken.'
     correct: false
-    why: The marked spans include the main events instead of isolating the time clauses.
+    why: Each span includes only part of the main event and leaves the event incomplete.
   - id: full-time-clauses-and-events
-    text: '[Når vi kommer fram] — lager vi middag; [før vi kjører til hytta] — Vi
-      kjøper mat; [Mens Jonas pakker] — sjekker Maja butikken.'
+    text: '[Når vi kommer fram], lager vi middag; Vi kjøper mat [før vi kjører til hytta]; [Mens Jonas pakker], sjekker Maja butikken.'
     correct: true
-    why: Each marked span is a complete time clause, including clauses that come before
-      the main clause.
+    why: Each span contains a complete time clause and its associated event.
+  derived_from:
+  - section_id: placing-events-in-time
 - handle: choose_time_relationship_conjunction
   op: recall_fill
   objective: obj-subordinating-conjunctions-01
   bloom: understand
-  prompt_md: Complete each sentence with the conjunction for earlier sequence, the
-    relevant time, or overlapping actions.
-  explanation_md: "Før marks earlier sequence, når identifies the relevant time, and mens presents overlapping events."
-  derived_from:
-  - section_id: placing-events-in-time
-  audio_target: "Vi kjøper mat før vi kjører til hytta. Vi lager middag når vi kommer fram. Maja sjekker butikken mens Jonas pakker."
+  prompt_md: 'Fill in the conjunction that fits each sentence.'
+  audio_target: Vi kjøper mat før vi kjører til hytta. Vi lager middag når vi kommer fram. Maja sjekker butikken mens Jonas pakker.
   segments:
-  - text_md: 'Vi kjøper mat '
+  - text_md: 'Matkjøp klokka ti, avreise klokka elleve: Vi kjøper mat '
   - blank_id: time-relationship-1
     options:
     - før
     - når
     - mens
     answer_index: 0
-  - text_md: ' vi kjører til hytta. Vi lager middag '
+  - text_md: ' vi kjører til hytta. Middag ved ankomst: Vi lager middag '
   - blank_id: time-relationship-2
     options:
     - før
     - når
     - mens
     answer_index: 1
-  - text_md: ' vi kommer fram. Maja sjekker butikken '
+  - text_md: ' vi kommer fram. Samtidig: Maja sjekker butikken '
   - blank_id: time-relationship-3
     options:
     - før
@@ -254,84 +236,73 @@
     - mens
     answer_index: 2
   - text_md: ' Jonas pakker.'
+  explanation_md: «Før» viser hva som skjer først, «når» knytter en handling til et tidspunkt, og «mens» viser at handlinger skjer samtidig.
+  derived_from:
+  - section_id: placing-events-in-time
 - handle: distinguish_reason_and_unexpected_contrast
   op: recall_fill
   objective: obj-subordinating-conjunctions-01
   bloom: understand
-  prompt_md: Complete each sentence with fordi when the weather explains the action
-    and selv om when the action happens despite the weather.
-  explanation_md: "Fordi explains why the action occurs; selv om marks an action that occurs despite the stated obstacle."
-  derived_from:
-  - section_id: expressing-an-unexpected-contrast-with-selv-om
-  audio_target: "Vi blir inne fordi det regner. De går en liten tur selv om det regner. Vi tar med støvler fordi det har regnet."
+  prompt_md: 'Fill in the conjunction that shows a known reason or that the action happens despite an obstacle.'
+  audio_target: Vi blir inne fordi det regner. De går en liten tur selv om det regner. Vi tar med støvler fordi det har regnet.
   segments:
-  - text_md: 'Vi blir inne '
+  - text_md: 'Det regner, så vi blir inne. Vi blir inne '
   - blank_id: reason-contrast-1
     options:
     - fordi
     - selv om
     answer_index: 0
-  - text_md: ' det regner. De går en liten tur '
+  - text_md: ' det regner. Det regner, men de går tur likevel. De går en liten tur '
   - blank_id: reason-contrast-2
     options:
     - fordi
     - selv om
     answer_index: 1
-  - text_md: ' det regner. Vi tar med støvler '
+  - text_md: ' det regner. Stien er våt etter regnet. Vi tar med støvler '
   - blank_id: reason-contrast-3
     options:
     - fordi
     - selv om
     answer_index: 0
   - text_md: ' det har regnet.'
+  explanation_md: «Fordi» viser grunnen til handlingen. «Selv om» viser at den skjer til tross for en hindring.
+  derived_from:
+  - section_id: expressing-an-unexpected-contrast-with-selv-om
 - handle: identify_selv_om_clause
   op: choose
   objective: obj-subordinating-conjunctions-01
   bloom: understand
-  prompt_md: Read the plan descriptions. Select the option that marks each complete
-    dependent clause beginning with the two-word conjunction selv om. The whole expression
-    belongs together.
-  derived_from:
-  - section_id: expressing-an-unexpected-contrast-with-selv-om
-  stem_md: Jonas pakker regnjakka selv om han håper på sol. Selv om det regner, går
-    de en liten tur. Which option is correct?
+  prompt_md: Mark each complete «selv om» clause.
+  stem_md: Jonas pakker regnjakka selv om han håper på sol. Selv om det regner, går de en liten tur.
   options:
   - id: conjunction-only
-    text: Jonas pakker regnjakka [selv om] han håper på sol; [Selv om] det regner,
-      går de en liten tur.
+    text: Jonas pakker [regnjakka selv om han] håper på sol; [Selv om det regner], går de en liten tur.
     correct: false
-    why: The two-word conjunction is marked, but the rest of each dependent clause
-      is missing.
+    why: The first marked span includes part of the main clause and omits part of the dependent clause.
   - id: first-word-only
-    text: Jonas pakker regnjakka [selv] om han håper på sol; [Selv] om det regner,
-      går de en liten tur.
+    text: Jonas pakker regnjakka selv om [han håper på sol]; Selv om [det regner], går de en liten tur.
     correct: false
-    why: Only selv is marked, so the conjunction is split and the clauses are not
-      identified.
+    why: These spans omit the conjunction that introduces each dependent clause.
   - id: complete-selv-om-clauses
-    text: Jonas pakker regnjakka [selv om han håper på sol]; [Selv om det regner],
-      går de en liten tur.
+    text: Jonas pakker regnjakka [selv om han håper på sol]; [Selv om det regner], går de en liten tur.
     correct: true
-    why: Each marked span includes both words of selv om and the complete clause that
-      follows.
+    why: Each span contains the complete conjunction and dependent clause.
+  derived_from:
+  - section_id: expressing-an-unexpected-contrast-with-selv-om
 - handle: contrast_at_and_om
   op: recall_fill
   objective: obj-subordinating-conjunctions-01
   bloom: understand
-  prompt_md: Complete each sentence with at for reported information and om for an
-    unresolved indirect yes-or-no question.
-  explanation_md: "At introduces reported information; om introduces an unresolved indirect yes/no question."
-  derived_from:
-  - section_id: asking-indirectly-with-om
-  audio_target: "Jeg vet at butikken er åpen. Jeg vet ikke om butikken er åpen. Jonas spør om veien er åpen. Maja sier at bussen kommer snart."
+  prompt_md: 'Fill in «at» or «om» where it fits.'
+  audio_target: Jeg vet at butikken er åpen. Jeg vet ikke om butikken er åpen. Jonas spør om veien er åpen. Maja sier at bussen kommer snart.
   segments:
-  - text_md: 'Jeg vet '
+  - text_md: 'Jeg kjenner svaret: Butikken er åpen. Jeg vet '
   - blank_id: at-om-1
     options:
     - at
     - om
     answer_index: 0
-  - text_md: ' butikken er åpen. Jeg vet ikke '
+  - text_md: ' butikken er åpen. Ingen har fortalt meg åpningstida. Jeg vet ikke '
   - blank_id: at-om-2
     options:
     - at
@@ -350,16 +321,15 @@
     - om
     answer_index: 0
   - text_md: ' bussen kommer snart.'
+  explanation_md: «At» innleder noe som blir fortalt. «Om» innleder et indirekte ja/nei-spørsmål.
+  derived_from:
+  - section_id: asking-indirectly-with-om
 - handle: build_bicycle_plan_connections
   op: recall_fill
   objective: obj-subordinating-conjunctions-01
   bloom: apply
-  prompt_md: 'Complete each bicycle-plan sentence with the conjunction matching its
-    single meaning: reported content, reason, condition, time, overlap, unexpected
-    contrast, or an indirect yes-or-no question.'
-  derived_from:
-  - section_id: cumulative-transfer
-  audio_target: "Amina sier at de sykler på søndag. Henrik pakker regnjakka fordi det regner. De kan sykle til kafeen hvis veien er åpen. De starter turen når Amina kommer fram. De hører på radio mens de sykler. De sykler videre selv om det regner. Amina lurer på om kafeen er åpen."
+  prompt_md: 'Fill in the conjunction that fits each sentence.'
+  audio_target: Amina sier at de sykler på søndag. Henrik pakker regnjakka fordi det regner. De kan sykle til kafeen hvis veien er åpen. De starter turen når Amina kommer fram. På den lange strekningen hører de på radio mens de sykler fra start til slutt. De sykler videre selv om det regner. Amina lurer på om kafeen er åpen.
   segments:
   - text_md: 'Amina sier '
   - blank_id: bicycle-connection-1
@@ -383,7 +353,7 @@
     - selv om
     - om
     answer_index: 1
-  - text_md: ' det regner. De kan sykle til kafeen '
+  - text_md: ' det regner. De vet ennå ikke om veien er åpen. De kan sykle til kafeen '
   - blank_id: bicycle-connection-3
     options:
     - at
@@ -394,7 +364,7 @@
     - selv om
     - om
     answer_index: 2
-  - text_md: ' veien er åpen. De starter turen '
+  - text_md: ' veien er åpen. Amina har avtalt å møte dem klokka ti, og de venter på henne. De starter turen '
   - blank_id: bicycle-connection-4
     options:
     - at
@@ -405,17 +375,16 @@
     - selv om
     - om
     answer_index: 3
-  - text_md: ' Amina kommer fram. De hører på radio '
+  - text_md: ' Amina kommer fram. På den lange strekningen hører de på radio '
   - blank_id: bicycle-connection-5
     options:
     - at
     - fordi
     - hvis
-    - når
     - mens
     - selv om
     - om
-    answer_index: 4
+    answer_index: 3
   - text_md: ' de sykler. De sykler videre '
   - blank_id: bicycle-connection-6
     options:
@@ -439,41 +408,170 @@
     - om
     answer_index: 6
   - text_md: ' kafeen er åpen.'
+  explanation_md: Velg bindeord etter forholdet mellom de to setningene.
+  derived_from:
+  - section_id: cumulative-transfer
 - handle: mark_dependent_clauses_in_bicycle_message
   op: choose
   objective: obj-subordinating-conjunctions-01
   bloom: understand
-  prompt_md: Read Amina’s message. Select the option that marks every complete dependent
-    clause, including its introductory conjunction, and links each clause to the main
-    event or message part it completes or modifies. Clause-internal word order is
-    not scored.
-  derived_from:
-  - section_id: cumulative-transfer
-  stem_md: Amina sier at de sykler på søndag. Henrik tar med en regnjakke fordi værmeldingen
-    melder regn. Hvis kafeen er åpen, stopper de når de kommer fram. De hører på radio
-    mens de sykler, selv om det regner. Which option is correct?
+  prompt_md: Choose the marking that shows all the subordinate clauses and how they connect to the main clause.
+  stem_md: Amina sier at de sykler på søndag. Henrik tar med en regnjakke fordi værmeldingen melder regn. Hvis kafeen er åpen, stopper de når de kommer fram. De hører på radio mens de sykler, selv om det regner.
   options:
   - id: conjunctions-only
-    text: Amina sier [at] de sykler på søndag. Henrik tar med en regnjakke [fordi]
-      værmeldingen melder regn. [Hvis] kafeen er åpen, stopper de [når] de kommer
-      fram. De hører på radio [mens] de sykler, [selv om] det regner.
+    text: Amina sier [at] de sykler på søndag. Henrik tar med en regnjakke [fordi] værmeldingen melder regn. [Hvis] kafeen er åpen, stopper de [når] de kommer fram. De hører på radio [mens] de sykler, [selv om] det regner.
     correct: false
-    why: Only the conjunctions are marked, so none of the dependent clauses is complete.
+    why: Her er bare bindeordene markert.
   - id: all-boundaries-and-functions
-    text: Amina sier [at de sykler på søndag] — reported content; Henrik tar med en
-      regnjakke [fordi værmeldingen melder regn] — reason; [Hvis kafeen er åpen] —
-      condition for stopping; stopper de [når de kommer fram] — time of stopping;
-      De hører på radio [mens de sykler] — overlapping actions; De hører på radio
-      [selv om det regner] — unexpected contrast.
+    text: Amina sier [at de sykler på søndag] — det hun forteller; Henrik tar med en regnjakke [fordi værmeldingen melder regn] — grunn; [Hvis kafeen er åpen] — vilkår for stopp; de stopper [når de kommer fram] — tidspunkt for stopp; de hører på radio [mens de sykler] — samtidige handlinger; de hører på radio [selv om det regner] — uventet motsetning.
     correct: true
-    why: Every dependent clause is complete, and each clause is linked to the correct
-      main event and function.
+    why: Alle leddsetningene er hele og knyttet til riktig funksjon.
   - id: wrong-functions
-    text: Amina sier [at de sykler på søndag] — reason; Henrik tar med en regnjakke
-      [fordi værmeldingen melder regn] — reported content; [Hvis kafeen er åpen] —
-      time of stopping; stopper de [når de kommer fram] — condition; De hører på radio
-      [mens de sykler] — unexpected contrast; De hører på radio [selv om det regner]
-      — overlapping actions.
+    text: Amina sier [at de sykler på søndag] — grunn; Henrik tar med en regnjakke [fordi værmeldingen melder regn] — det han forteller; [Hvis kafeen er åpen] — tidspunkt for stopp; de stopper [når de kommer fram] — vilkår; de hører på radio [mens de sykler] — uventet motsetning; de hører på radio [selv om det regner] — samtidige handlinger.
     correct: false
-    why: Several clause boundaries are marked, but their functions and links to the
-      main events are incorrectly assigned.
+    why: Leddsetningene er delt riktig, men forholdet mellom dem og hovedsetningene er feil.
+  derived_from:
+  - section_id: cumulative-transfer
+- handle: review_at_reported_content
+  op: recall_fill
+  objective: obj-subordinating-conjunctions-01
+  bloom: remember
+  prompt_md: Nora has an opinion about the train times. Fill in the conjunction that introduces what she thinks.
+  audio_target: Nora tror at toget går klokka åtte.
+  segments:
+  - text_md: 'Nora tror '
+  - blank_id: review-at-1
+    options:
+    - at
+    - om
+    - fordi
+    answer_index: 0
+  - text_md: ' toget går klokka åtte.'
+  explanation_md: Verbet «tror» innleder det Nora tror.
+  derived_from:
+  - section_id: reporting-a-thought-or-statement-with-at
+- handle: review_fordi_reason
+  op: recall_fill
+  objective: obj-subordinating-conjunctions-01
+  bloom: remember
+  prompt_md: Leo's bike has a flat tyre, so he takes the bus. Fill in the conjunction that shows the reason.
+  audio_target: Leo tar bussen fordi sykkelen har punktert.
+  segments:
+  - text_md: 'Leo tar bussen '
+  - blank_id: review-fordi-1
+    options:
+    - fordi
+    - hvis
+    - selv om
+    answer_index: 0
+  - text_md: ' sykkelen har punktert.'
+  explanation_md: Den andre setningen gir grunnen til at Leo tar bussen.
+  derived_from:
+  - section_id: giving-a-reason-with-fordi
+- handle: review_hvis_condition
+  op: recall_fill
+  objective: obj-subordinating-conjunctions-01
+  bloom: remember
+  prompt_md: The trip depends on whether the weather changes. Fill in the conjunction that expresses the condition.
+  audio_target: Vi går en tur hvis regnet stopper.
+  segments:
+  - text_md: 'Vi går en tur '
+  - blank_id: review-hvis-1
+    options:
+    - hvis
+    - fordi
+    - når
+    answer_index: 0
+  - text_md: ' regnet stopper.'
+  explanation_md: Turen avhenger av om regnet gir seg.
+  derived_from:
+  - section_id: stating-a-condition-with-hvis
+- handle: review_time_relationships
+  op: recall_fill
+  objective: obj-subordinating-conjunctions-01
+  bloom: remember
+  prompt_md: 'Fill in the conjunctions in the sentences.'
+  audio_target: Sara låser døra før hun går. Hun sender en melding når hun kommer fram. Amir lager mat mens Sara dekker bordet.
+  segments:
+  - text_md: 'Døra låses klokka åtte, og Sara går fem minutter senere. Sara låser døra '
+  - blank_id: review-time-1
+    options:
+    - før
+    - når
+    - mens
+    answer_index: 0
+  - text_md: ' hun går. Sara kommer fram klokka 12.05 og sender meldingen da. Hun sender en melding '
+  - blank_id: review-time-2
+    options:
+    - før
+    - når
+    - mens
+    answer_index: 1
+  - text_md: ' hun kommer fram. De begynner begge klokka seks. Amir lager mat '
+  - blank_id: review-time-3
+    options:
+    - før
+    - når
+    - mens
+    answer_index: 2
+  - text_md: ' Sara dekker bordet.'
+  explanation_md: «Før» viser hva som skjer først, «når» knytter en handling til et tidspunkt, og «mens» viser at handlinger skjer samtidig.
+  derived_from:
+  - section_id: placing-events-in-time
+- handle: review_selv_om_contrast
+  op: recall_fill
+  objective: obj-subordinating-conjunctions-01
+  bloom: remember
+  prompt_md: It is cold, but they go for a walk anyway. Fill in the conjunction that fits.
+  audio_target: De går en tur selv om det er kaldt.
+  segments:
+  - text_md: 'De går en tur '
+  - blank_id: review-selv-om-1
+    options:
+    - selv om
+    - fordi
+    - hvis
+    answer_index: 0
+  - text_md: ' det er kaldt.'
+  explanation_md: De går tur til tross for kulda.
+  derived_from:
+  - section_id: expressing-an-unexpected-contrast-with-selv-om
+- handle: review_om_indirect_question
+  op: recall_fill
+  objective: obj-subordinating-conjunctions-01
+  bloom: remember
+  prompt_md: Emil is unsure whether the library is open. Fill in the conjunction in the indirect question.
+  audio_target: Emil vet ikke om biblioteket er åpent.
+  segments:
+  - text_md: 'Emil vet ikke '
+  - blank_id: review-om-1
+    options:
+    - om
+    - at
+    - når
+    answer_index: 0
+  - text_md: ' biblioteket er åpent.'
+  explanation_md: «Vet ikke» viser at Emil er usikker på om biblioteket er åpent.
+  derived_from:
+  - section_id: asking-indirectly-with-om
+- handle: review_clause_boundary
+  op: choose
+  objective: obj-subordinating-conjunctions-01
+  bloom: understand
+  prompt_md: 'Mark the whole subordinate clause: «Ida tar med kaffe fordi kiosken er stengt.»'
+  stem_md: Ida tar med kaffe fordi kiosken er stengt.
+  options:
+  - id: boundary-conjunction
+    text: '[Ida tar med kaffe fordi kiosken] er stengt.'
+    correct: false
+    why: The marked span crosses the boundary between the main and dependent clauses.
+  - id: boundary-dependent
+    text: Ida tar med kaffe [fordi kiosken er stengt].
+    correct: true
+    why: The brackets mark the complete dependent clause.
+  - id: boundary-whole
+    text: 'Ida [tar med kaffe fordi kiosken er] stengt.'
+    correct: false
+    why: The marked span omits the start of the dependent clause and includes part of the main clause.
+  derived_from:
+  - section_id: cumulative-transfer

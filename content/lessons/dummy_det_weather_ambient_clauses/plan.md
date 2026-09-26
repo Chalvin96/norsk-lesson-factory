@@ -44,7 +44,7 @@ success_criteria:
 exclusions:
 - open speaking assessment
 - learner-specific scoring
-approved_source_hash: 0ffea95e14b1958c57f1f542011be9eeb36d3d0f0be0129f996d58b2eb07028f
+approved_source_hash: 373a9e402cfc8e7948a679e6ce7de8bfb79e3519e9759f14621fa2f66f676e44
 ---
 
 # Plan — Bruke det i væresetninger — using det in weather sentences

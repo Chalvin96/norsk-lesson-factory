@@ -48,7 +48,7 @@ success_criteria:
 exclusions:
 - open speaking assessment
 - learner-specific scoring
-approved_source_hash: 522b1d9ad69c0629730bf1774dd9d146dc13d7466a28cd5c0d986e7dc4546120
+approved_source_hash: 9e6a77e651eb5dceb03145496ed72ac9176d3c12f2b7128c77de8f096162a0d1
 ---
 
 # Plan — Småprate om været — weather small talk

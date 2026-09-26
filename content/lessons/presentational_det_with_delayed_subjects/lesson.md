@@ -346,3 +346,7 @@ Possible models from similar situations are:
 Without looking back, recall the order of the three essential parts: **det**, verb, and new indefinite subject.
 
 {{exercise: retrieve_presentational_det}}
+
+## Repetisjon {#repetisjon role=recap objectives=obj-presentational-det-with-delayed-subjects-01}
+
+{{exercise: review_retrieve_presentational_det}}

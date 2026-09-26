@@ -46,7 +46,7 @@ success_criteria:
 exclusions:
 - open speaking assessment
 - learner-specific scoring
-approved_source_hash: dc6562cb7ad8fc5dd8025592717413053256606b85e4059eaccf9a2c7a51a585
+approved_source_hash: e774da1a7c06970295f8be5d1f7dac973b15077d9aefd0f42da4751496629a2c
 ---
 
 # Plan — Common Subordinating Conjunctions

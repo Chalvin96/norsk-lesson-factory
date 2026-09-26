@@ -135,9 +135,11 @@ In a basic Norwegian statement, the finite verb comes before **ikke**:
 
 ## When another element comes first {#initial-element-statements role=model objectives=obj-negation-ikke-basic-01}
 
-A statement does not always begin with the subject. A time expression such as **i dag** or **nå** can come first. The finite verb still keeps its normal main-clause position, and the subject follows it. **Ikke** then comes after the subject:
+A statement does not always begin with the subject. A time expression such as **i dag** or **nå** can come first. The finite verb still takes the second position. The placement of **ikke** then depends on the subject: with a full noun subject, **ikke** usually comes before the subject; with an unstressed pronoun subject, the pronoun comes before **ikke**.
 
-**first element + finite verb + subject + ikke + rest**
+**first element + finite verb + ikke + full noun subject + rest**
+
+**first element + finite verb + unstressed pronoun + ikke + rest**
 
 Compare:
 
@@ -170,7 +172,7 @@ Do not put **ikke** immediately after the opening time expression:
 - en: Intended meaning: Today Elias doesn’t have a packed lunch.
 :::
 
-The finite verb must come before the subject and **ikke**:
+The finite verb comes before the subject in both patterns. With a full noun subject, **ikke** comes before it:
 
 ::: examples
 - no: I dag har Elias ikke matpakke.
@@ -482,4 +484,18 @@ Imagine that Maja and Elias are now making plans after work rather than arrangin
 
 ## Retrieval and review {#retrieval-review role=recap objectives=obj-negation-ikke-basic-01}
 
-{{exercise: retrieve_basic_ikke_patterns}}
+## Repetisjon {#repetisjon role=recap objectives=obj-negation-ikke-basic-01}
+
+{{exercise: review_subject_first_statement}}
+
+{{exercise: review_fronted_statement}}
+
+{{exercise: review_two_verb_statement}}
+
+{{exercise: review_pronoun_yes_no_question}}
+
+{{exercise: review_full_noun_yes_no_question}}
+
+{{exercise: review_pronoun_wh_question}}
+
+{{exercise: review_full_noun_wh_question}}

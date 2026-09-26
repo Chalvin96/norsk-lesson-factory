@@ -505,3 +505,19 @@ Without returning to the earlier explanations, recall which conjunction you woul
 - an indirect yes-or-no question.
 
 Then write one connected Norwegian sentence about an everyday plan and underline the dependent clause. Choose a conjunction that matches the intended relationship, and underline the whole clause it introduces.
+
+## Repetisjon {#repetisjon role=recap objectives=obj-subordinating-conjunctions-01}
+
+{{exercise: review_at_reported_content}}
+
+{{exercise: review_fordi_reason}}
+
+{{exercise: review_hvis_condition}}
+
+{{exercise: review_time_relationships}}
+
+{{exercise: review_selv_om_contrast}}
+
+{{exercise: review_om_indirect_question}}
+
+{{exercise: review_clause_boundary}}

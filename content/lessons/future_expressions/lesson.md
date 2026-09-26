@@ -478,3 +478,19 @@ Now change the situation. Emil and Sara are preparing a birthday dinner for a fr
 ## Final retrieval {#final-retrieval role=recap objectives=obj-future-expressions-01}
 
 {{exercise: future_expression_review}}
+
+## Repetisjon {#repetisjon role=recap objectives=obj-future-expressions-01}
+
+{{exercise: review_skal_commitment}}
+
+{{exercise: review_present_arrangement}}
+
+{{exercise: review_vil_assessment}}
+
+{{exercise: review_kommer_evidence}}
+
+{{exercise: review_skal_bare_infinitive}}
+
+{{exercise: review_vil_bare_infinitive}}
+
+{{exercise: review_kommer_til_a_form}}

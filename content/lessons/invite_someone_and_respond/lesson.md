@@ -544,3 +544,13 @@ Without looking back, write:
 Finally, combine them into two brief exchanges: one where the invitation is accepted and one where the original time is declined but another time is proposed.
 
 {{exercise: combine_two_exchanges}}
+
+## Repetisjon {#repetisjon role=recap objectives=obj-invite-someone-and-respond-01}
+
+{{exercise: review_invitation_connector}}
+
+{{exercise: review_warm_acceptance}}
+
+{{exercise: review_courteous_decline}}
+
+{{exercise: review_offer_alternative}}

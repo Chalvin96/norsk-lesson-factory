@@ -85,14 +85,14 @@ Compare the subject and object forms:
 
 - **Subject form:** **jeg**; **Object form:** **meg**; **Basic meaning:** *I → me*
 - **Subject form:** **du**; **Object form:** **deg**; **Basic meaning:** *you → you*
-- **Subject form:** **han**; **Object form:** **ham**; **Basic meaning:** *he → him*
+- **Subject form:** **han**; **Object forms:** **ham**, also **han**; **Basic meaning:** *he → him*
 - **Subject form:** **hun**; **Object form:** **henne**; **Basic meaning:** *she → her*
 
 The compact rule is:
 
 - Use **meg** for the speaker when that person is the object.
 - Use **deg** for the person being spoken to when that person is the object.
-- Use **ham** for a male person who is the object.
+- Use **ham** as a common object form for a male person; Bokmål also permits **han** as an object form.
 - Use **henne** for a female person who is the object.
 
 Look first at who performs the action, then ask who receives or is affected by it.
@@ -126,21 +126,9 @@ Notice the contrast:
 - en: *Sara sees me.*
 :::
 
-The same two people are involved, but their roles change. In the first sentence, **jeg** performs the action. In the second, **meg** receives it.
+The same two people take different roles across these examples. In **Jeg ser Sara**, **jeg** performs the action and **Sara** receives it. In **Sara ser meg**, **Sara** performs the action and **meg** receives it.
 
-A common mistake is to keep the subject form after the verb:
-
-::: examples
-- no: ✗ **Sara ser jeg.**
-- en: Intended meaning: *Sara sees me.*
-:::
-
-In a simple sentence with this meaning, use:
-
-::: examples
-- no: **Sara ser meg.**
-- en: *Sara sees me.*
-:::
+**Sara ser jeg** is also grammatical when Sara is placed first as the object for emphasis; it means *I see Sara*. It puts Sara first and has a different focus from the simple subject-first pattern practiced here.
 
 English makes a similar distinction between *I* and *me*. Norwegian uses **jeg** and **meg**.
 
@@ -203,7 +191,7 @@ The correct object form is:
 
 {{exercise: speaker_listener_role_switch}}
 
-## *Han* becomes *ham* {#han-becomes-ham role=model objectives=obj-personal-pronouns-object-01}
+## *Ham* as an object form of *han* {#han-becomes-ham role=model objectives=obj-personal-pronouns-object-01}
 
 Use **han** when a male person performs the action:
 
@@ -253,7 +241,7 @@ Compare the two roles:
 - en: *Sara calls him.*
 :::
 
-A likely misconception is that **han** can be used wherever English has a reference to a male person. It cannot. Use **han** when he performs the action and **ham** when the action is directed toward him.
+A likely misconception is that English *him* has only one Norwegian form. **Ham** is a common object form, and Bokmål also permits **han** as an object form. This lesson practices **ham** to make the contrast with subject **han** easy to notice.
 
 {{exercise: male_reference_object_form}}
 
@@ -328,7 +316,7 @@ Then identify that person’s relationship to the conversation:
 
 - Object is the speaker; choose **meg**.
 - Object is the listener; choose **deg**.
-- Object is a male person; choose **ham**.
+- Object is a male person; **ham** is a common form (Bokmål also permits **han**).
 - Object is a female person; choose **henne**.
 
 Compare these four sentences:
@@ -508,3 +496,13 @@ The setting has changed, but the decision remains the same: identify the person 
 Without looking back at the table, recall the object form for **jeg**, **du**, **han**, and **hun**. Then complete four new café or meeting-place sentences: one where somebody calls the speaker, one where somebody sees the listener, one where somebody meets Emil, and one where somebody helps Amina.
 
 {{exercise: final_object_pronoun_retrieval}}
+
+## Repetisjon {#repetisjon role=recap objectives=obj-personal-pronouns-object-01}
+
+{{exercise: review_speaker_object_form}}
+
+{{exercise: review_listener_object_form}}
+
+{{exercise: review_male_object_form}}
+
+{{exercise: review_female_object_form}}

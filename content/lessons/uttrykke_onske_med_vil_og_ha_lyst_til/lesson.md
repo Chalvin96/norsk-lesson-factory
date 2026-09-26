@@ -514,3 +514,25 @@ Your response should demonstrate the same distinction in a new situation: direct
 Without looking back, recall the three frames and produce three connected sentences about tomorrow: one with **vil + infinitive** or **vil ha**, one with **har lyst til å + infinitive**, and one with **har lyst på + noun**. Then briefly explain in English why each form fits its sentence.
 
 {{exercise: retrieval_and_review}}
+
+## Repetisjon {#repetisjon role=recap objectives=obj-uttrykke-onske-med-vil-og-ha-lyst-til-01}
+
+{{exercise: choose_object_perspective}}
+
+{{exercise: complete_vil_action}}
+
+{{exercise: review_complete_vil_action}}
+
+{{exercise: complete_lyst_activity}}
+
+{{exercise: review_complete_lyst_activity}}
+
+{{exercise: complete_lyst_thing}}
+
+{{exercise: review_complete_lyst_thing}}
+
+{{exercise: review_direct_or_inclined}}
+
+{{exercise: review_vil_ha_or_lyst_pa}}
+
+{{exercise: revise_message}}

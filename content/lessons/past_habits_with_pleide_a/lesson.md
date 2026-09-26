@@ -368,3 +368,9 @@ Read the whole situation. Look for recurring behavior, not merely a reference to
 Imagine that Henrik has returned to the neighborhood where he lived while studying. He wants to explain his old weekday routine and then report one thing he did during today’s visit.
 
 {{exercise: retrieve_and_transfer_old_neighborhood}}
+
+## Repetisjon {#repetisjon role=recap objectives=obj-past-habits-with-pleide-a-01}
+
+{{exercise: review_habit_or_finished_event}}
+
+{{exercise: review_pleide_a_infinitive}}

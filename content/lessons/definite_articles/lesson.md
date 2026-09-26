@@ -369,9 +369,6 @@ Again, koppene means a particular group of cups in their shared surroundings.
 {{exercise: form-definite-plural-endings}}
 
 ## Checkpoint: singular or plural definite form {#checkpoint-singular-or-plural-definite-form role=contrast objectives=obj-definite-articles-01}
-
-{{exercise: match-definite-ending-to_number}}
-
 ## Returning to Nora and Amir {#returning-to-nora-and-amir role=model objectives=obj-definite-articles-01}
 
 A few minutes later, the class teacher comes back.
@@ -428,3 +425,15 @@ Each noun identifies one known object or a known group. Norwegian does this thro
 ## Final retrieval and review {#final-retrieval-and-review role=recap objectives=obj-definite-articles-01}
 
 {{exercise: retrieve-definite_noun_patterns}}
+
+## Repetisjon {#repetisjon role=recap objectives=obj-definite-articles-01}
+
+{{exercise: match-definite-ending-to-number}}
+
+{{exercise: review_form-definite-singular-endings}}
+
+{{exercise: review_choose-singular-definiteness-from-context}}
+
+{{exercise: review_form-definite-plural-endings}}
+
+{{exercise: review_match-definite-ending-to-number}}

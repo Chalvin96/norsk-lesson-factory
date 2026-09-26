@@ -47,7 +47,7 @@ success_criteria:
 exclusions:
 - open speaking assessment
 - learner-specific scoring
-approved_source_hash: fb032e5c68adb97477ea1bb7f45df841d54ff78d321db15636b17b86fe73a9d8
+approved_source_hash: a484ac6fdd8af0defc005ec1e124d107346a8b8dce3b77a5c3a40987297c8ebb
 ---
 
 # Plan — Answering ja, nei, and jo—and adding også or heller

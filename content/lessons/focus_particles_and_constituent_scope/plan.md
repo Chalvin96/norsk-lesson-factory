@@ -48,7 +48,7 @@ success_criteria:
 exclusions:
 - open speaking assessment
 - learner-specific scoring
-approved_source_hash: 183dacf1b482e968107314d4ceb9374f7328220eadb7f560713a53d0757bf255
+approved_source_hash: 9180a196967d6e1e1b16058c6313e702cc1deed95fdea2be1fa2e198daa7837d
 ---
 
 # Plan — Plassere bare, også, selv og til og med — focus-particle scope

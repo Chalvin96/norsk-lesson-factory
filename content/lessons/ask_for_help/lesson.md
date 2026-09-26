@@ -555,39 +555,24 @@ This repetition is useful because real requests for help vary in their details, 
 **Practice 1: obstacle or request?**
 
 Return to Mina’s two exchanges. Separate the sentences that describe her obstacles from the sentence she uses to request help. Explain briefly what job each kind of sentence does.
-
-{{exercise: practice_1_obstacle_or_request}}
-
 **Practice 2: state different obstacles**
 
 Create short Norwegian obstacle statements for these contexts: a missing key, an unclear question, and a ticket machine that you cannot get started. Use the familiar patterns from the chapter rather than adding extra information.
 
 Your response should choose a suitable pattern—**Jeg finner ikke …**, **Jeg forstår ikke …**, or **Jeg får ikke …**—for each type of obstacle.
-
-{{exercise: practice_2_state_different_obstacles}}
-
 **Practice 3: add the request**
 
 Take each obstacle from the previous activity and turn it into a brief request for help. Include a polite attention-getter where you are speaking to a stranger.
 
 Your response should link the obstacle naturally to **Kan du hjelpe meg?** and use **Unnskyld** appropriately.
-
-{{exercise: practice_3_add_request}}
-
 **Practice 4: understand and accept**
 
 Imagine that a helper responds to your three requests with one of these actions: wait a moment, look at the screen, or come with the helper. For each situation, describe the action in English and give a short Norwegian acceptance.
 
 Your response should correctly interpret the action and answer naturally with **Ok**, **Ja, takk**, or **Greit, takk**.
-
-{{exercise: practice_4_understand_and_accept}}
-
 **Practice 5: follow the whole exchange**
 
 Create a short exchange at a station information desk. You cannot understand a message about your train. Get the employee’s attention, state the obstacle, and ask for help. Give the employee a brief positive response and one simple next action. End with your acceptance.
-
-{{exercise: practice_5_follow_whole_exchange}}
-
 ## Common communication problems {#common-communication-problems role=contrast objectives=obj-ask-for-help-01}
 
 **Giving only the problem**
@@ -634,5 +619,3 @@ A reply may contain unfamiliar language. Listen for familiar action expressions 
 ## Retrieval and review {#retrieval-and-review role=recap objectives=obj-ask-for-help-01}
 
 Without looking back, produce one short exchange in which you cannot find something. Get attention, state the obstacle, ask for help, include a positive response with one next action, and accept that action. Your exchange should demonstrate the full help-seeking sequence clearly and naturally.
-
-{{exercise: retrieval_review_help_sequence}}

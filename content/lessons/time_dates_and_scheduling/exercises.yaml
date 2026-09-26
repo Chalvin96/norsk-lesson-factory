@@ -4,70 +4,66 @@
   bloom: understand
   derived_from:
   - section_id: practice-understand-the-course-plan
-  prompt_md: 'Read the schedule: «Kurset begynner 14. mai klokka halv seks. Nora og Amir møtes klokka kvart over fem.» Choose the complete interpretation of this schedule.'
-  stem_md: Which statement correctly identifies the date, course start time, meeting
-    time, and meaning of halv seks?
+  prompt_md: "Choose the summary that matches the course schedule."
+  stem_md: "Schedule: «Kurset begynner 14. mai klokka halv seks. Nora og Amir møtes klokka kvart over fem.» Which option gives the correct date, course start, meeting time, and meaning of «halv seks»?"
   options:
-  - id: wrong_date
-    text: Kurset begynner 15. mai klokka halv seks (17.30), og Nora og Amir møtes
-      klokka kvart over fem (17.15).
-    correct: false
-    why: The course date is incorrect.
-  - id: correct
-    text: Kurset begynner 14. mai klokka halv seks (17.30), og Nora og Amir møtes
-      klokka kvart over fem (17.15).
-    correct: true
-    why: This identifies the correct date and both times, and interprets halv seks
-      as 17.30.
   - id: wrong_meeting_time
-    text: Kurset begynner 14. mai klokka halv seks (17.30), og Nora og Amir møtes
-      klokka kvart på seks (17.45).
+    text: Kurset begynner den fjortende mai klokka 17.30, og Nora og Amir møtes klokka 17.45.
     correct: false
-    why: The meeting time is incorrect.
+    why: Møtet er klokka 17.15; kvart over fem betyr femten over fem.
   - id: wrong_course_time
-    text: Kurset begynner 14. mai klokka halv fem (16.30), og Nora og Amir møtes klokka
-      kvart over fem (17.15).
+    text: Kurset begynner den fjortende mai klokka 16.30, og Nora og Amir møtes klokka 17.15.
     correct: false
-    why: Halv seks means 17.30, not 16.30.
+    why: Halv seks betyr 17.30, ikke 16.30.
+  - id: correct
+    text: Kurset begynner den fjortende mai klokka 17.30, og Nora og Amir møtes klokka 17.15.
+    correct: true
+    why: Den fjortende mai er datoen i planen. Halv seks er 17.30, og kvart over fem er 17.15.
+  - id: wrong_date
+    text: Kurset begynner den femtende mai klokka 17.30, og Nora og Amir møtes klokka 17.15.
+    correct: false
+    why: Planen sier 14. mai, altså den fjortende mai.
 - handle: locate_time_around_the_hour
   op: categorize
   objective: obj-time-dates-and-scheduling-01
   bloom: analyze
-  prompt_md: 'Classify each Norwegian schedule sentence by direction around the named
-    hour: after the hour with over, or before the hour with på.'
+  prompt_md: "Read the time phrases. Decide if each one refers to a time before or after the stated hour."
   buckets:
   - bucket_id: after-hour
-    label: After the named hour — over
+    label: Etter den oppgitte timen
   - bucket_id: before-hour
-    label: Before the named hour — på
+    label: Før den oppgitte timen
   items:
   - item_id: after-1
-    text: 17.10 — Bussen går klokka ti over fem.
+    text: Bussen går klokka tjue over ni.
     bucket_id: after-hour
   - item_id: after-2
-    text: 17.15 — Møtet starter klokka kvart over fem.
+    text: Møtet starter klokka fem over to.
     bucket_id: after-hour
   - item_id: before-1
-    text: 17.50 — Timen begynner klokka ti på seks.
+    text: Timen begynner klokka ti på fire.
     bucket_id: before-hour
   - item_id: before-2
-    text: 17.45 — Bussen går klokka kvart på seks.
+    text: Bussen går klokka kvart på elleve.
     bucket_id: before-hour
-  explanation_md: "Clock expressions are calculated around the coming hour: halv seks is 17:30, and over/på/før place minutes relative to the named hour."
+  explanation_md: "«Tjue over ni» er tjue minutter etter ni, mens «ti på fire» er ti minutter før fire. «Halv seks» viser til 17.30."
   derived_from:
   - section_id: practice-locate-time-around-the-hour
 - handle: interpret_half_hour_expressions
   op: choose
   objective: obj-time-dates-and-scheduling-01
   bloom: understand
-  prompt_md: Choose the single mapping that correctly interprets all three digital
-    times. Focus on the hour named in halv expressions.
+  prompt_md: "Choose the correct match between the times and the phrases."
+  stem_md: "The times are 17.20, 17.30, and 17.40. Which match with the Norwegian phrases is correct?"
   options:
+  - id: half-mapping-mixed
+    text: 17.20 = halv seks; 17.30 = ti på halv seks; 17.40 = ti over halv seks.
+    correct: false
+    why: The midpoint and the two surrounding expressions are assigned to the wrong times.
   - id: half-mapping-correct
     text: 17.20 = ti på halv seks; 17.30 = halv seks; 17.40 = ti over halv seks.
     correct: true
-    why: The midpoint is halv seks at 17.30; ti på halv seks is 17.20 and ti over
-      halv seks is 17.40.
+    why: The midpoint is halv seks at 17.30; ti på halv seks is 17.20 and ti over halv seks is 17.40.
   - id: half-mapping-reversed
     text: 17.20 = ti over halv seks; 17.30 = halv seks; 17.40 = ti på halv seks.
     correct: false
@@ -76,20 +72,14 @@
     text: 17.20 = ti på halv seks; 17.30 = ti over halv seks; 17.40 = halv seks.
     correct: false
     why: Halv seks names the midpoint at 17.30, not 17.40.
-  - id: half-mapping-mixed
-    text: 17.20 = halv seks; 17.30 = ti på halv seks; 17.40 = ti over halv seks.
-    correct: false
-    why: The midpoint and the two surrounding expressions are assigned to the wrong
-      times.
   derived_from:
   - section_id: practice-interpret-half-hour-expressions
 - handle: express_a_given_clock_time
   op: recall_fill
   objective: obj-time-dates-and-scheduling-01
   bloom: apply
-  prompt_md: Complete each Norwegian sentence with the everyday clock expression for
-    the given digital time.
-  audio_target: "Bussen går klokka ti over fem. Timen begynner klokka kvart over fem. Kurset begynner klokka halv seks. Møtet starter klokka kvart på seks."
+  prompt_md: "Complete each sentence with the usual Norwegian phrase for the time."
+  audio_target: Bussen går klokka ti over fem. Timen begynner klokka kvart over fem. Kurset begynner klokka halv seks. Møtet starter klokka kvart på seks.
   segments:
   - text_md: '17.10 — Bussen går klokka '
   - blank_id: bus-time
@@ -106,26 +96,25 @@
   - text_md: '. 17.30 — Kurset begynner klokka '
   - blank_id: course-time
     options:
-    - halv seks
     - halv fem
-    answer_index: 0
+    - halv seks
+    answer_index: 1
   - text_md: '. 17.45 — Møtet starter klokka '
   - blank_id: meeting-time
     options:
-    - kvart på seks
     - kvart over fem
-    answer_index: 0
+    - kvart på seks
+    answer_index: 1
   - text_md: .
-  explanation_md: "Everyday clock phrases count around the next hour: 17:30 is halv seks, not halv fem."
+  explanation_md: "17.30 er halv seks. Før halv seks teller vi tilbake fra halv: 17.20 er ti på halv seks, og 17.25 er fem på halv seks. Etter halv teller vi fram mot neste hele time: 17.45 er kvart på seks."
   derived_from:
   - section_id: practice-express-a-given-clock-time
 - handle: read_written_dates
   op: recall_fill
   objective: obj-time-dates-and-scheduling-01
   bloom: apply
-  prompt_md: Complete the Norwegian sentence with the spoken form of the written date.
-    Use the ordinal day and keep the month in its normal form.
-  audio_target: "Kurset starter fjortende mai. Kurset starter andre juni. Kurset starter tjueførste august."
+  prompt_md: "Read the dates aloud in Norwegian. Complete the sentences with the dates written in words."
+  audio_target: Kurset starter fjortende mai. Kurset starter andre juni. Kurset starter tjueførste august.
   segments:
   - text_md: 'Dato: 14. mai — Kurset starter '
   - blank_id: spoken-date-may
@@ -136,9 +125,9 @@
   - text_md: '. Dato: 2. juni — Kurset starter '
   - blank_id: spoken-date-june
     options:
-    - andre juni
     - to juni
-    answer_index: 0
+    - andre juni
+    answer_index: 1
   - text_md: '. Dato: 21. august — Kurset starter '
   - blank_id: spoken-date-august
     options:
@@ -146,61 +135,59 @@
     - tjueen august
     answer_index: 0
   - text_md: .
-  explanation_md: "Dates use an ordinal day followed by the month: 14. mai is fjortende mai, 2. juni is andre juni, and 21. august is tjueførste august."
+  explanation_md: "Datoer uttrykkes med ordenstall for dagen etterfulgt av måneden: 14. mai er fjortende mai, 2. juni er andre juni, og 21. august er tjueførste august."
   derived_from:
   - section_id: practice-read-written-dates
 - handle: complete_a_simple_arrangement
   op: build
   objective: obj-time-dates-and-scheduling-01
   bloom: apply
-  prompt_md: Build the complete Norwegian exchange. The calendar date is 14. mai and
-    the available time is 17.30. Nora suggests the plan, Amir asks whether it suits
-    him, and Nora confirms the same final arrangement.
+  prompt_md: "Put together the full dialogue in Norwegian. The date is May 14, and 5:30 p.m. is available. Nora suggests the plan, Amir asks if they have an arrangement, and Nora confirms the final plan."
   tokens:
-  - token_id: tok-01
-    text: 'Nora:'
+  - token_id: tok-10
+    text: 'Amir:'
+  - token_id: tok-21
+    text: halv
   - token_id: tok-02
     text: Vi
+  - token_id: tok-22
+    text: seks.
+  - token_id: tok-06
+    text: mai
+  - token_id: tok-12
+    text: det en avtale?
+  - token_id: tok-17
+    text: vi
+  - token_id: tok-11
+    text: Er
+  - token_id: tok-14
+    text: Ja,
+  - token_id: tok-16
+    text: møtes
+  - token_id: tok-20
+    text: klokka
+  - token_id: tok-07
+    text: klokka
+  - token_id: tok-13
+    text: 'Nora:'
+  - token_id: tok-18
+    text: fjortende
+  - token_id: tok-19
+    text: mai
+  - token_id: tok-15
+    text: da
+  - token_id: tok-09
+    text: seks.
+  - token_id: tok-08
+    text: halv
+  - token_id: tok-01
+    text: 'Nora:'
   - token_id: tok-03
     text: kan
   - token_id: tok-04
     text: møtes
   - token_id: tok-05
     text: fjortende
-  - token_id: tok-06
-    text: mai
-  - token_id: tok-07
-    text: klokka
-  - token_id: tok-08
-    text: halv
-  - token_id: tok-09
-    text: seks.
-  - token_id: tok-10
-    text: 'Amir:'
-  - token_id: tok-11
-    text: Passer
-  - token_id: tok-12
-    text: det?
-  - token_id: tok-13
-    text: 'Nora:'
-  - token_id: tok-14
-    text: Ja,
-  - token_id: tok-15
-    text: da
-  - token_id: tok-16
-    text: møtes
-  - token_id: tok-17
-    text: vi
-  - token_id: tok-18
-    text: fjortende
-  - token_id: tok-19
-    text: mai
-  - token_id: tok-20
-    text: klokka
-  - token_id: tok-21
-    text: halv
-  - token_id: tok-22
-    text: seks.
   answer_order:
   - tok-01
   - tok-02
@@ -230,85 +217,82 @@
   op: build
   objective: obj-time-dates-and-scheduling-01
   bloom: apply
-  prompt_md: Build the complete Norwegian dialogue for arranging to meet before a
-    film. The film is on 14. mai at 17.40, and the permitted earlier meeting time
-    is 17.20. Ask when the film begins, state the date and event time, suggest the
-    meeting, and confirm one clear final plan by assembling the supplied forms.
+  prompt_md: "Put together a full dialogue in Norwegian about meeting before a film. The film is showing on May 14 at 5:40 p.m., and you can meet at 5:20 p.m. Ask when the film starts, give the date and time in words, suggest meeting, and clearly confirm the plan."
   tokens:
-  - token_id: b-01
-    text: 'Lina:'
-  - token_id: b-02
-    text: Når
-  - token_id: b-03
-    text: begynner
-  - token_id: b-04
-    text: filmen?
   - token_id: b-05
     text: 'Oskar:'
-  - token_id: b-06
-    text: Filmen
-  - token_id: b-07
-    text: begynner
   - token_id: b-08
     text: fjortende
-  - token_id: b-09
-    text: mai
-  - token_id: b-10
-    text: klokka
+  - token_id: b-16
+    text: Vi
+  - token_id: b-14
+    text: seks.
+  - token_id: b-37
+    text: seks.
   - token_id: b-11
     text: ti
   - token_id: b-12
     text: over
-  - token_id: b-13
-    text: halv
-  - token_id: b-14
-    text: seks.
-  - token_id: b-15
-    text: 'Lina:'
-  - token_id: b-16
-    text: Vi
   - token_id: b-17
     text: kan
-  - token_id: b-18
-    text: møtes
+  - token_id: b-03
+    text: begynner
+  - token_id: b-07
+    text: begynner
+  - token_id: b-10
+    text: klokka
+  - token_id: b-13
+    text: halv
+  - token_id: b-02
+    text: Når
+  - token_id: b-06
+    text: Filmen
+  - token_id: b-09
+    text: mai
   - token_id: b-19
     text: klokka
-  - token_id: b-20
-    text: ti
-  - token_id: b-21
-    text: på
-  - token_id: b-22
-    text: halv
-  - token_id: b-23
-    text: seks.
-  - token_id: b-24
-    text: Passer
+  - token_id: b-30
+    text: vi
+  - token_id: b-32
+    text: mai
   - token_id: b-25
     text: det?
+  - token_id: b-15
+    text: 'Lina:'
+  - token_id: b-21
+    text: på
   - token_id: b-26
     text: 'Oskar:'
+  - token_id: b-04
+    text: filmen?
+  - token_id: b-29
+    text: møtes
   - token_id: b-27
     text: Ja,
   - token_id: b-28
     text: da
-  - token_id: b-29
-    text: møtes
-  - token_id: b-30
-    text: vi
-  - token_id: b-31
-    text: fjortende
-  - token_id: b-32
-    text: mai
-  - token_id: b-33
-    text: klokka
   - token_id: b-34
     text: ti
-  - token_id: b-35
-    text: på
+  - token_id: b-33
+    text: klokka
+  - token_id: b-01
+    text: 'Lina:'
+  - token_id: b-24
+    text: Passer
+  - token_id: b-22
+    text: halv
+  - token_id: b-18
+    text: møtes
   - token_id: b-36
     text: halv
-  - token_id: b-37
+  - token_id: b-20
+    text: ti
+  - token_id: b-31
+    text: fjortende
+  - token_id: b-23
     text: seks.
+  - token_id: b-35
+    text: på
   answer_order:
   - b-01
   - b-02
@@ -353,7 +337,7 @@
   op: write
   objective: obj-time-dates-and-scheduling-01
   bloom: apply
-  prompt_md: 'Travel note: «Tog: 8. september, avgang 17.15. Seneste møtetid: 17.00.» Jon asks: «Når går toget, og når skal vi møtes?» Write Sara''s short reply in Norwegian. State the date in spoken form, express both times in everyday Norwegian, suggest meeting at the permitted earlier time, and confirm that plan in 2–3 short sentences.'
+  prompt_md: "Travel note: «Tog: 8. september, avgang 17.15. Seneste møtetid: 17.00.» Jon asks: «Når går toget, og når skal vi møtes?» Reply briefly in Norwegian. Write the date in words, use common Norwegian time phrases, suggest the latest possible meeting time, and confirm the plan in two or three short sentences."
   response_language: 'no'
   min_words: 8
   max_words: 35
@@ -369,3 +353,45 @@
     instruction: Communicates one clear, internally consistent plan in 2 to 3 short Norwegian sentences.
   derived_from:
   - section_id: final-retrieval-request-remember-the-plan
+- handle: review_express_a_given_clock_time
+  op: write
+  objective: obj-time-dates-and-scheduling-01
+  bloom: apply
+  prompt_md: "Write the Norwegian time phrase for 17:20."
+  response_language: 'no'
+  min_words: 1
+  max_words: 4
+  judge_prompt: Check that the response is a correct Norwegian time expression for 17.20, i.e., "ti på halv seks" or an equivalent natural expression. Accept variants like "ti på halv seks" or "ti på halv seks" (no punctuation). Do not accept "ti over halv seks" or "halv seks".
+  criteria:
+  - id: time-expression
+    instruction: Uses a correct Norwegian expression for 17.20, such as "ti på halv seks".
+  derived_from:
+  - section_id: practice-express-a-given-clock-time
+- handle: review_read_written_dates
+  op: write
+  objective: obj-time-dates-and-scheduling-01
+  bloom: apply
+  prompt_md: "Write the date May 29 in Norwegian words."
+  response_language: 'no'
+  min_words: 1
+  max_words: 3
+  judge_prompt: Check that the response is the ordinal date form "tjueniende mai" or an equivalent natural form. Accept "tjueniende mai" or "den tjueniende mai". Do not accept "tjueni mai".
+  criteria:
+  - id: date-ordinal
+    instruction: Uses the ordinal day "tjueniende" with the month "mai".
+  derived_from:
+  - section_id: practice-read-written-dates
+- handle: review_complete_a_simple_arrangement
+  op: write
+  objective: obj-time-dates-and-scheduling-01
+  bloom: apply
+  prompt_md: "Write a confirmation in Norwegian that you are meeting on Friday, June 19, at 9:15. Use the pattern «Vi møtes ...» and include the day, date, and time."
+  response_language: 'no'
+  min_words: 3
+  max_words: 10
+  judge_prompt: Check that the response is a single Norwegian sentence beginning with "Vi møtes" and confirming a meeting on Friday 19 June at quarter past nine. Accept natural variants such as "Vi møtes fredag 19. juni klokka kvart over ni." The sentence must include the weekday, date, and time.
+  criteria:
+  - id: plan-confirmation
+    instruction: Confirms a meeting by beginning with "Vi møtes" and including the weekday, date, and time in one Norwegian sentence.
+  derived_from:
+  - section_id: practice-complete-a-simple-arrangement

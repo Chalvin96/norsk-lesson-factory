@@ -44,7 +44,7 @@ success_criteria:
 exclusions:
 - open speaking assessment
 - learner-specific scoring
-approved_source_hash: 950d1e93c2df9dd256caf50f0750f9b3f55d70dbef95be0f1113b6396e00239e
+approved_source_hash: 4b92b48ae368e341e43971c0c8a0e31f51b47e5bae3f6c3f00247c3a989eb815
 ---
 
 # Plan — Gi eller sende noe til noen — recipient patterns

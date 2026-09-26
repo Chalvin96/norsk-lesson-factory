@@ -49,7 +49,7 @@ success_criteria:
 exclusions:
 - open speaking assessment
 - learner-specific scoring
-approved_source_hash: 7f02b3139ace34296a616098e4363260f0a374c0a9c74b9a1e9364b6809cd2a8
+approved_source_hash: e50f60037b5a26ea537d7b0848db0bcb5866f60289492385d0df4be3fd1f7a95
 ---
 
 # Plan — Vil eller ha lyst til — expressing wants and preferences

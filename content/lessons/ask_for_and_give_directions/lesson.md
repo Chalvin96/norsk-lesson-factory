@@ -477,3 +477,25 @@ Maya now uses the same forms in a new role. Earlier she needed a route; now she 
 Without looking back, produce a brief direction exchange. Ask politely how to reach a familiar place, give three short steps using a turn and a landmark, repeat the route beginning with **Så …**, and finish with **Det stemmer** or **Helt riktig**. Successful retrieval demonstrates the complete sequence: request, route, check, and confirmation.
 
 {{exercise: final_retrieval}}
+
+## Repetisjon {#repetisjon role=recap objectives=obj-ask-for-and-give-directions-01}
+
+{{exercise: recognize_route_request}}
+
+{{exercise: review_route_request}}
+
+{{exercise: recognize_landmark_relation}}
+
+{{exercise: review_landmark_relation}}
+
+{{exercise: recognize_movement_location}}
+
+{{exercise: review_turn_vs_location}}
+
+{{exercise: recognize_detail_check}}
+
+{{exercise: review_detail_check}}
+
+{{exercise: recognize_route_confirmation}}
+
+{{exercise: review_route_confirmation}}

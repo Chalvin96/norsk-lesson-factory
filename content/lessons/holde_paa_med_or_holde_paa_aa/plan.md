@@ -44,7 +44,7 @@ success_criteria:
 exclusions:
 - open speaking assessment
 - learner-specific scoring
-approved_source_hash: 33c94b2a1b1d3d4fc01d7f076119a5f78dcfc6639754402fc009c198b0621bc7
+approved_source_hash: 156985e2aa46588b873155237b689b72fa3ee6f5c6e37ffd0d966c815ee6cca2
 ---
 
 # Plan — Holde på med eller holde på å — activity and action in progress

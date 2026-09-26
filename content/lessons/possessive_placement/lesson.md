@@ -353,3 +353,17 @@ The following day, several coworkers are clearing a meeting room. Laptops, noteb
 ## Retrieval and review {#retrieval-and-review role=recap objectives=obj-possessive-placement-01}
 
 {{exercise: retrieve_possessive_placement_rule}}
+
+## Repetisjon {#repetisjon role=recap objectives=obj-possessive-placement-01}
+
+{{exercise: message_about_meeting_room_belongings}}
+
+{{exercise: revise_meeting_room_message}}
+
+{{exercise: review_postposed_definite_phrase}}
+
+{{exercise: review_preposed_indefinite_phrase}}
+
+{{exercise: review_choose_focus_response}}
+
+{{exercise: review_repair_noun_form}}

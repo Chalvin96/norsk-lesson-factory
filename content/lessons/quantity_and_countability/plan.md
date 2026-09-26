@@ -47,7 +47,7 @@ success_criteria:
 exclusions:
 - open speaking assessment
 - learner-specific scoring
-approved_source_hash: 1e97488671a8566b06b10fe23747ea7407b2f1249698f4a3c81526fe26c56e25
+approved_source_hash: 409ea196d5e022245b1602b84bc592d4df03c414f422f039a2a14f4bc11cbfba
 ---
 
 # Plan — Quantity Words for Countable and Uncountable Things

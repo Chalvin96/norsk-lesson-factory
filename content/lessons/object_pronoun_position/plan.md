@@ -43,7 +43,7 @@ success_criteria:
 exclusions:
 - open speaking assessment
 - learner-specific scoring
-approved_source_hash: 27b7691d2001a26ed2e8f0d700e7f0d05f5b369748e767824b87705654e89cc5
+approved_source_hash: df490892dcec09b906b90258aba8e80dccb4fb17f862746d1c489db6470fd3a2
 ---
 
 # Plan — Put Object Pronouns in the Right Place

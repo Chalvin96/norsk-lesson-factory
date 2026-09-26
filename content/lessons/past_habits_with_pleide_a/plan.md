@@ -44,7 +44,7 @@ success_criteria:
 exclusions:
 - open speaking assessment
 - learner-specific scoring
-approved_source_hash: c793284443896b8608750824b78cae2b5510568295186d931de426798c232742
+approved_source_hash: 0a9f91aacc96bbcf69cc6d13dde6f3b5d7fe80ec1991ea504a3c0a0de3cb6ff4
 ---
 
 # Plan — Fortidsvaner med pleide å — past habits

@@ -328,9 +328,6 @@ Compare all four possibilities in Amina’s new home:
 :::
 
 The final sentence lacks an article because **kaffe** is a substance here. It is not a fourth noun gender.
-
-{{exercise: repair_aminas_message}}
-
 ## Back at the flat {#back-at-the-flat role=recap objectives=obj-indefinite-articles-01}
 
 Later that evening, Amina sends a message to a friend:
@@ -345,3 +342,17 @@ The same article choices now help Amina describe the whole situation. The indivi
 {{exercise: new_kitchen_transfer}}
 
 {{exercise: four_way_retrieval_review}}
+
+## Repetisjon {#repetisjon role=recap objectives=obj-indefinite-articles-01}
+
+{{exercise: gender_phrase_discrimination}}
+
+{{exercise: full_response_choice}}
+
+{{exercise: review_room_article_hunt}}
+
+{{exercise: room_reply_message}}
+
+{{exercise: first_day_exchange}}
+
+{{exercise: review_complete_meeting}}

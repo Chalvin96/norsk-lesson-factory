@@ -519,3 +519,13 @@ The setting has changed, but the grammar has not. Jonas now uses the phrases to 
 ## Retrieval and review {#retrieval-and-review role=recap objectives=obj-double-definiteness-01}
 
 {{exercise: retrieve_double_definiteness_after_delay}}
+
+## Repetisjon {#repetisjon role=recap objectives=obj-double-definiteness-01}
+
+{{exercise: review_select_den_det_or_de_for_specific_objects}}
+
+{{exercise: review_complete_definite_nouns_after_adjectives}}
+
+{{exercise: review_add_e_to_adjectives_in_definite_phrases}}
+
+{{exercise: review_change_indefinite_to_specific_definite}}

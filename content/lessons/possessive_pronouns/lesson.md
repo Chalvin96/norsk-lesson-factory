@@ -661,3 +661,17 @@ Imagine that Mina, Jonas, and Lea are now packing for a weekend at a cabin. Thei
 ## Short retrieval review {#short-retrieval-review role=recap objectives=obj-possessive-pronouns-01}
 
 {{exercise: final_my_your_our_retrieval}}
+
+## Repetisjon {#repetisjon role=recap objectives=obj-possessive-pronouns-01}
+
+{{exercise: review_pool_belongings_my_agreement}}
+
+{{exercise: review_your_agreement}}
+
+{{exercise: review_shared_home_our_agreement}}
+
+{{exercise: review_owner_selection}}
+
+{{exercise: review_possessive_position_consistency}}
+
+{{exercise: review_final_my_your_our_retrieval}}

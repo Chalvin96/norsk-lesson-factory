@@ -150,13 +150,7 @@ In both cases, the speaker wants a practical result. The coffee should be provid
 
 ## Controlled practice: requesting things and actions {#controlled-practice-requesting-things-and-actions role=model objectives=obj-be-om-or-sporre-om-01}
 
-Write one Norwegian request for each situation:
-
-- At a café, request the bill.
-- At a hotel, request another pillow.
-- Ask a colleague to send an email.
-- Ask a taxi driver to wait outside.
-- At an office, request a copy of a document.
+Write two Norwegian requests: at a café, request the bill; then ask a colleague to send an email.
 
 Use be om throughout, adding a person and om å when someone must perform a specific action. Your response should name the requested item directly after om or place the requested person before om å.
 
@@ -290,12 +284,7 @@ The noun alone does not decide which expression to use. The speaker’s framing 
 
 ## Contrast practice: change the intended result {#contrast-practice-change-intended-result role=contrast objectives=obj-be-om-or-sporre-om-01}
 
-For each setting below, write two Norwegian sentences. In the first, request an item or action with be om. In the second, request related information with spørre om.
-
-- a menu in a restaurant
-- a ticket at a station
-- a room in a hotel
-- a document at work
+At a restaurant, write two Norwegian sentences about a menu. First request it as an item with **be om**. Then ask for related information with **spørre om**.
 
 The two expressions may occur in the same place and concern the same general topic. Your pair should clearly change the expected result: something is provided or done in one sentence, while information is supplied in the other.
 
@@ -365,16 +354,9 @@ Think about the result, not only the English verb.
 
 ## Guided correction activity {#guided-correction-activity role=model objectives=obj-be-om-or-sporre-om-01}
 
-Rewrite each intended message as a natural Norwegian sentence:
+Write one natural Norwegian sentence for each intention: you want a receptionist to give you a key; then you want information about breakfast.
 
-- You want a receptionist to give you a key.
-- You want information about breakfast.
-- You want a colleague to print a document.
-- You want information about a meeting.
-- You want a waiter to bring water.
-- You want information about the water.
-
-Your response should use be om for keys, printing, and water as requested results, while using spørre om for breakfast and the meeting as topics in these prompts.
+Use **be om** for the requested key and **spørre om** for breakfast as an information topic.
 
 {{exercise: guided_correction_activity}}
 
@@ -414,15 +396,7 @@ Here, the sequence matters. The taxi is already arranged, so Nora first asks for
 
 ## Final contextual practice {#final-contextual-practice role=model objectives=obj-be-om-or-sporre-om-01}
 
-Write a short hotel-reception dialogue with two guests and one receptionist. Include:
-
-- one topic introduction with spørre om immediately before this supplied exchange, using these turns unchanged: Guest — Når begynner frokosten? Receptionist — Frokosten begynner klokka halv sju.
-- one request for an item
-- one request for a person to perform an action
-
-Keep the situation specific: the guests may also need transport, prices, or hotel services, but every use of be om or spørre om should have a clear intended result.
-
-In Nora’s setting, write the **spørre om** topic introduction and the two **be om** requests. Your dialogue should make each framing understandable from context: **spørre om** introduces breakfast as a topic, while **be om** requests an item or action.
+Write two polite guest lines at a hotel reception: ask for a printed city map, then ask the receptionist to arrange a wake-up call for six tomorrow morning.
 
 {{exercise: final_contextual_practice}}
 
@@ -435,3 +409,13 @@ Without looking back, complete these three tasks:
 3. Write one Norwegian sentence using spørre om to ask about a price or opening time as a topic.
 
 {{exercise: retrieval_and_review}}
+
+## Repetisjon {#repetisjon role=recap objectives=obj-be-om-or-sporre-om-01}
+
+{{exercise: review_item_request}}
+
+{{exercise: review_person_action_request}}
+
+{{exercise: review_information_question}}
+
+{{exercise: review_menu_result_contrast}}

@@ -443,3 +443,19 @@ Imagine a new scene at a railway station. The departure board has stopped updati
 ## Review: Retrieve som om boundary {#retrieval-review-som-om-boundary role=recap objectives=obj-som-om-as-if-01}
 
 {{exercise: retrieve_som_om_boundary}}
+
+## Repetisjon {#repetisjon role=recap objectives=obj-som-om-as-if-01}
+
+{{exercise: discriminate_som_om_om_pair}}
+
+{{exercise: discriminate_som_om_hvis_pair}}
+
+{{exercise: revise_som_om_clause_order}}
+
+{{exercise: review_retrieve_som_om_boundary}}
+
+{{exercise: review_discriminate_som_om_om_pair}}
+
+{{exercise: review_discriminate_som_om_hvis_pair}}
+
+{{exercise: review_som_om_word_order}}

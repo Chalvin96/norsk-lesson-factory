@@ -46,7 +46,7 @@ success_criteria:
 exclusions:
 - open speaking assessment
 - learner-specific scoring
-approved_source_hash: 40718a56b5e93cfa3cf4bf102365c6555f36926dd6539c80203410b1ad2e55eb
+approved_source_hash: fc8a5713e3820c44697bc24a544ce8a8b89620a3903342b66b48bb1e6ce977d1
 ---
 
 # Plan — Hilse og presentere seg — greetings and introductions

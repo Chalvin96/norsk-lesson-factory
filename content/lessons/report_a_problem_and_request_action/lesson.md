@@ -126,7 +126,7 @@ You do not need to hide a serious problem or sound uncertain about a fact. The a
 
 **Checkpoint: Find the factual core**
 
-Read Nora and Erik’s first exchange again. Identify the sentence that states the observable problem and the question Erik asks to establish its extent. Then write one short factual sentence for this situation: you arrive at a hotel room and see that the window cannot be closed.
+Write one short factual sentence for this situation: you arrive at a hotel room and see that the window cannot be closed. Report only what you can observe.
 
 {{exercise: find_factual_core}}
 
@@ -465,27 +465,15 @@ Ask what **snart** means in this situation:
 
 ## Controlled practice: Build a complete report {#controlled-practice role=model objectives=obj-report-a-problem-and-request-action-01}
 
-Write a four-part message to a landlord about a bedroom radiator that remains cold when it is switched on. State one observable fact, explain one practical effect, and request one appropriate action. The landlord replies:
+Write a focused message to a landlord about a bedroom radiator that remains cold when it is switched on. State that observable fact, then request one appropriate action.
 
-::: {.reading translation="A technician will come tomorrow between ten and twelve." dialogue_id=radiator-practice speaker_id=landlord speaker_name=Landlord}
-En tekniker kommer i morgen mellom klokka ti og tolv.
-:::
-
-Then confirm the agreed action and time.
-
-Your response should contain all four parts and keep every sentence relevant to resolving the radiator problem.
+Keep both sentences relevant to resolving the radiator problem.
 
 {{exercise: build_radiator_report}}
 
-Next, use the same pattern for a shop delivery. Your order confirmation lists three lamps, but only two lamps arrived. One room therefore still has no light. Ask the shop to send the missing lamp. The shop replies:
+Next, write a focused shop-delivery report. Your order confirmation lists three lamps, but only two lamps arrived. Ask the shop to send the missing lamp.
 
-::: {.reading translation="We’ll send the missing lamp tomorrow." dialogue_id=lamp-practice speaker_id=shop speaker_name=Shop}
-Vi sender den manglende lampen i morgen.
-:::
-
-Then confirm what the shop will send and when it will be dispatched.
-
-Your response should transfer the same four communicative steps without copying housing-specific language.
+Keep the report focused on the delivery fact and requested remedy.
 
 {{exercise: build_lamp_report}}
 
@@ -533,3 +521,27 @@ Vi sender en tekniker på tirsdag mellom klokka to og fire.
 Then confirm the agreed action and time. Label which of your sentences performs each of the four jobs.
 
 {{exercise: final_washing_machine_report}}
+
+## Repetisjon {#repetisjon role=recap objectives=obj-report-a-problem-and-request-action-01}
+
+{{exercise: observable_fact_choice}}
+
+{{exercise: effect_choice}}
+
+{{exercise: request_choice}}
+
+{{exercise: confirmation_choice}}
+
+{{exercise: match_parts}}
+
+{{exercise: transfer_apartment_issue}}
+
+{{exercise: review_observable_fact}}
+
+{{exercise: review_effect}}
+
+{{exercise: review_request}}
+
+{{exercise: review_confirmation}}
+
+{{exercise: review_complete_report}}

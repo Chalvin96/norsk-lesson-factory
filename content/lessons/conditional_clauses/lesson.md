@@ -512,4 +512,18 @@ The following day, another group is organizing a small neighbourhood meal. The v
 
 ## Short retrieval review {#short-retrieval-review role=recap objectives=obj-conditional-clauses-01}
 
-{{exercise: retrieve_hvis_condition_patterns}}
+## Repetisjon {#repetisjon role=recap objectives=obj-conditional-clauses-01}
+
+{{exercise: review_real_condition_negation}}
+
+{{exercise: review_condition_first_inversion}}
+
+{{exercise: review_condition_second_order}}
+
+{{exercise: review_real_or_imagined}}
+
+{{exercise: review_imagined_condition}}
+
+{{exercise: review_imagined_negation}}
+
+{{exercise: review_hvis_jeg_var_deg}}

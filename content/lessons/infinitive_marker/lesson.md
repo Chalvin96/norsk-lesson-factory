@@ -425,3 +425,9 @@ Change the situation. Nora has finished work and is deciding what she can, must,
 ## Retrieval and review {#retrieval-and-review role=recap objectives=obj-infinitive-marker-01}
 
 Without looking back, state the compact rule for **å** and modal verbs. Then write two short Norwegian sentences using the same infinitive: one after an expression that requires **å**, and one after a modal verb that requires no **å**. Translate both sentences into English.
+
+## Repetisjon {#repetisjon role=recap objectives=obj-infinitive-marker-01}
+
+{{exercise: review_choose_marker_after_first_verb}}
+
+{{exercise: review_complete_contextual_two_verb_messages}}

@@ -48,7 +48,7 @@ success_criteria:
 exclusions:
 - open speaking assessment
 - learner-specific scoring
-approved_source_hash: ff319ce82f0243a0921eae2aff50d6ae137b36e6b45805e3a23cda89070d86fa
+approved_source_hash: f74a11a145b1202d9de94546a553ce6c3b1ed913c62635abfb78b2103f20eb16
 ---
 
 # Plan — Talking About the Future in Norwegian

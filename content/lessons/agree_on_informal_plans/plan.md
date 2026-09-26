@@ -48,7 +48,7 @@ success_criteria:
 exclusions:
 - open speaking assessment
 - learner-specific scoring
-approved_source_hash: 35262070c9440a64f3fd19e71bc457877b42159cdb406bf74adc77d0ce58d600
+approved_source_hash: 8604cfd4a489f923531b23ff45669d59e584c226bcca68426d647cac7b14c2ff
 ---
 
 # Plan — Foreslå en plan og bli enige om tidspunkt — suggest a plan and agree on a time

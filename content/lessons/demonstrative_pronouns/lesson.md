@@ -481,3 +481,13 @@ The new situation changes the purpose. Maja is no longer choosing what to buy; s
 Without looking back at the tables, recall the close forms for masculine or feminine singular, neuter singular, and plural. Then recall the three farther-away forms. Finally, describe one nearby singular object, one farther-away neuter object, and several nearby objects, always using a demonstrative followed by the definite noun form.
 
 {{exercise: final_demonstrative_retrieval}}
+
+## Repetisjon {#repetisjon role=recap objectives=obj-demonstrative-pronouns-01}
+
+{{exercise: full_reference_discrimination}}
+
+{{exercise: review_demonstrative_agreement_selection}}
+
+{{exercise: review_pattern_through_description}}
+
+{{exercise: review_final_demonstrative_retrieval}}

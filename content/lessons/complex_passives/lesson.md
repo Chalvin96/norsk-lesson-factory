@@ -550,3 +550,13 @@ Now move away from the municipal office. Jonas has left his bicycle at a repair 
 Without returning to the explanations, move to a hotel and write four brief passive updates from its service notes: a general present procedure using an s-passive, a requirement using a modal plus s-passive, an event at a specified past time using ble plus a participle, and a completed event with a present result using har blitt plus a participle.
 
 {{exercise: short_retrieval_review}}
+
+## Repetisjon {#repetisjon role=recap objectives=obj-complex-passives-01}
+
+{{exercise: review_present_procedure_event}}
+
+{{exercise: review_modal_passive}}
+
+{{exercise: review_dated_past_passive}}
+
+{{exercise: review_present_perfect_passive}}

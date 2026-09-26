@@ -47,7 +47,7 @@ success_criteria:
 exclusions:
 - open speaking assessment
 - learner-specific scoring
-approved_source_hash: 5d70869b718b9d0b39e0c2e2bddd8d073e88a5e46163d61d5a48038c5c4d4afe
+approved_source_hash: 197c44d754cd2f3eb04f338726e0493fe70768e4ace36762143a5cdec5b92702
 ---
 
 # Plan — Bestille og betale — order something and pay

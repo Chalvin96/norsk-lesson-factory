@@ -44,7 +44,7 @@ success_criteria:
 exclusions:
 - open speaking assessment
 - learner-specific scoring
-approved_source_hash: e6c782eba69b10b4c7feb72db97b987a531dd13afc48e37955df93e67260844f
+approved_source_hash: 57f0b498f1eb2fe9a991baceb9bf0d62016cbedce07f4930e13cba688f351cf8
 ---
 
 # Plan — Showing Ownership with -s and til

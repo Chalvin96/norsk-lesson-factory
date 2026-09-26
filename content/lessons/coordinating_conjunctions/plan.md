@@ -42,7 +42,7 @@ success_criteria:
 exclusions:
 - open speaking assessment
 - learner-specific scoring
-approved_source_hash: d1946a4bc8f9fb4ed131b03818932999bf135309e1d9c1c4e4e5a5207f15e338
+approved_source_hash: 1690504e55b5cbeb211bb1eebbbeb439120341cda2b1612def0c890f18be1cd8
 ---
 
 # Plan — Join Simple Ideas with og, men, eller, for, and så

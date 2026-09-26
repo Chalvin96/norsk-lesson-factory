@@ -2,35 +2,43 @@
   op: choose
   objective: obj-embedded-questions-01
   bloom: understand
-  prompt_md: Choose the sentence that correctly embeds the question. The question
-    word is not the subject.
+  prompt_md: 'Velg setningen med riktig ordstilling i det indirekte spørsmålet.'
+  stem_md: 'Direkte spørsmål: «Når begynner omvisningen?» Mina spør Jonas det samme etter «Vet du …».'
+  options:
+  - id: direct-order
+    text: Vet du når begynner omvisningen?
+    correct: false
+    why: This keeps direct-question word order inside the embedded question.
+  - id: subject-before-verb
+    text: Vet du når omvisningen begynner?
+    correct: true
+    why: The subject precedes the finite verb inside the embedded question.
+  explanation_md: 'I et indirekte spørsmål står subjektet foran det finitte verbet når spørreordet ikke er subjektet.'
   derived_from:
   - section_id: direct-and-embedded-questions
-  stem_md: Which sentence uses question word + subject + finite verb inside the embedded
-    question?
+- handle: discriminate_direct_and_embedded_order
+  op: choose
+  objective: obj-embedded-questions-01
+  bloom: analyze
+  prompt_md: 'Velg dialogen med riktig ordstilling i det indirekte spørsmålet.'
+  stem_md: 'Resepsjonisten ber Mina spørre hvor flybussen stopper. Senere forteller Mina hva hun fant ut.'
   options:
-  - id: correct
-    text: Vet du hvor spor 12 er?
+  - id: orders-reversed
+    text: «Hvor flybussen stopper?» / «Jeg vet hvor stopper flybussen.»
+    correct: false
+    why: It uses embedded order in the direct question and direct-question order in the report.
+  - id: both-contexts-correct
+    text: «Hvor stopper flybussen?» / «Jeg vet hvor flybussen stopper.»
     correct: true
-    why: 'The embedded question has question word + subject + finite verb: hvor +
-      spor 12 + er.'
-  - id: inverted-platform
-    text: Vet du hvor er spor 12?
-    correct: false
-    why: The finite verb comes before the subject, copying direct-question order.
-  - id: inverted-departure
-    text: Jeg lurer på hvorfor er avgangen endret.
-    correct: false
-    why: The finite verb comes before the subject inside the embedded question.
+    why: The direct question has inversion, while the embedded question has subject-before-verb order.
+  explanation_md: 'Situasjonen viser om personen trenger et direkte eller et indirekte spørsmål.'
+  derived_from:
+  - section_id: common-mistake-direct-question-inversion
 - handle: change_direct_to_embedded_question
   op: build
   objective: obj-embedded-questions-01
   bloom: apply
-  prompt_md: 'Build one complete station-scene question from the supplied tokens.
-    Preserve both meanings: when the train arrives and which train stops at Hamar.'
-  explanation_md: "An embedded question uses subordinate order: question word/om + subject + sentence adverb + finite verb. Subject questions add «som», as in «hva som skjedde»."
-  derived_from:
-  - section_id: common-mistake-direct-question-inversion
+  prompt_md: "Sett sammen Jonas sitt spørsmål av ordene du får. Han vil vite ankomsttiden og hvilket tog som har stopp på Hamar."
   tokens:
   - token_id: tok-1
     text: Vet
@@ -69,34 +77,32 @@
   - tok-10
   - tok-11
   - tok-12
+  explanation_md: 'Etter «når» kommer subjektet før verbet. Når «hvilket tog» er subjektet, bruker vi «som» foran verbet.'
+  derived_from:
+  - section_id: common-mistake-direct-question-inversion
 - handle: select_question_word_or_om
   op: choose
   objective: obj-embedded-questions-01
   bloom: understand
-  prompt_md: Choose the pair in which the first sentence asks where the hotel is and
-    the second asks whether it is far away.
+  prompt_md: "Mina trenger to opplysninger: hotellets beliggenhet og om frokost serveres på søndager. Velg spørsmålsparret som passer."
+  stem_md: ""
+  options:
+  - id: wrong-introducer
+    text: Vet du om hotellet ligger i sentrum? / Kan du sjekke hvor hotellet serverer frokost på søndager?
+    correct: false
+    why: These are complete questions, but they ask whether the hotel is in the centre and where it serves breakfast, rather than asking for its location and whether it serves breakfast on Sundays.
+  - id: location-then-confirmation
+    text: Vet du hvor hotellet er? / Kan du sjekke om hotellet serverer frokost på søndager?
+    correct: true
+    why: «Hvor» introduces the location question and «om» introduces the yes-or-no question.
+  explanation_md: Bruk spørreord når du ber om en bestemt opplysning, og «om» i et indirekte ja/nei-spørsmål.
   derived_from:
   - section_id: questions-answered-with-yes-or-no-use-om
-  stem_md: Which pair uses the correct introducer for each meaning?
-  options:
-  - id: correct
-    text: Vet du hvor hotellet er? / Kan du sjekke om hotellet er langt unna?
-    correct: true
-    why: Hvor introduces specific location information; om introduces a yes-or-no
-      question.
-  - id: swapped-introducers
-    text: Vet du om hotellet er langt unna? / Kan du sjekke hvor hotellet er?
-    correct: false
-    why: 'The meanings appear in the opposite order: om asks whether, while hvor asks
-      for a location.'
 - handle: place_negation_in_embedded_question
   op: build
   objective: obj-embedded-questions-01
   bloom: apply
-  prompt_md: 'Build one complete question containing two negative embedded questions:
-    one introduced by a question word and one by om. Put ikke before each finite verb.'
-  derived_from:
-  - section_id: negation-inside-an-embedded-question
+  prompt_md: "Sett sammen hele spørsmålet til Mina av ordene du får. Hun spør om årsaken til at toget ikke stanser ved Hamar, og om hotellets frokost på søndager."
   tokens:
   - token_id: tok-1
     text: Kan
@@ -113,7 +119,7 @@
   - token_id: tok-7
     text: stopper
   - token_id: tok-8
-    text: på
+    text: ved
   - token_id: tok-9
     text: Hamar
   - token_id: tok-10
@@ -123,7 +129,7 @@
   - token_id: tok-12
     text: hotellet
   - token_id: tok-13
-    text: ikke
+    text: aldri
   - token_id: tok-14
     text: serverer
   - token_id: tok-15
@@ -150,22 +156,31 @@
   - tok-15
   - tok-16
   - tok-17
+  explanation_md: 'I et indirekte spørsmål står «ikke» foran det finitte verbet.'
+  derived_from:
+  - section_id: negation-inside-an-embedded-question
 - handle: complete_embedded_information_statement
   op: recall_fill
   objective: obj-embedded-questions-01
   bloom: apply
-  prompt_md: Complete each statement by selecting the taught embedded clause with
-    subordinate-clause word order.
-  derived_from:
-  - section_id: statements-that-contain-questions
-  audio_target: "Mina er usikker på om de har bestilt lunsj. Jonas husker ikke hvilket rom møtet er i. Vi må finne ut når resepsjonen stenger."
+  prompt_md: 'Fullfør de tre reisebeskjedene.'
+  audio_target: 'Mina: «Er lunsjen bestilt, eller må vi ordne det selv?» Jonas: «Det vet jeg ikke. Og møterommet har jeg glemt.» Kari: «Åpningstidene for resepsjonen er ikke oppgitt.»'
+  stimulus:
+  - kind: dialogue
+    turns:
+    - speaker: Mina
+      text_md: «Er lunsjen bestilt, eller må vi ordne det selv?»
+    - speaker: Jonas
+      text_md: «Det vet jeg ikke. Og møterommet har jeg glemt.»
+    - speaker: Kari
+      text_md: «Åpningstidene for resepsjonen er ikke oppgitt.»
   segments:
   - text_md: 'Mina er usikker på '
   - blank_id: mina-clause
     options:
+    - at de har bestilt lunsj
     - om de har bestilt lunsj
-    - de har om bestilt lunsj
-    answer_index: 0
+    answer_index: 1
   - text_md: '. Jonas husker ikke '
   - blank_id: jonas-clause
     options:
@@ -175,20 +190,18 @@
   - text_md: '. Vi må finne ut '
   - blank_id: reception-clause
     options:
-    - når resepsjonen stenger
     - når stenger resepsjonen
-    answer_index: 0
+    - når resepsjonen stenger
+    answer_index: 1
   - text_md: .
+  explanation_md: 'Dette er indirekte spørsmål, så leddsetningen har leddsetningsordstilling.'
+  derived_from:
+  - section_id: statements-that-contain-questions
 - handle: repair_embedded_question_word_order
   op: find_fix
   objective: obj-embedded-questions-01
   bloom: analyze
-  prompt_md: 'Jonas''s message contains one local word-order error in an embedded
-    question about the bus and hotel. Select the only token group that must be corrected.
-    The intended meaning is: “Do you know whether the bus does not go to the hotel?”
-    Keep the question meaning and punctuation unchanged.'
-  derived_from:
-  - section_id: a-practical-editing-check
+  prompt_md: 'Velg ordgruppen som må rettes.'
   tokens:
   - token_id: tok-1
     text: Vet
@@ -205,63 +218,179 @@
   - token_id: tok-7
     text: hotellet?
   error_token_id: tok-5
-  feedback: 'Replace går ikke with ikke går: Vet du om bussen ikke går til hotellet?'
+  feedback: 'Bytt ut «går ikke» med «ikke går»: «Vet du om bussen ikke går til hotellet?»'
+  explanation_md: 'I det indirekte spørsmålet står nektelsen foran «går».'
+  derived_from:
+  - section_id: a-practical-editing-check
 - handle: use_embedded_questions_at_hotel_reception
   op: write
   objective: obj-embedded-questions-01
   bloom: apply
-  prompt_md: 'Write four natural Norwegian sentences addressed to hotel reception,
-    one for each need: ask when breakfast ends; ask whether you can leave your suitcase
-    here; ask where the airport bus stops; and ask why the key card does not work.
-    Use a question word for specific information and om for the yes-or-no question.
-    Put the subject before the finite verb in every embedded question, and put internal
-    ikke before its finite verb in at least one sentence. Use your own wording rather
-    than copying a complete lesson example.'
+  prompt_md: "Skriv en høflig melding til hotellresepsjonen. Bruk indirekte spørsmål for å finne ut hvilken etasje vaskerommet ligger i, når det stenger, om gjester kan bruke bakgården om kvelden, og hvorfor termostaten ikke virker."
+  response_language: 'no'
+  min_words: 30
+  max_words: 55
+  judge_prompt: 'Judge the response against the listed criteria. Criteria whose ids end in -observation are diagnostic: flag them when relevant, but do not treat them as failure conditions.'
+  criteria:
+  - id: content-needs
+    instruction: The message intelligibly requests the laundry room's floor and closing time, evening access to the courtyard, and the reason the thermostat does not respond.
+  - id: message-purpose
+    instruction: The response is a recognizable polite message to hotel reception whose purpose is to request information. It phrases the requests in the learner's own words instead of copying complete example sentences from the lesson.
+  - id: embedded-form
+    instruction: Every request is phrased as an embedded question with the subject before the finite verb.
+  - id: introducer-choice
+    instruction: Specific-information requests use a suitable question word, and the yes-or-no request is introduced by «om».
+  - id: internal-negation
+    instruction: In the negative clause about the thermostat, «ikke» stands immediately before the finite verb.
+  - id: polite-tone
+    instruction: The message is polite.
   derived_from:
   - section_id: transfer-to-a-new-situation
-  response_language: 'no'
-  min_words: 20
-  max_words: 60
-  judge_prompt: Check the response against the task and report evidence for each criterion.
-  criteria:
-  - id: complete-reception-set
-    instruction: Produces four complete, natural Bokmål sentences addressed to hotel
-      reception, preserving the four requested information needs.
-  - id: question-word-and-om
-    instruction: Uses a question word for specific information and om for the yes-or-no
-      need.
-  - id: subordinate-order
-    instruction: Places the subject before the finite verb in each embedded question.
-  - id: internal-negation
-    instruction: Places internal ikke before the finite verb in at least one embedded
-      question.
 - handle: retrieve_embedded_question_pattern
   op: write
   objective: obj-embedded-questions-01
   bloom: apply
-  prompt_md: Write in Norwegian a plain-language explanation of the embedded-question
-    pattern and exactly two original sentences set in a hotel, workplace, or travel
-    situation. One sentence must be a larger question introduced by a question word.
-    The other must be a statement introduced by om. In the explanation, include
-    subject-before-finite-verb order, the placement of internal ikke, and the subject-question
-    pattern with som.
-  derived_from:
-  - section_id: short-retrieval-review
+  prompt_md: "Forklar kort hvordan subjekt og finitt verb står i et indirekte spørsmål. Skriv også to egne setninger med indirekte spørsmål, hvorav minst ett innledes med «om»."
   response_language: 'no'
-  min_words: 35
-  max_words: 75
-  judge_prompt: Check the response against the task and report evidence for each criterion.
+  min_words: 25
+  max_words: 70
+  judge_prompt: Assess the response against pattern-explanation, two-original-sentences, and om-choice. Report subordinate-order-observation separately.
   criteria:
   - id: pattern-explanation
-    instruction: States in plain Norwegian that embedded questions use a question
-      word or om, place the subject before the finite verb, place internal ikke before
-      that verb, and use subject question phrase + som + finite verb when appropriate.
-  - id: question-word-sentence
-    instruction: Produces one new larger question introduced by a question word with
-      subordinate-clause word order.
-  - id: om-statement
-    instruction: Produces one new statement introduced by om with subordinate-clause
-      word order.
-  - id: new-wording
-    instruction: Uses a new everyday situation and wording instead of copying a complete
-      lesson sentence.
+    instruction: The response explains, in plain language, that inside an embedded question the subject precedes the finite verb.
+  - id: two-original-sentences
+    instruction: The response contains two original Norwegian sentences, each containing an embedded question whose subject precedes the finite verb.
+  - id: om-choice
+    instruction: At least one yes-or-no embedded question appears, and it is introduced by «om».
+  - id: subordinate-order-observation
+    instruction: 'Observation only: report whether subjects precede finite verbs inside the embedded questions.'
+  derived_from:
+  - section_id: short-retrieval-review
+- handle: review_wh_embedded_order
+  op: recall_fill
+  objective: obj-embedded-questions-01
+  bloom: apply
+  prompt_md: "Fullfør Minas melding om neste ferge."
+  audio_target: 'Mina: «Jeg har ikke rutetabellen.» Jonas: «Når går neste ferge?»'
+  stimulus:
+  - kind: dialogue
+    turns:
+    - speaker: Mina
+      text_md: «Jeg har ikke rutetabellen.»
+    - speaker: Jonas
+      text_md: «Når går neste ferge?»
+    - speaker: Mina
+      text_md: «Jeg vet ikke, men jeg kan finne ut ___.»
+  segments:
+  - text_md: 'Mina: «Jeg vet ikke, men jeg kan finne ut '
+  - blank_id: wh-order
+    options:
+    - når neste ferge går
+    - når går neste ferge
+    answer_index: 0
+  - text_md: '.»'
+  explanation_md: 'I et indirekte spørsmål står subjektet foran det finitte verbet.'
+  derived_from:
+  - section_id: short-retrieval-review
+- handle: review_question_word_or_om
+  op: recall_fill
+  objective: obj-embedded-questions-01
+  bloom: apply
+  prompt_md: "Fullfør Minas replikk."
+  audio_target: 'Mina: «Er frokost inkludert?» Jonas: «Det vet jeg ikke.»'
+  stimulus:
+  - kind: dialogue
+    turns:
+    - speaker: Mina
+      text_md: «Er frokost inkludert?»
+    - speaker: Jonas
+      text_md: «Det vet jeg ikke.»
+    - speaker: Mina
+      text_md: «Kan du sjekke ___?»
+  segments:
+  - text_md: 'Mina: «Er frokost inkludert?» Jonas: «Det vet jeg ikke.» Mina: «Kan du sjekke '
+  - blank_id: breakfast-confirmation
+    options:
+    - om frokost er inkludert
+    - når frokost er inkludert
+    answer_index: 0
+  - text_md: ?»'
+  explanation_md: Et indirekte spørsmål som kan bekreftes eller avkreftes, innledes med «om».
+  derived_from:
+  - section_id: short-retrieval-review
+- handle: review_subject_question_som
+  op: recall_fill
+  objective: obj-embedded-questions-01
+  bloom: apply
+  prompt_md: Fullfør Minas spørsmål om bussruten til museet.
+  audio_target: 'Jonas: «Jeg må ta buss til museet.»'
+  stimulus:
+  - kind: dialogue
+    turns:
+    - speaker: Jonas
+      text_md: «Jeg må ta buss til museet.»
+    - speaker: Mina
+      text_md: «Kan du se ___?»
+  segments:
+  - text_md: 'Jonas: «Jeg må ta buss til museet.» Mina: «Kan du se '
+  - blank_id: subject-som
+    options:
+    - hvilken buss som går til museet
+    - hvilken buss går til museet
+    answer_index: 0
+  - text_md: ?»'
+  explanation_md: 'Når spørreordet er subjekt, bruker vi «som» foran verbet i leddsetningen.'
+  derived_from:
+  - section_id: short-retrieval-review
+- handle: review_internal_ikke
+  op: recall_fill
+  objective: obj-embedded-questions-01
+  bloom: apply
+  prompt_md: "Fullfør Minas indirekte spørsmål med naturlig ordstilling."
+  audio_target: 'Silje: «Båten er innstilt i dag.» Mina vil gjerne vite grunnen og spør hvorfor båten ikke går til øya.'
+  stimulus:
+  - kind: dialogue
+    turns:
+    - speaker: Silje
+      text_md: «Båten er innstilt i dag.»
+    - speaker: Mina
+      text_md: «Jeg vil gjerne vite grunnen.»
+  segments:
+  - text_md: 'Silje: «Båten er innstilt i dag.» Mina vil vite grunnen og spør hvorfor båten '
+  - blank_id: internal-ikke
+    options:
+    - ikke går
+    - går ikke
+    answer_index: 0
+  - text_md: ' til øya.'
+  explanation_md: I et indirekte spørsmål står subjektet før det finitte verbet, og «ikke» står foran verbet.
+  derived_from:
+  - section_id: short-retrieval-review
+- handle: review_whole_sentence_punctuation
+  op: choose
+  objective: obj-embedded-questions-01
+  bloom: understand
+  prompt_md: 'Velg paret med riktig ordstilling og tegnsetting.'
+  stimulus:
+  - kind: dialogue
+    turns:
+    - speaker: Jonas
+      text_md: «Kan du undersøke om verkstedet åpner på lørdag»
+    - speaker: Mina
+      text_md: «Jeg undersøker om det er ledige plasser»
+  options:
+  - id: punctuation-follows-embedded-content
+    text: «Kan du undersøke om verkstedet åpner på lørdag.» / «Jeg undersøker om det er ledige plasser?»
+    correct: false
+    why: It punctuates according to the embedded content instead of each whole sentence.
+  - id: main-clause-order-inside-embedded-question
+    text: «Kan du undersøke om åpner verkstedet på lørdag?» / «Jeg undersøker om det er ledige plasser.»
+    correct: false
+    why: The embedded question must keep the subject before the finite verb.
+  - id: punctuation-follows-whole-sentence
+    text: «Kan du undersøke om verkstedet åpner på lørdag?» / «Jeg undersøker om det er ledige plasser.»
+    correct: true
+    why: The first whole sentence is a question, while the second is a statement.
+  explanation_md: 'Tegnsettingen følger hovedsetningen, ikke spørreordet i det indirekte spørsmålet.'
+  derived_from:
+  - section_id: short-retrieval-review

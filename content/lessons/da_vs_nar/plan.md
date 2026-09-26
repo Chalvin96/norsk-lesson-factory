@@ -45,7 +45,7 @@ success_criteria:
 exclusions:
 - open speaking assessment
 - learner-specific scoring
-approved_source_hash: f893e168320ed3ca29e6f7a1cf0b06e2f1e1a6197911adf2e4c71e304861bc0f
+approved_source_hash: 8642cd6496bdd46bf711ee2f123876ad99c66c637c4a1849081106e2eb128a4f
 ---
 
 # Plan — Da or når for when

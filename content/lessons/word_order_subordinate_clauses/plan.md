@@ -48,7 +48,7 @@ success_criteria:
 exclusions:
 - open speaking assessment
 - learner-specific scoring
-approved_source_hash: 051c9fd87a7eecfb7b31efcbb914d4d2e88eab5a4a8446a650fd96ca5d1e0449
+approved_source_hash: a634e89cca7eef932fadc5c94bc0880272f684456502548680e37615e33f9490
 ---
 
 # Plan — Subordinate-clause word order and dense subordination

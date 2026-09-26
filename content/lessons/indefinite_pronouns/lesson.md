@@ -503,3 +503,13 @@ Now move away from Lina’s study evening. Jonas and Amalie are packing for an e
 ## Review: Retrieve four indefinites {#final-retrieval-request-retrieve-four-indefinites role=recap objectives=obj-indefinite-pronouns-01}
 
 {{exercise: retrieve_four_indefinites}}
+
+## Repetisjon {#repetisjon role=recap objectives=obj-indefinite-pronouns-01}
+
+{{exercise: review_notice_noen_or_noe}}
+
+{{exercise: review_interpret_some_and_any}}
+
+{{exercise: review_distinguish_ingen_and_ingenting}}
+
+{{exercise: review_repair_negative_indefinites}}

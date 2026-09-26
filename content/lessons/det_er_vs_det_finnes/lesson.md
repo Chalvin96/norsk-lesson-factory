@@ -482,3 +482,13 @@ Emil can confirm its existence and then identify the stop:
 ## Short retrieval review {#short-retrieval-review role=recap objectives=obj-det-er-vs-det-finnes-01}
 
 {{exercise: existence-or-description-retrieval}}
+
+## Repetisjon {#repetisjon role=recap objectives=obj-det-er-vs-det-finnes-01}
+
+{{exercise: review_known_thing_description}}
+
+{{exercise: review_existence_statement}}
+
+{{exercise: review_availability_question}}
+
+{{exercise: review_known_thing_location}}

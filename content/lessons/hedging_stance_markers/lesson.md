@@ -522,3 +522,43 @@ Do not assume that more stance marking always means better Norwegian. A sentence
 Without looking back, write a brief update from Henrik to a colleague about the concert. Include one uncertain possibility, one inference based on evidence, one piece of indirectly reported information, one reminder of shared knowledge, one tentative assumption seeking agreement, one personal opinion, and one approximate amount. Keep the update natural and connected rather than presenting separate example sentences. Your response should make the source and strength of each claim clear through the stance markers.
 
 {{exercise: retrieval_and_review}}
+
+## Repetisjon {#repetisjon role=recap objectives=obj-hedging-stance-markers-01}
+
+{{exercise: possibility_or_inference_recognition}}
+
+{{exercise: possibility_or_inference_supported}}
+
+{{exercise: report_or_inference_recognition}}
+
+{{exercise: report_or_inference_supported}}
+
+{{exercise: family_visst_nok_report}}
+
+{{exercise: family_visst_nok_inference}}
+
+{{exercise: presenting_a_view_recognition}}
+
+{{exercise: presenting_a_view_supported}}
+
+{{exercise: approximation_recognition}}
+
+{{exercise: approximation_supported}}
+
+{{exercise: shared_or_tentative_recognition}}
+
+{{exercise: shared_or_tentative_supported}}
+
+{{exercise: review_open_possibility}}
+
+{{exercise: review_likely_inference}}
+
+{{exercise: review_indirect_report}}
+
+{{exercise: review_shared_knowledge}}
+
+{{exercise: review_tentative_agreement}}
+
+{{exercise: review_personal_impression}}
+
+{{exercise: review_informal_approximation}}

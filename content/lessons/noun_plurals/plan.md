@@ -46,7 +46,7 @@ success_criteria:
 exclusions:
 - open speaking assessment
 - learner-specific scoring
-approved_source_hash: bb52df515b24834577eb61cd40354105de29043ae292ef3e4022000e26f6a185
+approved_source_hash: 02bf8aaf76c7770f8540d7a48d9c15057ea3e109b1ddc8a47bb927c599cc7f27
 ---
 
 # Plan — Saying More Than One Noun

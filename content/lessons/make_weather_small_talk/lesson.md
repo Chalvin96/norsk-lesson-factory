@@ -485,3 +485,25 @@ Your exchange should remain brief, use connected turns, and make the direction o
 Without looking back, produce one weather opening, one natural acknowledgement or contrast, one follow-up question, and one closing sentence. Keep all four lines connected to the same weather situation.
 
 {{exercise: retrieval_review_weather_exchange}}
+
+## Repetisjon {#repetisjon role=recap objectives=obj-make-weather-small-talk-01}
+
+{{exercise: recognize_exchange_shape}}
+
+{{exercise: notice_shared_weather_opening}}
+
+{{exercise: select_connected_reply}}
+
+{{exercise: select_relevant_follow_up}}
+
+{{exercise: discriminate_close_or_continue}}
+
+{{exercise: revise_weather_exchange}}
+
+{{exercise: review_weather_opening}}
+
+{{exercise: review_acknowledge_weather}}
+
+{{exercise: review_weather_follow_up}}
+
+{{exercise: review_weather_closing}}

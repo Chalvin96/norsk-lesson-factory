@@ -45,7 +45,7 @@ success_criteria:
 exclusions:
 - open speaking assessment
 - learner-specific scoring
-approved_source_hash: 489af30e03487b6eb22206de6ba54b90e5cc98d96cfe08b8516fd791db074436
+approved_source_hash: 0ebd20a1c079812b2cefa3ab1e61c0d3c3b266b5654269cee3b9f5d061604f39
 ---
 
 # Plan — Be om hjelp — ask for help

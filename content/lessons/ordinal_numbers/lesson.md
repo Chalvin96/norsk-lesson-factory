@@ -395,3 +395,15 @@ Imagine that Sara has started a new job in a large building. Her office is on th
 ## Quick retrieval and review {#quick-retrieval-and-review role=recap objectives=obj-ordinal-numbers-01}
 
 {{exercise: recall-and-use-three-ordinals}}
+
+## Repetisjon {#repetisjon role=recap objectives=obj-ordinal-numbers-01}
+
+{{exercise: review_retrieve-common-ordinal-forms}}
+
+{{exercise: review_quantity-or-order}}
+
+{{exercise: review_rank-position}}
+
+{{exercise: review_location-position}}
+
+{{exercise: review_transfer-ordinals}}

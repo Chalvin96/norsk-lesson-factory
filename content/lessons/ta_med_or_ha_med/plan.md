@@ -44,7 +44,7 @@ success_criteria:
 exclusions:
 - open speaking assessment
 - learner-specific scoring
-approved_source_hash: 16b4b48b033537d26a92ddcb3accafcde9628c080be3242a2248130c6b0476d1
+approved_source_hash: b9e68ef61def2b4c57c4d6fab8e325c21a346fb459125ba8475e0a341c73df92
 ---
 
 # Plan — Ta med eller ha med — bringing and having something with you

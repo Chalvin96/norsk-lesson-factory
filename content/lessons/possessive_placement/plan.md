@@ -48,7 +48,7 @@ success_criteria:
 exclusions:
 - open speaking assessment
 - learner-specific scoring
-approved_source_hash: 169f1ca54278ca47480ce6c8c14d4ecdef576724016d5f89b5a114a044cd2a3b
+approved_source_hash: 53fdbc91a89ca7569f7432ed4e99dac82bf83f4b7a7aed26a04af3f753772a61
 ---
 
 # Plan — Where to Put Possessives in Norwegian

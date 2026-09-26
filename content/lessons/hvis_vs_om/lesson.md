@@ -338,3 +338,9 @@ The same fact can appear first as a question and then as a condition. Sara may n
 ## Retrieval and review {#retrieval-and-review role=recap objectives=obj-hvis-vs-om-01}
 
 {{exercise: retrieval_and_review}}
+
+## Repetisjon {#repetisjon role=recap objectives=obj-hvis-vs-om-01}
+
+{{exercise: review_hvis_condition}}
+
+{{exercise: review_om_embedded_question}}

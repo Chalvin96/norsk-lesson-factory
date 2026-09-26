@@ -109,9 +109,6 @@ The past form **fikk til** naturally presents the result as completed.
 ## Checkpoint: identify the successful result {#successful-result-checkpoint role=recap objectives=obj-faa-til-or-klare-aa-01}
 
 Read short situations about practical problems, such as opening a document, connecting a printer, or preparing a room. Identify which sentence reports that the task eventually worked. Then explain briefly what result was achieved.
-
-{{exercise: successful_result_identification}}
-
 ## Focusing on ability or effort with klare å {#focusing-on-ability-or-effort-with-klare-aa role=model objectives=obj-faa-til-or-klare-aa-01}
 
 Use **klare å + infinitive** when the focus is on whether a person can cope with a task or has enough ability, strength, time, concentration, or determination to do it.
@@ -160,9 +157,6 @@ The present form **klarer å** can describe current ability or ask whether a tas
 Work with short descriptions of people under pressure: someone is tired, has little time, carries something heavy, or must concentrate in a noisy room. Complete each description with a natural statement using **klare å**.
 
 Your response should use **klare å** with an infinitive and make the difficulty or effort relevant to the person.
-
-{{exercise: ability_effort_completion}}
-
 ## The central contrast {#central-contrast role=contrast objectives=obj-faa-til-or-klare-aa-01}
 
 The two expressions overlap. Both can describe success, and both may be translated as manage to. The best choice depends on how the speaker views the situation.
@@ -243,9 +237,6 @@ This draws attention to her accomplishment or ability.
 Take paired situations in which the same action can be viewed in two ways. Write one sentence that highlights the working result with **få til**, then another that highlights a person’s effort or capacity with **klare å**.
 
 Use contexts such as fixing a bicycle, completing a report before a deadline, or cooking with unfamiliar equipment. Your response should keep the event similar while changing the speaker’s perspective.
-
-{{exercise: perspective_change}}
-
 ## Questions and negative statements {#questions-and-negative-statements role=model objectives=obj-faa-til-or-klare-aa-01}
 
 Questions with **klare å** often ask directly about capacity.
@@ -301,9 +292,6 @@ The assembly did not work out successfully.
 Read brief statements about unsuccessful attempts. Decide whether each problem is mainly about a person’s capacity or about getting a task to work. Reformulate the statement with **klare å** or **få til**, preserving its meaning.
 
 Your response should connect personal limitations to **klare å** and an unsuccessful practical outcome to **få til**.
-
-{{exercise: difficulty_diagnosis}}
-
 ## Common mistakes {#common-mistakes role=contrast objectives=obj-faa-til-or-klare-aa-01}
 
 **Using the neutral target with å after klare**
@@ -390,9 +378,6 @@ Our effort and eventual accomplishment are prominent.
 Review sentences containing an omitted **å** after **klare**, a missing **til** after **få**, or a mixture of the two patterns. Treat omitted **å** as an accepted variant, but rewrite it with **å** for this lesson’s neutral target frame. Correct the actual pattern errors. Then state whether each resulting sentence focuses on capacity and effort or on a successful result.
 
 Your response should use the neutral target **klare å + infinitive** or one of the frames **få til + noun**, **få + object pronoun + til**, and **få til å + infinitive** without combining their parts incorrectly.
-
-{{exercise: expression_repair}}
-
 ## Back at the community centre {#back-at-community-centre role=model objectives=obj-faa-til-or-klare-aa-01}
 
 The meeting has started, but Mina and Jonas face one more problem.
@@ -428,11 +413,40 @@ Jonas uses **klarer** when discussing whether he can speak loudly enough. Mina a
 Continue Mina and Jonas’s meeting with several short exchanges. Include a new practical problem, an attempt to solve it, a question about whether one person can cope with a difficult action, and a final successful result.
 
 Use both target patterns, but keep their perspectives distinct. Your response should use **klare å** for ability or effort and **få til** for something that eventually works or succeeds.
-
-{{exercise: meeting_problem_continuation}}
-
 ## Final retrieval and review {#final-retrieval-and-review role=recap objectives=obj-faa-til-or-klare-aa-01}
 
 Without looking back, write two short Norwegian sentences about a new situation. In the first, use **klare å** to emphasize someone’s ability or effort. In the second, use **få til** to emphasize a successful result. Briefly identify the difference in focus in Norwegian.
 
-{{exercise: final_contrast_retrieval}}
+## Repetisjon {#repetisjon role=recap objectives=obj-faa-til-or-klare-aa-01}
+
+{{exercise: find_the_cause}}
+
+{{exercise: fordi_word_order}}
+
+{{exercise: derfor_inversion}}
+
+{{exercise: sa_result_order}}
+
+{{exercise: connector_meaning_choice}}
+
+{{exercise: connector_and_verb_position}}
+
+{{exercise: follow_up_response_discrimination}}
+
+{{exercise: revise_dinner_message}}
+
+{{exercise: dinner_plan_transfer}}
+
+{{exercise: review_fordi_word_order}}
+
+{{exercise: review_derfor_inversion}}
+
+{{exercise: review_sa_result_order}}
+
+{{exercise: review_connector_meaning_choice}}
+
+{{exercise: review_fordi_retrieval}}
+
+{{exercise: review_derfor_retrieval}}
+
+{{exercise: review_sa_retrieval}}

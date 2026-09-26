@@ -2,9 +2,8 @@
   op: categorize
   objective: obj-snakke-med-or-snakke-om-01
   bloom: analyze
-  prompt_md: Classify each Norwegian sentence as naming a conversation partner or
-    a topic. Use the role introduced by med or om.
-  explanation_md: "Snakke med names the conversation partner; snakke om names the topic."
+  prompt_md: "Sort the sentences by whether they show who the conversation is with or what it is about."
+  explanation_md: «Med» viser hvem som deltar i samtalen. «Om» viser hva eller hvem samtalen handler om.
   derived_from:
   - section_id: first-checkpoint-identify-role
   buckets:
@@ -14,91 +13,196 @@
     label: Topic
   items:
   - item_id: item-1
-    text: Mina snakker med Ingrid.
+    text: Mina snakker med [Ingrid].
     bucket_id: conversation-partner
   - item_id: item-2
-    text: Jonas snakker om rommet.
+    text: Jonas snakker om [rommet].
     bucket_id: topic
   - item_id: item-3
-    text: Mina snakker om Jonas.
+    text: Mina snakker om [Jonas].
     bucket_id: topic
   - item_id: item-4
-    text: Vi snakker med frivillige.
+    text: Vi snakker med [de frivillige].
     bucket_id: conversation-partner
   - item_id: item-5
-    text: Vi snakker om maten.
+    text: Ingrid snakker om [vaktmesteren].
     bucket_id: topic
   - item_id: item-6
-    text: Jonas snakker med Ingrid.
+    text: Jonas snakker med [vaktmesteren].
     bucket_id: conversation-partner
+- handle: contrast_same_person_role
+  op: categorize
+  objective: obj-snakke-med-or-snakke-om-01
+  bloom: analyze
+  prompt_md: "Sort the messages by Ingrid's role."
+  explanation_md: 'Ingrid kan delta i samtalen («med Ingrid») eller være temaet («om Ingrid»).'
+  derived_from:
+  - section_id: compare-the-meanings
+  buckets:
+  - bucket_id: ingrid-participates
+    label: Ingrid participates
+  - bucket_id: ingrid-is-discussed
+    label: Ingrid is discussed
+  items:
+  - item_id: item-1
+    text: 'Jonas: Jeg snakker med Ingrid nå.'
+    bucket_id: ingrid-participates
+  - item_id: item-2
+    text: 'Mina: Jeg snakker om Ingrid med Jonas.'
+    bucket_id: ingrid-is-discussed
+  - item_id: item-4
+    text: 'Jonas: Vi snakket om Ingrid på møtet.'
+    bucket_id: ingrid-is-discussed
+  - item_id: item-3
+    text: 'Vaktmesteren: Jeg må snakke med Ingrid.'
+    bucket_id: ingrid-participates
 - handle: second_checkpoint_complete_meaning
   op: recall_fill
   objective: obj-snakke-med-or-snakke-om-01
   bloom: apply
-  prompt_md: Complete each event-planning sentence by choosing med or om in every
-    blank. Use the role in the sentence, not the type of noun.
+  prompt_md: "Fill in «med» or «om» in each sentence."
+  explanation_md: Bruk «med» om en deltaker i samtalen og «om» om temaet. Se på Ingrids rolle i situasjonen.
   derived_from:
   - section_id: second-checkpoint-complete-the-meaning
-  audio_target: "Mina snakker med Ingrid. Jonas snakker om rommet. Mina snakker om Jonas. Vi snakker med frivillige om maten."
   segments:
-  - text_md: 'Mina snakker '
+  - text_md: 'Ingrid deltar i samtalen. Mina snakker '
   - blank_id: partner-ingrid
     options:
     - med
     - om
     answer_index: 0
-  - text_md: ' Ingrid. Jonas snakker '
+  - text_md: ' Ingrid. Rommet er temaet. Jonas snakker '
   - blank_id: topic-room
     options:
     - med
     - om
     answer_index: 1
-  - text_md: ' rommet. Mina snakker '
+  - text_md: ' rommet. Jonas er ikke til stede, men de diskuterer ham. Mina snakker '
   - blank_id: topic-jonas
     options:
     - med
     - om
     answer_index: 1
-  - text_md: ' Jonas. Vi snakker '
+  - text_md: ' Jonas. De frivillige deltar i samtalen. Maten er temaet. Vi snakker '
   - blank_id: partner-volunteers
     options:
     - med
     - om
     answer_index: 0
-  - text_md: ' frivillige '
+  - text_md: ' de frivillige '
   - blank_id: topic-food
     options:
     - med
     - om
     answer_index: 1
   - text_md: ' maten.'
+  audio_target: Ingrid deltar i samtalen. Mina snakker med Ingrid. Rommet er temaet. Jonas snakker om rommet. Jonas er ikke til stede, men de diskuterer ham. Mina snakker om Jonas. De frivillige deltar i samtalen. Maten er temaet. Vi snakker med de frivillige om maten.
+- handle: full_response_role_discrimination
+  op: choose
+  objective: obj-snakke-med-or-snakke-om-01
+  bloom: apply
+  prompt_md: "Choose the reply that correctly says who Erik will talk to and what the conversation will be about."
+  stimulus:
+  - kind: dialogue
+    turns:
+    - speaker: Lederen
+      text_md: «Kan du snakke med Erik om budsjettet etter møtet?»
+    - speaker: Kollegaen
+      text_md: «Hva skal du gjøre etter møtet?»
+  options:
+  - id: topic-erik-partner-budget
+    text: Jeg skal snakke om Erik og budsjettet etter møtet.
+    correct: false
+    why: "This reverses the roles: Erik is the conversation partner, while both Erik and the budget are presented as topics."
+  - id: both-as-topics
+    text: Jeg skal snakke om Erik samt budsjettet etter møtet.
+    correct: false
+    why: This reports both Erik and the budget as topics instead of making Erik the conversation partner.
+  - id: erik-only
+    text: Jeg skal snakke med Erik, men ikke om budsjettet.
+    correct: false
+    why: This identifies the conversation partner but leaves out the required subject.
+  - id: partner-erik-topic-budget
+    text: Jeg skal snakke med Erik etter møtet om budsjettet.
+    correct: true
+    why: Erik will participate in the conversation, and the budget will be its subject.
+  derived_from:
+  - section_id: compare-the-meanings
+- handle: question_role_recognition
+  op: categorize
+  objective: obj-snakke-med-or-snakke-om-01
+  bloom: understand
+  prompt_md: "Sort the questions by whether they ask for a conversation partner or a topic."
+  explanation_md: Spørsmål som slutter med «med», spør etter en samtalepartner. Spørsmål med «om» spør etter temaet, som kan være en ting eller en person.
+  derived_from:
+  - section_id: useful-questions
+  buckets:
+  - bucket_id: asks-partner
+    label: Asks for the conversation partner
+  - bucket_id: asks-topic
+    label: Asks for the topic
+  items:
+  - item_id: item-1
+    text: Hvem snakker Mina med?
+    bucket_id: asks-partner
+  - item_id: item-2
+    text: Hva snakker Jonas om?
+    bucket_id: asks-topic
+  - item_id: item-3
+    text: Hvem snakker de om?
+    bucket_id: asks-topic
+  - item_id: item-4
+    text: Hvem skal vi snakke med?
+    bucket_id: asks-partner
+- handle: question_contrast_supported
+  op: recall_fill
+  objective: obj-snakke-med-or-snakke-om-01
+  bloom: apply
+  prompt_md: "Fill in «med» or «om» in each question."
+  explanation_md: Det første spørsmålet gjelder den andre deltakeren i Minas samtale. Det andre spør etter temaet for Jonas’ samtale.
+  derived_from:
+  - section_id: third-checkpoint-ask-the-right-question
+  segments:
+  - text_md: 'Notat: Mina og en ukjent person snakker sammen på telefonen. Hvem snakker Mina '
+  - blank_id: question-partner
+    options:
+    - med
+    - om
+    answer_index: 0
+  - text_md: '? Notat: Jonas har en samtale, og du vil vite hva den gjelder. Hva snakker Jonas '
+  - blank_id: question-topic
+    options:
+    - med
+    - om
+    answer_index: 1
+  - text_md: '?'
+  audio_target: 'Notat: Mina og en ukjent person snakker sammen på telefonen. Hvem snakker Mina med? Notat: Jonas har en samtale, og du vil vite hva den gjelder. Hva snakker Jonas om?'
 - handle: third_checkpoint_ask_right_question
   op: write
   objective: obj-snakke-med-or-snakke-om-01
   bloom: apply
-  prompt_md: 'Write two questions in Norwegian. First, Mina is speaking, but the conversation
-    partner is unknown: ask who she is speaking with. Second, Jonas is speaking, but
-    the topic is unknown: ask what or whom he is speaking about. Use natural Bokmål
-    and the taught question patterns.'
+  prompt_md: "Message from Mina: «Jeg snakker med noen om rommet. Jonas snakker med Ingrid om noe annet.» Reply to Mina with two questions to find out who she is speaking with and what Jonas is talking about."
   derived_from:
   - section_id: third-checkpoint-ask-the-right-question
-  response_language: 'no'
-  min_words: 6
+  response_language: "no"
+  min_words: 8
   max_words: 20
-  judge_prompt: Check for two natural Bokmål questions and report evidence for each
-    criterion. Accept natural word order and inflection. The first question must ask
-    for a partner with hvem ... med? The second may ask for a thing with hva ... om?
-    or a person with hvem ... om?.
+  judge_prompt: "Evaluate partner-question-form, topic-question-form as gating criteria. Record partner-information-observation and topic-information-observation diagnostically; an observation must not make an otherwise successful answer fail."
   criteria:
-  - id: partner-question
-    instruction: Uses hvem ... med? to ask for Mina's missing conversation partner.
-  - id: topic-question
-    instruction: Uses hva ... om? or hvem ... om? to ask for Jonas's missing topic.
+  - id: partner-question-form
+    instruction: The reply asks who Mina is speaking with using a natural hvem ... med pattern.
+  - id: topic-question-form
+    instruction: The reply asks what or whom Jonas is discussing using a natural hva/hvem ... om pattern.
+  - id: partner-information-observation
+    instruction: Observe whether the reply asks Mina who her conversation partner is; this is diagnostic only.
+  - id: topic-information-observation
+    instruction: Observe whether the reply asks what or whom Jonas is discussing; this is diagnostic only.
 - handle: fourth_checkpoint_correct_intended_meaning
   op: find_fix
   objective: obj-snakke-med-or-snakke-om-01
   bloom: analyze
-  prompt_md: Select the one token that is wrong/needs changing.
+  prompt_md: "The sentence should mean that Mina is speaking with Jonas and the conversation is about Ingrid. Choose the word that needs to change."
+  explanation_md: Jonas deltar i samtalen, mens Ingrid er personen de snakker om. Derfor må det andre «med» endres til «om».
   derived_from:
   - section_id: fourth-checkpoint-correct-the-intended-meaning
   tokens:
@@ -115,70 +219,116 @@
   - token_id: tok-6
     text: Ingrid.
   error_token_id: tok-5
-  feedback: 'Replace the second med with om. Correct sentence: Mina snakker med Jonas
-    om Ingrid.'
+  feedback: 'Replace the second med with om: Mina snakker med Jonas om Ingrid.'
 - handle: final_practice_build_complete_messages
   op: write
   objective: obj-snakke-med-or-snakke-om-01
   bloom: apply
-  prompt_md: Write three short Norwegian messages for these new situations. First,
-    arrange a meeting and say that you need to speak with Ingrid. Second, contact
-    a teacher about the schedule and identify the topic with snakke om. Third, ask
-    a colleague for information about a household problem and show both roles with
-    snakke med ... om .... Keep each message focused on its situation.
+  prompt_md: "Write a message to your colleague Sara. Ask for help before a meeting. You are meeting the principal to discuss the new timetable. Tuesday works best. Ask if Sara can come."
   derived_from:
   - section_id: final-practice-build-complete-messages
-  response_language: 'no'
-  min_words: 18
-  max_words: 50
-  judge_prompt: Check all three Norwegian messages against the situations and report
-    evidence for each criterion. Accept natural Bokmål wording and equivalent inflection,
-    but require the requested partner and topic roles to remain clear.
+  response_language: "no"
+  min_words: 30
+  max_words: 55
+  judge_prompt: "Evaluate audience-purpose, required-facts, request, and partner-topic-marking criteria as gating criteria. Require natural Norwegian forms that mark the principal as a conversation participant and the new schedule as the topic; accept natural word order and inflection."
   criteria:
-  - id: message-one-partner
-    instruction: Message 1 clearly identifies Ingrid as the conversation partner with
-      snakke med.
-  - id: message-two-topic
-    instruction: Message 2 clearly identifies timeplanen as the topic with snakke
-      om.
-  - id: message-three-both
-    instruction: Message 3 clearly identifies a colleague as partner and a household
-      problem as topic with snakke med ... om ....
-  - id: role-clarity
-    instruction: Across the messages, clearly shows who participates, what the conversation
-      concerns, or both, without confusing med and om.
+  - id: audience-purpose
+    instruction: The response is a coherent Norwegian message to Sara asking for help before a meeting.
+  - id: required-facts
+    instruction: The message conveys that the writer needs a conversation with the principal about the new schedule and prefers Tuesday.
+  - id: request
+    instruction: The message asks whether Sara can join.
+  - id: partner-topic-marking
+    instruction: The message clearly marks the principal as the conversation partner and the new schedule as the topic, using appropriate forms of snakke with the appropriate prepositions.
 - handle: retrieval_and_review
   op: write
   objective: obj-snakke-med-or-snakke-om-01
   bloom: apply
-  prompt_md: 'Write five short Norwegian lines: one sentence
-    naming only a conversation partner with snakke med; one sentence naming only a
-    topic with snakke om; one sentence combining both roles with snakke med ... om
-    ..., using a person as both partner and topic; one question asking who someone
-    is speaking with; and one question asking what or whom someone is speaking about.
-    Keep partner and topic distinct.'
+  prompt_md: "Write five short lines in Norwegian to a classmate: one sentence with only a conversation partner, one with only a topic, one with both, one question asking who someone is speaking with, and one asking what or who someone is speaking about. Use «snakke med» and «snakke om»."
   derived_from:
   - section_id: retrieval-and-review
-  response_language: 'no'
-  min_words: 15
+  response_language: "no"
+  min_words: 20
   max_words: 50
-  judge_prompt: Check for five separate Norwegian lines and report evidence for each
-    criterion. Accept natural Bokmål wording and equivalent names or topics. Require
-    med to introduce the partner and om to introduce the topic, including when both
-    are people.
+  judge_prompt: "Evaluate five-lines, partner-only-sentence, topic-only-sentence, combined-sentence, partner-question, topic-question, role-distinction as gating criteria."
   criteria:
+  - id: five-lines
+    instruction: The response contains five identifiable Norwegian lines in the requested order.
   - id: partner-only-sentence
-    instruction: Line 1 names only a conversation partner with snakke med.
+    instruction: Line 1 uses snakke med to name only a conversation partner.
   - id: topic-only-sentence
-    instruction: Line 2 names only a topic with snakke om.
+    instruction: Line 2 uses snakke om to name only a topic.
   - id: combined-sentence
-    instruction: Line 3 combines a conversation partner and a person as topic with
-      snakke med ... om ....
+    instruction: Line 3 uses snakke med ... om ... with a conversation partner and a suitable topic.
   - id: partner-question
-    instruction: Line 4 asks who someone is speaking with using hvem ... med?.
+    instruction: Line 4 asks who participates by using hvem ... med.
   - id: topic-question
-    instruction: Line 5 asks what or whom someone is speaking about using hva ...
-      om? or hvem ... om?.
+    instruction: Line 5 asks what or whom is discussed by using hva/hvem ... om.
   - id: role-distinction
-    instruction: Across all five lines, keeps partner and topic distinct even when
-      both roles are people.
+    instruction: The five lines consistently distinguish a participant from a topic.
+- handle: review_partner_med
+  op: write
+  objective: obj-snakke-med-or-snakke-om-01
+  bloom: remember
+  prompt_md: "Ingrid will join the conversation. Complete the sentence: «Jeg må snakke ___ Ingrid.»"
+  derived_from:
+  - section_id: retrieval-and-review
+  response_language: "no"
+  min_words: 1
+  max_words: 1
+  judge_prompt: Evaluate partner-word as the only gating criterion.
+  criteria:
+  - id: partner-word
+    instruction: The answer is med; capitalization or surrounding punctuation does not matter.
+- handle: review_topic_om
+  op: write
+  objective: obj-snakke-med-or-snakke-om-01
+  bloom: remember
+  prompt_md: "The room is the topic. Complete the sentence: «Vi må snakke ___ rommet.»"
+  derived_from:
+  - section_id: retrieval-and-review
+  response_language: "no"
+  min_words: 1
+  max_words: 1
+  judge_prompt: Evaluate topic-word as the only gating criterion.
+  criteria:
+  - id: topic-word
+    instruction: The answer is om; capitalization or surrounding punctuation does not matter.
+- handle: review_combined_roles
+  op: write
+  objective: obj-snakke-med-or-snakke-om-01
+  bloom: remember
+  prompt_md: "The teacher will join the conversation. The test is the topic. Write the two missing words in order: «Jeg må snakke ___ læreren ___ prøven.»"
+  derived_from:
+  - section_id: retrieval-and-review
+  response_language: "no"
+  min_words: 2
+  max_words: 2
+  judge_prompt: Evaluate combined-words as the only gating criterion.
+  criteria:
+  - id: combined-words
+    instruction: The response gives med followed by om; commas or surrounding punctuation are acceptable.
+- handle: review_partner_question
+  op: write
+  objective: obj-snakke-med-or-snakke-om-01
+  bloom: remember
+  prompt_md: "Mina is going to talk with someone she does not know. Write a question where she asks who she will talk to."
+  derived_from:
+  - section_id: retrieval-and-review
+  response_language: "no"
+  judge_prompt: Require a natural Norwegian question using «snakke med» to ask who Mina will speak with. Accept grammatical direct or embedded question forms.
+  criteria:
+  - id: partner-question
+    instruction: The response is a natural Norwegian question using «snakke med» to ask who Mina will speak with.
+- handle: review_topic_question
+  op: write
+  objective: obj-snakke-med-or-snakke-om-01
+  bloom: remember
+  prompt_md: "You are going to have a conversation, but you do not know the topic. Write a question asking what Jonas is going to talk about."
+  derived_from:
+  - section_id: retrieval-and-review
+  response_language: "no"
+  judge_prompt: Require a natural Norwegian question using «snakke om» to ask for the topic of Jonas's conversation. Accept grammatical direct or embedded question forms.
+  criteria:
+  - id: topic-question
+    instruction: The response is a natural Norwegian question using «snakke om» to ask for the topic.

@@ -185,3 +185,11 @@ meanings. Context keeps the readings apart.
 ## Taking it with you {#taking-it-with-you role=recap objectives=obj-modal-verbs-in-context-01}
 
 {{exercise: transfer_modals_across_action_and_evidence}}
+
+## Repetisjon {#repetisjon role=recap objectives=obj-modal-verbs-in-context-01}
+
+{{exercise: review_distinguish_action_and_evidence_readings}}
+
+{{exercise: review_classify_evidence_reading}}
+
+{{exercise: review_transfer_modal_reading}}

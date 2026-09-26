@@ -2,8 +2,9 @@
   op: match_pairs
   objective: obj-basic-adverbs-and-position-01
   bloom: remember
-  prompt_md: Match each adverb in the supplied sentences to the information it contributes.
-  explanation_md: "Ofte marks frequency, ikke negation, langsomt manner, and nå time; classify the information each word adds to its sentence."
+  prompt_md: "Match each sentence to the kind of information the adverb gives."
+  explanation_md: Ofte gir frekvens, ikke gir nektelse, langsomt gir måte, og nå
+    gir tid.
   derived_from:
   - section_id: what-an-adverb-does
   left:
@@ -11,25 +12,25 @@
     text: ofte — Jeg kommer ofte sent.
   - left_id: adverb-ikke
     text: ikke — Jeg er ikke sen i dag.
-  - left_id: adverb-langsـomt
+  - left_id: adverb-langsomt
     text: langsomt — Jeg arbeider langsomt.
   - left_id: adverb-naa
-    text: nå — Jeg jobber stille nå.
+    text: nå — Jeg drar hjem nå.
   right:
   - right_id: meaning-frequency
-    text: often — frequency
+    text: Frequency (frekvens)
   - right_id: meaning-negation
-    text: not — negation
+    text: Negation (nektelse)
   - right_id: meaning-manner
-    text: slowly — manner
+    text: Manner (måte)
   - right_id: meaning-time
-    text: now — time
+    text: Time (tid)
   pairs:
   - left_id: adverb-ofte
     right_id: meaning-frequency
   - left_id: adverb-ikke
     right_id: meaning-negation
-  - left_id: adverb-langsـomt
+  - left_id: adverb-langsomt
     right_id: meaning-manner
   - left_id: adverb-naa
     right_id: meaning-time
@@ -37,12 +38,13 @@
   op: recall_fill
   objective: obj-basic-adverbs-and-position-01
   bloom: apply
-  prompt_md: Complete each pair with the supplied adjective's correct form. Use the
-    adjective after er and the adverbial form for the action.
-  explanation_md: "After er, the word describes the subject and stays adjectival; with an action verb, use the adverbial form, often with -t."
+  prompt_md: "Complete each sentence with the correct adjective form."
+  explanation_md: Etter er beskriver ordet subjektet og står i adjektivform;
+    sammen med en handling brukes adverbialformen, ofte med -t.
   derived_from:
   - section_id: using-an-adjective-to-describe-an-action
-  audio_target: "Bilen er rask. Bilen kjører raskt. Sangeren er god. Sangeren synger godt."
+  audio_target: Bilen er rask. Bilen kjører raskt. Sangeren er god. Sangeren
+    synger godt.
   segments:
   - text_md: 'Bilen er '
   - blank_id: rask-quality
@@ -59,9 +61,9 @@
   - text_md: '. Sangeren er '
   - blank_id: god-quality
     options:
-    - god
     - godt
-    answer_index: 0
+    - god
+    answer_index: 1
   - text_md: '. Sangeren synger '
   - blank_id: god-action
     options:
@@ -70,45 +72,49 @@
     answer_index: 1
   - text_md: .
 - handle: unchanged_adverbial_form
-  op: categorize
+  op: recall_fill
   objective: obj-basic-adverbs-and-position-01
-  bloom: analyze
-  prompt_md: Classify what the final word describes in each sentence. Its written
-    form may remain unchanged.
-  explanation_md: "After er, rolig or forsiktig describes the subject; after an action verb, the same form describes how the action happens."
+  bloom: apply
+  prompt_md: "Complete each sentence with the correct form of the word."
+  explanation_md: Rolig og forsiktig beholder samme form enten de beskriver
+    subjektet eller handlingen.
   derived_from:
   - section_id: using-an-adjective-to-describe-an-action
-  buckets:
-  - bucket_id: subject-description
-    label: Describes a person or thing
-  - bucket_id: action-description
-    label: Describes an action
-  items:
-  - item_id: rolig-subject
-    text: Barnet er rolig.
-    bucket_id: subject-description
-  - item_id: rolig-action
-    text: Barnet sover rolig.
-    bucket_id: action-description
-  - item_id: forsiktig-subject
-    text: Anna er forsiktig.
-    bucket_id: subject-description
-  - item_id: forsiktig-action
-    text: Anna setter glasset forsiktig på bordet.
-    bucket_id: action-description
-  - item_id: stille-subject
-    text: Rommet er stille.
-    bucket_id: subject-description
-  - item_id: stille-action
-    text: Erik arbeider stille.
-    bucket_id: action-description
+  audio_target: Barnet er rolig. Barnet sover rolig. Anna er forsiktig. Anna
+    setter glasset forsiktig på bordet.
+  segments:
+  - text_md: 'Barnet er '
+  - blank_id: rolig-quality
+    options:
+    - rolig
+    - roligt
+    answer_index: 0
+  - text_md: '. Barnet sover '
+  - blank_id: rolig-action
+    options:
+    - roligt
+    - rolig
+    answer_index: 1
+  - text_md: '. Anna er '
+  - blank_id: forsiktig-quality
+    options:
+    - forsiktig
+    - forsiktigt
+    answer_index: 0
+  - text_md: '. Anna setter glasset '
+  - blank_id: forsiktig-action
+    options:
+    - forsiktigt
+    - forsiktig
+    answer_index: 1
+  - text_md: ' på bordet.'
 - handle: frequency_and_negation_position
   op: build
   objective: obj-basic-adverbs-and-position-01
   bloom: apply
-  prompt_md: Build the neutral sentence meaning “Erik always arrives late.” Place
-    alltid after the verb.
-  explanation_md: "In a main clause with a simple verb, alltid normally follows the finite verb: Erik kommer alltid sent."
+  prompt_md: "Put the words together to make a sentence about Erik, who is always late."
+  explanation_md: 'I en hovedsetning med enkelt verb følger alltid etter det finitte
+    verbet: Erik kommer alltid sent.'
   derived_from:
   - section_id: position-of-frequency-and-negative-adverbs
   tokens:
@@ -129,27 +135,27 @@
   op: find_fix
   objective: obj-basic-adverbs-and-position-01
   bloom: analyze
-  prompt_md: 'Select the misplaced adverb token. The feedback explains the corrected position.'
+  prompt_md: "One word is in the wrong place. Choose the word that needs to move to make the sentence sound natural."
   derived_from:
   - section_id: position-of-frequency-and-negative-adverbs
   tokens:
   - token_id: tok-han
     text: Han
-  - token_id: tok-ikke
-    text: ikke
+  - token_id: tok-naa
+    text: nå
   - token_id: tok-arbeider
     text: arbeider
-  - token_id: tok-naa
-    text: nå.
-  error_token_id: tok-ikke
-  feedback: 'Move ikke after the verb: Han arbeider ikke nå.'
+  - token_id: tok-ikke
+    text: ikke.
+  error_token_id: tok-naa
+  feedback: 'Move nå to the end: Han arbeider ikke nå.'
 - handle: manner_adverb_position
   op: build
   objective: obj-basic-adverbs-and-position-01
   bloom: apply
-  prompt_md: Build the neutral sentence. Place the supplied manner adverb langsomt
-    after the object.
-  explanation_md: "When a manner adverb describes how the object-directed action is done, place it after the object: leser meldingen langsomt."
+  prompt_md: "Put the words Nora, leser, meldingen, and langsomt together to make a Norwegian sentence."
+  explanation_md: 'Når et måtesadverb beskriver hvordan handlingen utføres, står det
+    etter objektet: leser meldingen langsomt.'
   derived_from:
   - section_id: position-of-manner-adverbs
   tokens:
@@ -158,7 +164,7 @@
   - token_id: tok-meldingen
     text: meldingen
   - token_id: tok-langsomt
-    text: langsomt.
+    text: "langsomt."
   - token_id: tok-nora
     text: Nora
   answer_order:
@@ -170,8 +176,9 @@
   op: build
   objective: obj-basic-adverbs-and-position-01
   bloom: apply
-  prompt_md: Build the neutral sentence. Place alltid after the verb and forsiktig
-    after the object.
+  prompt_md: "Put the words together to make a sentence about how Erik carries the glasses."
+  explanation_md: 'Alltid følger etter det finitte verbet, mens måtesadverbiet forsiktig
+    står etter objektet: bærer alltid glassene forsiktig.'
   derived_from:
   - section_id: position-of-manner-adverbs
   tokens:
@@ -195,7 +202,7 @@
   op: find_fix
   objective: obj-basic-adverbs-and-position-01
   bloom: analyze
-  prompt_md: 'Select the form that incorrectly describes how the car travels.'
+  prompt_md: "One word has the wrong form. Choose the word that needs to change."
   derived_from:
   - section_id: do-you-need-an-adjective-or-an-adverb
   tokens:
@@ -204,20 +211,25 @@
   - token_id: tok-kjorer
     text: kjører
   - token_id: tok-rask
-    text: rask.
+    text: rask
+  - token_id: tok-og
+    text: og
+  - token_id: tok-forsiktig
+    text: forsiktig.
   error_token_id: tok-rask
   feedback: 'Replace rask with raskt because it describes the action: Bilen kjører
-    raskt.'
+    raskt og forsiktig.'
 - handle: anchor_scene_completion_by_form
   op: recall_fill
   objective: obj-basic-adverbs-and-position-01
   bloom: apply
-  prompt_md: Complete the continuation with each supplied adjective's natural adverbial
-    form. Positions are already fixed.
-  explanation_md: "Rask and lav normally become raskt and lavt when they describe an action; forsiktig already has the same adverbial form."
+  prompt_md: "Complete each sentence with the correct form of the word."
+  explanation_md: Langsom og lav får -t når de beskriver en handling, mens
+    forsiktig beholder samme form.
   derived_from:
   - section_id: back-at-annas-apartment
-  audio_target: "Nora leser meldingen langsomt. Anna bærer glassene forsiktig. Erik snakker lavt."
+  audio_target: Nora leser meldingen langsomt. Anna bærer glassene forsiktig.
+    Erik snakker lavt.
   segments:
   - text_md: 'Nora leser meldingen '
   - blank_id: langsom-action
@@ -228,7 +240,7 @@
   - text_md: '. Anna bærer glassene '
   - blank_id: forsiktig-action
     options:
-    - rolig
+    - forsiktigt
     - forsiktig
     answer_index: 1
   - text_md: '. Erik snakker '
@@ -242,8 +254,9 @@
   op: build
   objective: obj-basic-adverbs-and-position-01
   bloom: apply
-  prompt_md: Build the new scene sentence. Place ikke after the verb and raskt after
-    the object.
+  prompt_md: "Put the words together to make a sentence about Erik and the glasses."
+  explanation_md: 'I en hovedsetning står ikke etter det finitte verbet: Erik bærer
+    ikke glassene.'
   derived_from:
   - section_id: back-at-annas-apartment
   tokens:
@@ -252,9 +265,7 @@
   - token_id: tok-ikke
     text: ikke
   - token_id: tok-glassene
-    text: glassene
-  - token_id: tok-raskt
-    text: raskt.
+    text: glassene.
   - token_id: tok-erik
     text: Erik
   answer_order:
@@ -262,16 +273,15 @@
   - tok-baerer
   - tok-ikke
   - tok-glassene
-  - tok-raskt
 - handle: school_event_adverb_form_transfer
   op: recall_fill
   objective: obj-basic-adverbs-and-position-01
   bloom: apply
-  prompt_md: Complete each school-event contrast with the supplied adjective's correct
-    form. Choose by what the word describes.
+  prompt_md: "Complete each sentence with the correct form of the word."
   derived_from:
   - section_id: transfer-helping-at-a-school-event
-  audio_target: "Mina er rask. Mina lager drikkene raskt. Jonas er forsiktig. Jonas bærer stolene forsiktig."
+  audio_target: Mina er rask. Mina lager drikkene raskt. Jonas er grundig. Jonas
+    rydder skapet grundig.
   segments:
   - text_md: 'Mina er '
   - blank_id: rask-quality
@@ -286,52 +296,50 @@
     - rask
     answer_index: 0
   - text_md: '. Jonas er '
-  - blank_id: forsiktig-quality
+  - blank_id: grundig-quality
     options:
-    - rolig
-    - forsiktig
-    answer_index: 1
-  - text_md: '. Jonas bærer stolene '
-  - blank_id: forsiktig-action
-    options:
-    - forsiktig
-    - stille
+    - grundig
+    - grundigt
     answer_index: 0
+  - text_md: '. Jonas rydder skapet '
+  - blank_id: grundig-action
+    options:
+    - grundigt
+    - grundig
+    answer_index: 1
   - text_md: .
 - handle: school_event_adverb_position_transfer
   op: build
   objective: obj-basic-adverbs-and-position-01
   bloom: apply
-  prompt_md: Build the school-event sentence. Place alltid after the verb and forsiktig
-    after the object.
+  prompt_md: "Put the words together to make a sentence about how Lea tidies the hall."
   derived_from:
   - section_id: transfer-helping-at-a-school-event
   tokens:
-  - token_id: tok-baerer
-    text: bærer
-  - token_id: tok-alltid
-    text: alltid
-  - token_id: tok-stolene
-    text: stolene
-  - token_id: tok-forsiktig
-    text: forsiktig.
-  - token_id: tok-jonas
-    text: Jonas
+  - token_id: tok-rydder
+    text: rydder
+  - token_id: tok-ofte
+    text: ofte
+  - token_id: tok-salen
+    text: salen
+  - token_id: tok-grundig
+    text: grundig.
+  - token_id: tok-lea
+    text: Lea
   answer_order:
-  - tok-jonas
-  - tok-baerer
-  - tok-alltid
-  - tok-stolene
-  - tok-forsiktig
+  - tok-lea
+  - tok-rydder
+  - tok-ofte
+  - tok-salen
+  - tok-grundig
 - handle: final_position_retrieval
   op: recall_fill
   objective: obj-basic-adverbs-and-position-01
   bloom: apply
-  prompt_md: Complete the three morning-routine clauses by retrieving the neutral
-    position of the supplied adverb.
+  prompt_md: "Complete each sentence about the morning routine."
   derived_from:
   - section_id: short-retrieval-review
-  audio_target: "Jeg kommer ofte tidlig. Jeg arbeider ikke nå. Jeg spiser fort."
+  audio_target: Jeg kommer ofte tidlig. Jeg arbeider ikke nå. Jeg spiser fort.
   segments:
   - text_md: 'Jeg '
   - blank_id: frequency-position
@@ -352,3 +360,134 @@
     - spiser fort
     answer_index: 1
   - text_md: .
+- handle: review_adverb_types
+  op: match_pairs
+  objective: obj-basic-adverbs-and-position-01
+  bloom: remember
+  prompt_md: "Match each adverb to the kind of information it gives."
+  explanation_md: Aldri og alltid forteller hvor ofte noe skjer. Raskt forteller
+    hvordan en handling skjer.
+  derived_from:
+  - section_id: what-an-adverb-does
+  left:
+  - left_id: aldri
+    text: aldri — Hun kommer aldri sent.
+  - left_id: alltid
+    text: alltid — Du hjelper alltid Anna.
+  - left_id: raskt
+    text: raskt — Erik kutter grønnsakene raskt.
+  right:
+  - right_id: frekvens
+    text: Frekvens
+  - right_id: måte
+    text: Måte
+  pairs:
+  - left_id: aldri
+    right_id: frekvens
+  - left_id: alltid
+    right_id: frekvens
+  - left_id: raskt
+    right_id: måte
+- handle: review_degree_adverb
+  op: recall_fill
+  objective: obj-basic-adverbs-and-position-01
+  bloom: remember
+  prompt_md: "Choose the adverb that shows degree: «Du snakker ___ høyt.»"
+  explanation_md: Litt står foran høyt og viser graden.
+  derived_from:
+  - section_id: getting-ready-for-a-party
+  audio_target: Du snakker litt høyt.
+  segments:
+  - text_md: 'Du snakker '
+  - blank_id: degree-word
+    options:
+    - litt
+    - alltid
+    - ute
+    answer_index: 0
+  - text_md: ' høyt.'
+- handle: review_manner_adverb
+  op: recall_fill
+  objective: obj-basic-adverbs-and-position-01
+  bloom: understand
+  prompt_md: "Choose the adverb that tells how Erik washes the knives."
+  explanation_md: Raskt beskriver hvordan Erik vasker knivene.
+  derived_from:
+  - section_id: getting-ready-for-a-party
+  audio_target: Erik vasker knivene raskt.
+  segments:
+  - text_md: 'Erik vasker knivene '
+  - blank_id: manner-word
+    options:
+    - raskt
+    - ofte
+    - nå
+    answer_index: 0
+  - text_md: .
+- handle: review_place_adverb
+  op: choose
+  objective: obj-basic-adverbs-and-position-01
+  bloom: understand
+  prompt_md: "Which word tells where we eat?"
+  stimulus:
+  - kind: dialogue
+    turns:
+    - speaker: Anna
+      text_md: «Vi spiser ofte ute.»
+  options:
+  - id: often
+    text: ofte
+    correct: false
+    why: Ofte tells how frequently they eat.
+  - id: outside
+    text: ute
+    correct: true
+    why: Ute tells where they eat.
+  - id: not
+    text: ikke
+    correct: false
+    why: Ikke makes the sentence negative.
+  derived_from:
+  - section_id: what-an-adverb-does
+- handle: review_frequency_position
+  op: find_fix
+  objective: obj-basic-adverbs-and-position-01
+  bloom: analyze
+  prompt_md: "Choose the word that is in the wrong place in the first sentence."
+  derived_from:
+  - section_id: position-of-frequency-and-negative-adverbs
+  tokens:
+  - token_id: subject
+    text: Mina
+  - token_id: adverb
+    text: ofte
+  - token_id: remainder
+    text: foreldrene
+  - token_id: verb
+    text: ringer
+  - token_id: added_action
+    text: og lager mat.
+  error_token_id: verb
+  feedback: 'Flytt det finitte verbet til posisjon to: Mina ringer ofte foreldrene
+    og lager mat.'
+- handle: checkpoint_manner_order
+  op: choose
+  objective: obj-basic-adverbs-and-position-01
+  bloom: apply
+  prompt_md: "Which sentence uses neutral word order, as explained in the lesson?"
+  options:
+  - id: manner-after-object
+    text: Sara tegner kartet langsomt.
+    correct: true
+    why: I den nøytrale rekkefølgen står måtesadverbiet etter objektet.
+  - id: manner-before-object
+    text: Sara tegner langsomt kartet.
+    correct: false
+    why: Denne rekkefølgen kan også brukes, men er ikke den nøytrale
+      mønsterrekkefølgen fra leksjonen.
+  - id: adjective-form
+    text: Sara tegner kartet langsom.
+    correct: false
+    why: Når ordet beskriver handlingen, brukes langsomt.
+  derived_from:
+  - section_id: position-of-manner-adverbs

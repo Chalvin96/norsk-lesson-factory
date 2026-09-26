@@ -663,7 +663,7 @@ The embedded sequence is:
 
 ## Transfer to a new situation {#transfer-to-a-new-situation role=recap objectives=obj-embedded-questions-01}
 
-The next day, Mina is preparing to leave the hotel. She needs to ask reception about breakfast, checkout, and transport to the station. The setting has changed, but the information problem is similar.
+The next day, Mina needs several practical details from hotel reception before making plans. The setting has changed, but the information problem is similar.
 
 Possible direct questions include:
 
@@ -698,3 +698,17 @@ The grammatical decision remains unchanged. A question word is retained when Min
 ## Short retrieval review {#short-retrieval-review role=recap objectives=obj-embedded-questions-01}
 
 {{exercise: retrieve_embedded_question_pattern}}
+
+## Repetisjon {#repetisjon role=recap objectives=obj-embedded-questions-01}
+
+{{exercise: discriminate_direct_and_embedded_order}}
+
+{{exercise: review_wh_embedded_order}}
+
+{{exercise: review_question_word_or_om}}
+
+{{exercise: review_subject_question_som}}
+
+{{exercise: review_internal_ikke}}
+
+{{exercise: review_whole_sentence_punctuation}}

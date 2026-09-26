@@ -46,7 +46,7 @@ success_criteria:
 exclusions:
 - open speaking assessment
 - learner-specific scoring
-approved_source_hash: 02fd5d2f612f15e4928c5b71455712c0feca53507d20a89e3dd812d1110a71f3
+approved_source_hash: eb3b9ff5887ef629f278f28841ff4226bd8ffe5773858aca4791a8dc06362dd5
 ---
 
 # Plan — Putting the verb first in Norwegian questions

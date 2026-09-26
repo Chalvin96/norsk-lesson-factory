@@ -48,7 +48,7 @@ success_criteria:
 exclusions:
 - open speaking assessment
 - learner-specific scoring
-approved_source_hash: a91e93b11d0aeb600bf97b9efb995d5ae3be898125d2cf0eb0e5cbff8c163f4c
+approved_source_hash: 907817ef6b52fcd2df93f68eb7a460f6a70d6fbcf14d4bdb1da81c6d0c18a458
 ---
 
 # Plan — Melde et problem og be om tiltak — report a problem and request action

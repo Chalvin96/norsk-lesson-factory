@@ -605,4 +605,22 @@ The learner should be able to express ideas such as:
 
 ## Short retrieval review {#sec-short-retrieval-review role=recap objectives=obj-directional-vs-locative-adverbs-01}
 
-{{exercise: retrieve_core_place_direction_pairs}}
+## Repetisjon {#repetisjon role=recap objectives=obj-directional-vs-locative-adverbs-01}
+
+{{exercise: review_inne_inn}}
+
+{{exercise: review_ute_ut}}
+
+{{exercise: review_oppe_opp}}
+
+{{exercise: review_nede_ned}}
+
+{{exercise: review_hjemme_hjem}}
+
+{{exercise: review_her_hit}}
+
+{{exercise: review_der_dit}}
+
+{{exercise: review_hvor_der}}
+
+{{exercise: categorize_place_direction_forms}}

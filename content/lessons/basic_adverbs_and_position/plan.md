@@ -46,7 +46,7 @@ success_criteria:
 exclusions:
 - open speaking assessment
 - learner-specific scoring
-approved_source_hash: 1363e75781cecf927eaaa64943445247ae7a668db4f566c1eabbdea3fb177467
+approved_source_hash: c23b182b6b412203599e8b411777cf44744b85524bc846e80f3075a3609d340f
 ---
 
 # Plan — Basic adverbs, adjective-adverbs, and position

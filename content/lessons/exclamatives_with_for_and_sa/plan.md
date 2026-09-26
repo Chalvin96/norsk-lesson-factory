@@ -43,7 +43,7 @@ success_criteria:
 exclusions:
 - open speaking assessment
 - learner-specific scoring
-approved_source_hash: 647c87de2f5ccc501823943ab09f5cfef6498693057742ba9d810e19eb471c0a
+approved_source_hash: f205adfafedebfa118411ff226a51b96abfacabe21d4286e4c994d594f5e3f7b
 ---
 
 # Plan — Lage utrop med for og så — exclamations

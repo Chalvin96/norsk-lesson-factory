@@ -45,7 +45,7 @@ success_criteria:
 exclusions:
 - open speaking assessment
 - learner-specific scoring
-approved_source_hash: 8a84fca99d06e1f0ea01a40c9d218a3ef5fd8497a37a98f284f0c8590b4a259f
+approved_source_hash: bf203f45debfe827c7ada21048324161a4e1ace6f5d5196929e41f3fddc0ec8d
 ---
 
 # Plan — Introdusere nye personer og ting med det — introducing new participants

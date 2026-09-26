@@ -2,84 +2,57 @@
   op: choose
   objective: obj-coordinating-conjunctions-01
   bloom: understand
-  prompt_md: Choose the sentence where both items belong together and og expresses
-    simple addition.
-  derived_from:
-  - section_id: adding-with-og
-  stem_md: Mina wants both coffee and cake. Which sentence matches?
+  prompt_md: 'Choose the sentence that matches the order.'
+  stem_md: 'Coffee: yes. Cake: yes.'
   options:
-  - id: addition
-    text: Mina kjøper kaffe og kake.
-    correct: true
-    why: Both items are included, so og expresses addition.
-  - id: reason
-    text: Mina kjøper kaffe, for hun er trøtt.
-    correct: false
-    why: For introduces a reason.
   - id: choice
     text: Mina kjøper kaffe eller kake.
     correct: false
-    why: Eller presents the items as alternatives.
-  - id: result
-    text: Mina er trøtt, så hun kjøper kaffe.
-    correct: false
-    why: Så introduces a result.
+    why: Eller presents alternatives rather than two included items.
   - id: contrast
     text: Mina kjøper kaffe, men ikke kake.
     correct: false
-    why: Men introduces a contrast rather than simple addition.
-- handle: build_with_og
-  op: build
-  objective: obj-coordinating-conjunctions-01
-  bloom: apply
-  prompt_md: Build three sentences. Use og to connect equal words or actions, and
-    do not repeat a shared subject.
-  explanation_md: "Use og between parallel nouns, verbs, or descriptions; when one subject performs both actions, state it once."
+    why: Men contrasts coffee with a cake that is not included.
+  - id: addition
+    text: Mina kjøper kaffe og kake.
+    correct: true
+    why: Og includes both ordered items.
   derived_from:
   - section_id: adding-with-og
-  tokens:
-  - token_id: og-02
-    text: og
-  - token_id: og-03
-    text: kake.
-  - token_id: og-04
-    text: Jonas går en tur
-  - token_id: og-05
-    text: og
-  - token_id: og-06
-    text: spiser lunsj ute.
-  - token_id: og-07
-    text: Kafeen er liten
-  - token_id: og-08
-    text: og
-  - token_id: og-09
-    text: koselig.
-  - token_id: og-01
-    text: Mina bestiller kaffe
-  answer_order:
-  - og-01
-  - og-02
-  - og-03
-  - og-04
-  - og-05
-  - og-06
-  - og-07
-  - og-08
-  - og-09
+- handle: build_with_og
+  op: recall_fill
+  objective: obj-coordinating-conjunctions-01
+  bloom: apply
+  prompt_md: 'Fill in the conjunction that includes both details.'
+  explanation_md: "«Og» binder sammen ord eller handlinger som legges til hverandre."
+  audio_target: Kafeen er liten og koselig. Mina bestiller kaffe og kake. Jonas går en tur og spiser lunsj ute.
+  segments:
+  - text_md: 'Kafeen er liten '
+  - blank_id: add-01
+    options: [og, eller]
+    answer_index: 0
+  - text_md: ' koselig. Mina bestiller kaffe '
+  - blank_id: add-02
+    options: [eller, og]
+    answer_index: 1
+  - text_md: ' kake. Jonas går en tur '
+  - blank_id: add-03
+    options: [og, eller]
+    answer_index: 0
+  - text_md: ' spiser lunsj ute.'
+  derived_from:
+  - section_id: adding-with-og
 - handle: hear_the_contrast
   op: categorize
   objective: obj-coordinating-conjunctions-01
   bloom: analyze
-  prompt_md: Classify each connection by meaning. Put simple additions under Addition
-    and connections that require men under Contrast.
-  explanation_md: "Og adds compatible information, while men marks a contrast between an expectation and what follows."
-  derived_from:
-  - section_id: showing-contrast-with-men
+  prompt_md: 'Sort each sentence by the relationship expressed by the conjunction.'
+  explanation_md: "«Og» legger til informasjon. «Men» uttrykker en motsetning."
   buckets:
   - bucket_id: addition
-    label: Addition
+    label: Tillegg
   - bucket_id: contrast
-    label: Contrast requiring men
+    label: Kontrast
   items:
   - item_id: contrast-01
     text: Det skal regne, men Jonas vil gå en tur.
@@ -96,48 +69,50 @@
   - item_id: contrast-03
     text: Jeg liker kaffe, men jeg drikker te i dag.
     bucket_id: contrast
+  derived_from:
+  - section_id: showing-contrast-with-men
 - handle: complete_a_change_of_plan
   op: recall_fill
   objective: obj-coordinating-conjunctions-01
   bloom: apply
-  prompt_md: Complete each change of plan with the joining word that connects an expectation
-    to a contrasting reality.
-  derived_from:
-  - section_id: showing-contrast-with-men
-  audio_target: "Vi vil sitte ute, men det regner. Kafeen er liten, men den er populær. Jonas vil gå en lang tur, men Mina vil gå en kort tur."
+  prompt_md: 'Fill in the conjunction that shows the contrast in each sentence.'
+  explanation_md: "«Men» innleder en opplysning som bryter med forventningen i første del av setningen."
+  audio_target: Vi vil sitte ute, men det regner. Kafeen er liten, men den er populær. Jonas vil gå en lang tur,
+    men Mina vil bli hjemme.
   segments:
-  - text_md: 'Vi vil sitte ute, '
+  - text_md: Vi vil sitte ute,
   - blank_id: change-01
     options:
     - og
     - men
     - så
     answer_index: 1
-  - text_md: ' det regner. Kafeen er liten, '
+  - text_md: ' det regner. Kafeen er liten,'
   - blank_id: change-02
     options:
     - eller
     - for
     - men
     answer_index: 2
-  - text_md: ' den er populær. Jonas vil gå en lang tur, '
+  - text_md: ' den er populær. Jonas vil gå en lang tur,'
   - blank_id: change-03
     options:
     - men
     - så
     - og
     answer_index: 0
-  - text_md: ' Mina vil gå en kort tur.'
+  - text_md: ' Mina vil bli hjemme.'
+  derived_from:
+  - section_id: showing-contrast-with-men
 - handle: separate_both_from_either
   op: recall_fill
   objective: obj-coordinating-conjunctions-01
   bloom: understand
-  prompt_md: Complete each sentence with og when both things are included or eller
-    when they are alternatives.
-  explanation_md: "Use og when both items or actions apply; use eller when the listener must choose between possibilities."
-  derived_from:
-  - section_id: presenting-alternatives-with-eller
-  audio_target: "Mina bestiller både kaffe og kake. Vil Jonas ha kaffe eller te? På lørdag kan de gå på kafé eller lage mat hjemme. Etterpå går Mina en tur og spiser lunsj ute."
+  prompt_md: 'Fill in the conjunction in each sentence. Use the clues to distinguish between two things happening and a choice between alternatives.'
+  explanation_md: >-
+    «Og» binder sammen ting som begge skjer. «Eller» viser alternativer når man velger én av dem.
+    «Både» viser at begge gjelder, mens «velger én» viser et valg.
+  audio_target: 'Mina bestiller både kaffe og kake. Jonas velger én drikk: kaffe eller te. På lørdag velger de én aktivitet: gå på kafé eller lage mat hjemme. Etterpå gjør Mina begge deler: går en tur og spiser lunsj ute.'
   segments:
   - text_md: 'Mina bestiller både kaffe '
   - blank_id: both-01
@@ -145,84 +120,70 @@
     - og
     - eller
     answer_index: 0
-  - text_md: ' kake. Vil Jonas ha kaffe '
+  - text_md: ' kake. Jonas velger én drikk: kaffe '
   - blank_id: either-01
     options:
     - og
     - eller
     answer_index: 1
-  - text_md: ' te? På lørdag kan de gå på kafé '
+  - text_md: ' te. På lørdag velger de én aktivitet: gå på kafé '
   - blank_id: either-02
     options:
     - eller
     - og
     answer_index: 0
-  - text_md: ' lage mat hjemme. Etterpå går Mina en tur '
+  - text_md: ' lage mat hjemme. Etterpå gjør Mina begge deler: går en tur '
   - blank_id: both-02
     options:
     - eller
     - og
     answer_index: 1
   - text_md: ' spiser lunsj ute.'
-- handle: ask_about_alternatives
-  op: build
-  objective: obj-coordinating-conjunctions-01
-  bloom: apply
-  prompt_md: Build three questions in which Mina asks Jonas to choose between two
-    genuine alternatives.
   derived_from:
   - section_id: presenting-alternatives-with-eller
-  tokens:
-  - token_id: ask-02
-    text: eller
-  - token_id: ask-03
-    text: te?
-  - token_id: ask-04
-    text: Skal vi møtes klokka ti
-  - token_id: ask-05
-    text: eller
-  - token_id: ask-06
-    text: klokka elleve?
-  - token_id: ask-07
-    text: Skal vi gå på kafé
-  - token_id: ask-08
-    text: eller
-  - token_id: ask-09
-    text: lage mat hjemme?
-  - token_id: ask-01
-    text: Vil du ha kaffe
-  answer_order:
-  - ask-01
-  - ask-02
-  - ask-03
-  - ask-04
-  - ask-05
-  - ask-06
-  - ask-07
-  - ask-08
-  - ask-09
+- handle: ask_about_alternatives
+  op: recall_fill
+  objective: obj-coordinating-conjunctions-01
+  bloom: apply
+  prompt_md: 'Fill in the conjunction that shows two alternatives in each question.'
+  explanation_md: "«Eller» setter ett mulig valg opp mot et annet."
+  audio_target: Skal vi møtes klokka ti eller klokka elleve? Vil du ha kaffe eller te? Skal vi gå på kafé eller lage mat hjemme?
+  segments:
+  - text_md: 'Skal vi møtes klokka ti '
+  - blank_id: ask-01
+    options: [eller, og]
+    answer_index: 0
+  - text_md: ' klokka elleve? Vil du ha kaffe '
+  - blank_id: ask-02
+    options: [og, eller]
+    answer_index: 1
+  - text_md: ' te? Skal vi gå på kafé '
+  - blank_id: ask-03
+    options: [og, eller]
+    answer_index: 1
+  - text_md: ' lage mat hjemme?'
+  derived_from:
+  - section_id: presenting-alternatives-with-eller
 - handle: find_the_reason
   op: match_pairs
   objective: obj-coordinating-conjunctions-01
   bloom: remember
-  prompt_md: Match each decision on the left with its sensible reason on the right.
-    Each completed sentence places the decision before for and the reason after it.
-  derived_from:
-  - section_id: giving-a-reason-with-for
+  prompt_md: 'Match each choice with its reason.'
+  explanation_md: "Med «for» kommer valget først og forklaringen etterpå."
   left:
   - left_id: decision-01
     text: Jonas tar med en paraply, for
   - left_id: decision-02
-    text: Vi går inn, for
+    text: Jeg tar på meg votter, for
   - left_id: decision-03
-    text: Jeg bestiller te, for
+    text: Jeg bestiller vann, for
   right:
   - right_id: reason-01
     text: det skal regne.
   - right_id: reason-02
     text: det er kaldt ute.
   - right_id: reason-03
-    text: jeg liker ikke kaffe.
+    text: jeg er tørst.
   pairs:
   - left_id: decision-01
     right_id: reason-01
@@ -230,31 +191,32 @@
     right_id: reason-02
   - left_id: decision-03
     right_id: reason-03
+  derived_from:
+  - section_id: giving-a-reason-with-for
 - handle: explain_an_everyday_decision
   op: recall_fill
   objective: obj-coordinating-conjunctions-01
   bloom: apply
-  prompt_md: Complete each everyday decision with a logical reason introduced by for.
-  explanation_md: "Place the action or decision first, then for and the cause: Jeg tar på en jakke, for det er kaldt."
-  derived_from:
-  - section_id: giving-a-reason-with-for
-  audio_target: "Jeg tar på en jakke, for det er kaldt ute. Vi tar bussen, for det regner. Vi møtes inne, for kafeen er åpen."
+  prompt_md: 'Choose the continuation that fits each blank.'
+  explanation_md: "«For» innleder grunnen til handlingen eller valget i første del av setningen."
+  audio_target: Jeg tar på en jakke, for det er kaldt ute. Vi tar bussen, for det regner. Vi møtes inne,
+    for kafeen er åpen.
   segments:
-  - text_md: 'Jeg tar på en jakke, '
+  - text_md: Jeg tar på en jakke,
   - blank_id: reason-fill-01
     options:
     - men det er kaldt ute
     - så det er kaldt ute
     - for det er kaldt ute
     answer_index: 2
-  - text_md: '. Vi tar bussen, '
+  - text_md: . Vi tar bussen,
   - blank_id: reason-fill-02
     options:
     - for det regner
     - eller det regner
     - så det regner
     answer_index: 0
-  - text_md: '. Vi møtes inne, '
+  - text_md: . Vi møtes inne,
   - blank_id: reason-fill-03
     options:
     - men kafeen er åpen
@@ -262,226 +224,196 @@
     - så kafeen er åpen
     answer_index: 1
   - text_md: .
+  derived_from:
+  - section_id: giving-a-reason-with-for
 - handle: reason_or_result
   op: recall_fill
   objective: obj-coordinating-conjunctions-01
   bloom: understand
-  prompt_md: Choose for when the second clause explains the first. Choose så when
-    the second clause is a consequence of the first.
-  explanation_md: "Use for when the second clause is the reason; use så when the second clause is the result."
-  derived_from:
-  - section_id: showing-a-result-with-sa
-  audio_target: "Vi går på kafé, for det regner. Det regner, så vi går på kafé. Jeg spiser lunsj, for jeg er sulten. Jeg er sulten, så jeg spiser lunsj."
+  prompt_md: 'Fill in the correct conjunction in each sentence.'
+  explanation_md: "«For» innleder en grunn. «Så» innleder et resultat."
+  audio_target: Vi tar med paraply, for det regner. Det er glatt ute, så vi går forsiktig. Nora blir hjemme, for hun er syk. Bussen er forsinket, så vi kommer senere.
   segments:
-  - text_md: 'Vi går på kafé, '
+  - text_md: Vi tar med paraply,
   - blank_id: direction-01
     options:
     - så
     - for
     answer_index: 1
-  - text_md: ' det regner. Det regner, '
+  - text_md: ' det regner. Det er glatt ute,'
   - blank_id: direction-02
     options:
     - så
     - for
     answer_index: 0
-  - text_md: ' vi går på kafé. Jeg spiser lunsj, '
+  - text_md: ' vi går forsiktig. Nora blir hjemme,'
   - blank_id: direction-03
     options:
     - så
     - for
     answer_index: 1
-  - text_md: ' jeg er sulten. Jeg er sulten, '
+  - text_md: ' hun er syk. Bussen er forsinket,'
   - blank_id: direction-04
     options:
     - så
     - for
     answer_index: 0
-  - text_md: ' jeg spiser lunsj.'
-- handle: reverse_the_connection
-  op: build
-  objective: obj-coordinating-conjunctions-01
-  bloom: apply
-  prompt_md: Build two sentences from the same facts. First place the action before
-    its reason with for. Then reverse the ideas and place the situation before its
-    result with så.
+  - text_md: ' vi kommer senere.'
   derived_from:
   - section_id: showing-a-result-with-sa
-  tokens:
-  - token_id: reverse-02
-    text: for
-  - token_id: reverse-03
-    text: bussen er forsinket.
-  - token_id: reverse-04
-    text: Bussen er forsinket,
-  - token_id: reverse-05
-    text: så
-  - token_id: reverse-06
-    text: Lea tar taxi.
-  - token_id: reverse-01
-    text: Lea tar taxi,
-  answer_order:
-  - reverse-01
-  - reverse-02
-  - reverse-03
-  - reverse-04
-  - reverse-05
-  - reverse-06
+- handle: reverse_the_connection
+  op: recall_fill
+  objective: obj-coordinating-conjunctions-01
+  bloom: apply
+  prompt_md: 'Fill in «for» or «så». In one sentence, the reason comes first; in the other, the result does.'
+  explanation_md: "Med «for» kommer grunnen sist. Med «så» kommer resultatet sist."
+  audio_target: Bussen er forsinket, så Lea tar taxi. Lea tar taxi, for bussen er forsinket.
+  segments:
+  - text_md: 'Bussen er forsinket, '
+  - blank_id: reverse-01
+    options: [så, for]
+    answer_index: 0
+  - text_md: ' Lea tar taxi. Lea tar taxi, '
+  - blank_id: reverse-02
+    options: [for, så]
+    answer_index: 0
+  - text_md: ' bussen er forsinket.'
+  derived_from:
+  - section_id: showing-a-result-with-sa
 - handle: name_the_relationship
   op: categorize
   objective: obj-coordinating-conjunctions-01
   bloom: analyze
-  prompt_md: Classify each sentence by the relationship expressed by its joining word.
-    Production and punctuation are not scored.
-  derived_from:
-  - section_id: connecting-complete-clauses
+  prompt_md: 'Sort each sentence by the relationship expressed by the conjunction.'
+  explanation_md: "Bindeordet viser om setningen uttrykker tillegg, kontrast, valg, grunn eller resultat."
   buckets:
   - bucket_id: addition
-    label: Addition
+    label: Tillegg
   - bucket_id: contrast
-    label: Contrast
+    label: Kontrast
   - bucket_id: choice
-    label: Choice
+    label: Valg
   - bucket_id: reason
-    label: Reason
+    label: Grunn
   - bucket_id: result
-    label: Result
+    label: Resultat
   items:
   - item_id: relationship-01
-    text: Mina drikker kaffe, og Jonas drikker te.
+    text: Iben leser boka, og Noor lager middag.
     bucket_id: addition
   - item_id: relationship-02
-    text: Mina drikker kaffe, men Jonas drikker te.
+    text: Lia sykler til jobb, men Eva tar bussen.
     bucket_id: contrast
   - item_id: relationship-03
-    text: Mina drikker kaffe, eller Jonas drikker te.
+    text: Vi kan møtes tirsdag, eller vi kan møtes onsdag.
     bucket_id: choice
   - item_id: relationship-04
-    text: Mina drikker kaffe, for hun er trøtt.
+    text: Noor tar med paraply, for det skal regne.
     bucket_id: reason
   - item_id: relationship-05
-    text: Mina er trøtt, så hun drikker kaffe.
+    text: Bussen er forsinket, så Eva kommer sent.
     bucket_id: result
-- handle: join_two_simple_clauses
-  op: build
-  objective: obj-coordinating-conjunctions-01
-  bloom: apply
-  prompt_md: 'Build five sentences from the supplied clause pairs. Use the requested
-    relationships in this order: addition, contrast, choice, reason, result. Preserve
-    both ideas in every pair.'
   derived_from:
   - section_id: connecting-complete-clauses
-  tokens:
-  - token_id: join-02
-    text: og
-  - token_id: join-03
-    text: Jonas bestiller te.
-  - token_id: join-04
-    text: Det er kaldt,
-  - token_id: join-05
-    text: men
-  - token_id: join-06
-    text: vi sitter ute.
-  - token_id: join-07
-    text: Vi kan møtes klokka ti,
-  - token_id: join-08
-    text: eller
-  - token_id: join-09
-    text: vi kan møtes klokka elleve.
-  - token_id: join-10
-    text: Vi sitter inne,
-  - token_id: join-11
-    text: for
-  - token_id: join-12
-    text: det regner.
-  - token_id: join-13
-    text: Bussen er forsinket,
-  - token_id: join-14
-    text: så
-  - token_id: join-15
-    text: Jonas kommer sent.
-  - token_id: join-01
-    text: Mina bestiller kaffe,
-  answer_order:
-  - join-01
-  - join-02
-  - join-03
-  - join-04
-  - join-05
-  - join-06
-  - join-07
-  - join-08
-  - join-09
-  - join-10
-  - join-11
-  - join-12
-  - join-13
-  - join-14
-  - join-15
+- handle: join_two_simple_clauses
+  op: recall_fill
+  objective: obj-coordinating-conjunctions-01
+  bloom: apply
+  prompt_md: 'Join each pair of sentences with the conjunction that shows their relationship. In the first pair, the conjunction should combine the orders.'
+  explanation_md: >-
+    «Og» legger til, «men» viser kontrast, «eller» gir et valg, «for» gir en grunn, og «så» viser et
+    resultat.
+  audio_target: Mina bestiller kaffe, og Jonas bestiller te. Det er kaldt, men vi sitter ute. Vi kan møtes klokka ti, eller vi kan møtes klokka elleve. Vi sitter inne, for det regner. Bussen er forsinket, så Jonas kommer sent.
+  segments:
+  - text_md: 'Mina bestiller kaffe, '
+  - blank_id: join-01
+    options: [og, men, eller, for, så]
+    answer_index: 0
+  - text_md: ' Jonas bestiller te. Det er kaldt, '
+  - blank_id: join-02
+    options: [og, men, eller, for, så]
+    answer_index: 1
+  - text_md: ' vi sitter ute. Vi kan møtes klokka ti, '
+  - blank_id: join-03
+    options: [og, men, eller, for, så]
+    answer_index: 2
+  - text_md: ' vi kan møtes klokka elleve. Vi sitter inne, '
+  - blank_id: join-04
+    options: [og, men, eller, for, så]
+    answer_index: 3
+  - text_md: ' det regner. Bussen er forsinket, '
+  - blank_id: join-05
+    options: [og, men, eller, for, så]
+    answer_index: 4
+  - text_md: ' Jonas kommer sent.'
+  derived_from:
+  - section_id: connecting-complete-clauses
 - handle: reconstruct_the_cafe_update
   op: build
   objective: obj-coordinating-conjunctions-01
   bloom: apply
-  prompt_md: Reconstruct the café update. Use the supplied clauses and all five joining
-    words so each message expresses its intended meaning.
+  prompt_md: 'Put the conversation together as Nora and Lea wait for the bus. First Nora mentions the delay. Then she asks where they should wait, and Lea answers. Finally, Lea comments on the rain.'
+  explanation_md: >-
+    Forsinkelsen forklarer den sene ankomsten. At de har god tid, forklarer det rolige svaret.
+    Ventestedene er alternativer, aktivitetene legges sammen, og været står i kontrast til planen.
+  tokens:
+  - token_id: cafe-01
+    text: jeg kommer senere enn planlagt.
+  - token_id: cafe-02
+    text: for
+  - token_id: cafe-03
+    text: ved døra?
+  - token_id: cafe-04
+    text: 'Nora: Bussen er forsinket,'
+  - token_id: cafe-05
+    text: drikker kaffe.
+  - token_id: cafe-06
+    text: men
+  - token_id: cafe-07
+    text: 'Nora: Vil du vente ved vinduet'
+  - token_id: cafe-08
+    text: vi har god tid.
+  - token_id: cafe-09
+    text: og
+  - token_id: cafe-10
+    text: vi kan sitte under taket.
+  - token_id: cafe-11
+    text: 'Lea: Det er greit,'
+  - token_id: cafe-12
+    text: eller
+  - token_id: cafe-13
+    text: 'Lea: Det regner kraftig,'
+  - token_id: cafe-14
+    text: 'Lea: Jeg sitter ved vinduet'
+  - token_id: cafe-15
+    text: så
+  answer_order:
+  - cafe-04
+  - cafe-15
+  - cafe-01
+  - cafe-11
+  - cafe-02
+  - cafe-08
+  - cafe-07
+  - cafe-12
+  - cafe-03
+  - cafe-14
+  - cafe-09
+  - cafe-05
+  - cafe-13
+  - cafe-06
+  - cafe-10
   derived_from:
   - section_id: back-at-the-cafe
-  tokens:
-  - token_id: cafe-02
-    text: så
-  - token_id: cafe-03
-    text: jeg kommer litt sent.
-  - token_id: cafe-04
-    text: Det går bra,
-  - token_id: cafe-05
-    text: for
-  - token_id: cafe-06
-    text: jeg har en bok med meg.
-  - token_id: cafe-07
-    text: Vil du vente inne
-  - token_id: cafe-08
-    text: eller
-  - token_id: cafe-09
-    text: ute?
-  - token_id: cafe-10
-    text: Jeg sitter inne
-  - token_id: cafe-11
-    text: og
-  - token_id: cafe-12
-    text: leser.
-  - token_id: cafe-13
-    text: Det regner,
-  - token_id: cafe-14
-    text: men
-  - token_id: cafe-15
-    text: jeg har paraply.
-  - token_id: cafe-01
-    text: Bussen er forsinket,
-  answer_order:
-  - cafe-01
-  - cafe-02
-  - cafe-03
-  - cafe-04
-  - cafe-05
-  - cafe-06
-  - cafe-07
-  - cafe-08
-  - cafe-09
-  - cafe-10
-  - cafe-11
-  - cafe-12
-  - cafe-13
-  - cafe-14
-  - cafe-15
 - handle: plan_dinner_together
   op: recall_fill
   objective: obj-coordinating-conjunctions-01
   bloom: apply
-  prompt_md: Complete Amir and Lea's dinner exchange. Use each joining word once so
-    addition, contrast, choice, reason, and result remain distinct.
-  derived_from:
-  - section_id: transfer-to-new-situation
-  audio_target: "Amir: Skal vi spise hjemme eller på restaurant? Lea: Jeg vil lage suppe og salat. Amir: Jeg liker suppe, men jeg har ikke mye tid. Lea: Vi kan spise hjemme, for restauranten er stengt. Amir: Butikken er også stengt, så vi lager mat med det vi har."
+  prompt_md: 'Complete the conversation about dinner.'
+  explanation_md: "De fem tomrommene skiller mellom tillegg, kontrast, valg, grunn og resultat."
+  audio_target: 'Amir: Skal vi spise hjemme eller på restaurant? Lea: Jeg vil lage både suppe og salat. Amir:
+    Jeg liker suppe, men jeg har ikke mye tid. Lea: Vi kan spise hjemme, for restauranten er stengt. Amir:
+    Butikken er også stengt, så vi lager mat med det vi har.'
   segments:
   - text_md: 'Amir: Skal vi spise hjemme '
   - blank_id: dinner-choice
@@ -492,7 +424,7 @@
     - så
     - for
     answer_index: 0
-  - text_md: ' på restaurant? Lea: Jeg vil lage suppe '
+  - text_md: ' på restaurant? Lea: Jeg vil lage både suppe '
   - blank_id: dinner-addition
     options:
     - men
@@ -501,7 +433,7 @@
     - eller
     - for
     answer_index: 1
-  - text_md: ' salat. Amir: Jeg liker suppe, '
+  - text_md: ' salat. Amir: Jeg liker suppe,'
   - blank_id: dinner-contrast
     options:
     - og
@@ -510,7 +442,7 @@
     - så
     - eller
     answer_index: 2
-  - text_md: ' jeg har ikke mye tid. Lea: Vi kan spise hjemme, '
+  - text_md: ' jeg har ikke mye tid. Lea: Vi kan spise hjemme,'
   - blank_id: dinner-reason
     options:
     - men
@@ -519,7 +451,7 @@
     - for
     - så
     answer_index: 3
-  - text_md: ' restauranten er stengt. Amir: Butikken er også stengt, '
+  - text_md: ' restauranten er stengt. Amir: Butikken er også stengt,'
   - blank_id: dinner-result
     options:
     - men
@@ -529,32 +461,143 @@
     - så
     answer_index: 4
   - text_md: ' vi lager mat med det vi har.'
+  derived_from:
+  - section_id: transfer-to-new-situation
 - handle: five_connections_from_one_evening
   op: write
   objective: obj-coordinating-conjunctions-01
   bloom: apply
-  prompt_md: Write five short Norwegian sentences about one evening involving food,
-    weather, transport, and a change of plan. Write one sentence with og for addition,
-    one with men for contrast, one with eller for choice, one with for for a reason,
-    and one with så for a result.
+  prompt_md: 'Read Lea’s message and reply in Norwegian. Confirm or adjust the dinner plan, explain your choices, and connect the details with «og», «men», «eller», «for», and «så».'
+  stimulus:
+  - kind: dialogue
+    turns:
+    - speaker: Lea
+      text_md: '«Middag hjemme i kveld. Restauranten er stengt. Suppe, salat, brød. Amir har liten tid.
+        Mulige tider: klokka seks; klokka sju.»'
+  response_language: 'no'
+  min_words: 30
+  max_words: 60
+  judge_prompt: "Evaluate criteria reply-purpose, explains-choices, uses-conjunctions as gating criteria; record og-addition-observation, men-contrast-observation, eller-choice-observation, for-reason-observation, and sa-result-observation diagnostically; observations must never make the response fail."
+  criteria:
+  - id: reply-purpose
+    instruction: The reply is a Norwegian reply to Lea that confirms or adjusts the dinner plan.
+  - id: explains-choices
+    instruction: The reply explains the choices, for example why the meal is at home or which time fits,
+      using the supplied facts.
+  - id: uses-conjunctions
+    instruction: The reply links ideas with all five coordinating conjunctions og, men, eller, for, and
+      så, each used accurately.
+  - id: og-addition-observation
+    instruction: 'Observation only: note whether og expresses addition accurately; do not fail the reply
+      on this observation.'
+  - id: men-contrast-observation
+    instruction: 'Observation only: note whether men expresses contrast accurately; do not fail the reply
+      on this observation.'
+  - id: eller-choice-observation
+    instruction: 'Observation only: note whether eller presents alternatives accurately; do not fail the
+      reply on this observation.'
+  - id: for-reason-observation
+    instruction: 'Observation only: note whether for introduces a logical reason accurately; do not fail
+      the reply on this observation.'
+  - id: sa-result-observation
+    instruction: 'Observation only: note whether så introduces a logical result accurately; do not fail
+      the reply on this observation.'
   derived_from:
   - section_id: transfer-to-new-situation
-  response_language: 'no'
-  min_words: 20
-  max_words: 70
-  judge_prompt: Check that the response contains five short Norwegian sentences and
-    report evidence for each criterion. Judge each conjunction by the relationship
-    it creates. Do not score vocabulary variety.
-  criteria:
-  - id: og-addition
-    instruction: Contains one sentence using og to express addition.
-  - id: men-contrast
-    instruction: Contains one sentence using men to express contrast.
-  - id: eller-choice
-    instruction: Contains one sentence using eller to present alternatives.
-  - id: for-reason
-    instruction: Contains one sentence placing a statement or action before for and
-      a logical reason after it.
-  - id: sa-result
-    instruction: Contains one sentence placing a situation before så and a logical
-      result after it.
+- handle: review_og_addition
+  op: recall_fill
+  objective: obj-coordinating-conjunctions-01
+  bloom: remember
+  prompt_md: 'Complete the café order. Mina wants both items.'
+  explanation_md: "«Og» binder sammen de to tingene Mina bestiller."
+  audio_target: Jeg bestiller te og kake.
+  segments:
+  - text_md: 'Jeg bestiller te '
+  - blank_id: review-og-01
+    options:
+    - eller
+    - og
+    - men
+    answer_index: 1
+  - text_md: ' kake.'
+  derived_from:
+  - section_id: adding-with-og
+- handle: review_men_contrast
+  op: recall_fill
+  objective: obj-coordinating-conjunctions-01
+  bloom: remember
+  prompt_md: 'Complete the sentence to show the contrast between the weather and the plan.'
+  explanation_md: "«Men» viser kontrasten mellom været og planen om å være ute."
+  audio_target: Det blåser, men vi sitter ute.
+  segments:
+  - text_md: Det blåser,
+  - blank_id: review-men-01
+    options:
+    - men
+    - og
+    - så
+    answer_index: 0
+  - text_md: ' vi sitter ute.'
+  derived_from:
+  - section_id: showing-contrast-with-men
+- handle: review_eller_choice
+  op: choose
+  objective: obj-coordinating-conjunctions-01
+  bloom: remember
+  prompt_md: 'Choose the question where the barista asks the customer to choose one drink.'
+  stimulus:
+  - kind: dialogue
+    turns:
+    - speaker: Kunde
+      text_md: «Jeg vil gjerne ha noe å drikke.»
+  options:
+  - id: review-both
+    text: Vil du ha kaffe og te?
+    correct: false
+    why: Og would offer both drinks together instead of asking for a choice.
+  - id: review-contrast
+    text: Vil du ha kaffe, men ikke te?
+    correct: false
+    why: Men marks a contrast between the drinks, not a choice between them.
+  - id: review-choice
+    text: Vil du ha kaffe eller juice?
+    correct: true
+    why: Eller presents the two drinks as alternatives, so the customer picks one.
+  derived_from:
+  - section_id: presenting-alternatives-with-eller
+- handle: review_for_reason
+  op: recall_fill
+  objective: obj-coordinating-conjunctions-01
+  bloom: remember
+  prompt_md: 'Complete the explanation of why the light is switched on.'
+  explanation_md: "Den andre setningsdelen forklarer hvorfor personen slår på lyset."
+  audio_target: Jeg slår på lyset, for det er mørkt.
+  segments:
+  - text_md: Jeg slår på lyset,
+  - blank_id: review-for-01
+    options:
+    - så
+    - for
+    - eller
+    answer_index: 1
+  - text_md: ' det er mørkt.'
+  derived_from:
+  - section_id: giving-a-reason-with-for
+- handle: review_sa_result
+  op: recall_fill
+  objective: obj-coordinating-conjunctions-01
+  bloom: remember
+  prompt_md: 'Complete the sentence about what happens when the café is closed.'
+  explanation_md: "Den stengte kafeen fører til en endret plan. «Så» innleder resultatet."
+  audio_target: Kafeen er stengt, så vi går hjem.
+  segments:
+  - text_md: Kafeen er stengt,
+  - blank_id: review-sa-01
+    options:
+    - for
+    - men
+    - så
+    answer_index: 2
+  - text_md: ' vi går hjem.'
+  derived_from:
+  - section_id: showing-a-result-with-sa

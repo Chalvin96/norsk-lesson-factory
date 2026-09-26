@@ -420,3 +420,11 @@ Your response should make the choice of **er** or **blir** in those patterns und
 Without looking back, complete three Norwegian descriptions: one of a current adjective state, one of a change into a new adjective state, and one showing such a change followed by its resulting state. Choose **være** for the existing adjective state and **bli** for the transition into it.
 
 {{exercise: retrieval_explain_contrast}}
+
+## Repetisjon {#repetisjon role=recap objectives=obj-vaere-or-bli-for-state-and-change-01}
+
+{{exercise: review_choose_viewpoint_mixed}}
+
+{{exercise: review_temporary_state_vs_transition}}
+
+{{exercise: review_change_then_state}}

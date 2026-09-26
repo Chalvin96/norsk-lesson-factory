@@ -49,7 +49,7 @@ success_criteria:
 exclusions:
 - open speaking assessment
 - learner-specific scoring
-approved_source_hash: fde0a3bbbf2104fc8122537d55bfdecab693ea4f926aa9cf28d94ed2bb5b4cf3
+approved_source_hash: b322002585f52b9128d3627ee258cef5886745b64cea622851c170e6dc6dcba0
 ---
 
 # Plan — Spørre om, forklare og bekrefte veien — ask for, give, and confirm directions

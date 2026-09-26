@@ -41,7 +41,7 @@ success_criteria:
 exclusions:
 - open speaking assessment
 - learner-specific scoring
-approved_source_hash: d9f1f34e90ce582bc146bc6f2450ef27139cbdb1140c893077db60a432702847
+approved_source_hash: 00da7c0fe44b3a2baf39a658bee77bbf54dd8318913daca11335602df232d576
 ---
 
 # Plan — Give Simple Instructions

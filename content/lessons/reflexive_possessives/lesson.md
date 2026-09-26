@@ -413,3 +413,15 @@ Again, ask the same two questions:
 ## Review: Two question review {#sec-final-retrieval-review role=recap objectives=obj-reflexive-possessives-01}
 
 {{exercise: two_question_review}}
+
+## Repetisjon {#repetisjon role=recap objectives=obj-reflexive-possessives-01}
+
+{{exercise: review_ownership_relation}}
+
+{{exercise: review_reflexive_or_ordinary}}
+
+{{exercise: review_possessed_noun_agreement}}
+
+{{exercise: review_complete_own_phrase}}
+
+{{exercise: review_transfer_response}}

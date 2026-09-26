@@ -2,51 +2,38 @@
   op: choose
   objective: obj-future-expressions-01
   bloom: understand
-  prompt_md: 'Read this Maja and Jonas weekend-plan exchange: Maja: Jeg skal kjøpe
-    billetter i kveld. Jonas: Toget går klokka ni i morgen. Maja: Jeg tror Jonas vil
-    like Lillehammer. Jonas: Se på de mørke skyene! Det kommer til å regne. Choose
-    the single option that assigns the correct role to all four future references.'
+  prompt_md: "What does each numbered sentence express?"
+  stem_md: "Sentences: 1. Toget går klokka ni i morgen. 2. Jeg skal kjøpe billetter i kveld. 3. Se på de mørke skyene! Det kommer til å regne. 4. Jeg tror Jonas vil like Lillehammer."
+  options:
+  - id: wrong-vil
+    text: 1 = timetable; 2 = commitment; 3 = expected result based on signs; 4 = desire
+    correct: false
+    why: Jeg tror frames the fourth line as an assessment about Jonas's future reaction, not as Jonas's
+      desire.
+  - id: wrong-plan
+    text: 1 = commitment; 2 = timetable; 3 = expected result based on signs; 4 = assessment
+    correct: false
+    why: The ticket purchase is the decision, while the fixed departure time belongs to a timetable.
+  - id: wrong-predictions
+    text: 1 = timetable; 2 = commitment; 3 = assessment; 4 = expected result based on signs
+    correct: false
+    why: The opinion frame marks the assessment, while the dark clouds provide present evidence.
+  - id: correct
+    text: 1 = timetable; 2 = commitment; 3 = expected result based on signs; 4 = assessment
+    correct: true
+    why: The fixed departure is a timetable, the decision is a commitment, the clouds support a sign-based
+      expectation, and the opinion frame makes a prediction.
   derived_from:
   - section_id: first-checkpoint-speaker-perspective
-  stem_md: Choose the complete role mapping for the exchange.
-  options:
-  - id: correct
-    text: skal = personal commitment; går = timetable or settled arrangement; vil
-      = prediction presented as an opinion; kommer til å = expected result supported
-      by available information.
-    correct: true
-    why: The four forms frame future events through four different perspectives.
-  - id: wrong-1
-    text: skal = personal commitment; går = timetable or settled arrangement; vil
-      = desire or willingness; kommer til å = expected result supported by available
-      information.
-    correct: false
-    why: The context Jeg tror presents vil as a prediction, not desire or willingness.
-  - id: wrong-2
-    text: skal = timetable or settled arrangement; går = personal commitment; vil
-      = prediction presented as an opinion; kommer til å = expected result supported
-      by available information.
-    correct: false
-    why: The personal commitment uses skal, while the timetable uses present tense
-      går.
-  - id: wrong-3
-    text: skal = personal commitment; går = timetable or settled arrangement; vil
-      = expected result supported by available information; kommer til å = prediction
-      presented as an opinion.
-    correct: false
-    why: The opinion cue Jeg tror supports vil, while the visible clouds support kommer
-      til å.
 - handle: skal_plan_formation
   op: recall_fill
   objective: obj-future-expressions-01
   bloom: apply
-  prompt_md: Complete Maja and Jonas’s controlled planning exchange. Use skal with
-    the supplied infinitive, never å after skal, and keep skal in its normal question
-    position.
-  explanation_md: "Use «skal» for a commitment, present tense for a fixed timetable, «vil» for an assessment, and «kommer til å» for an expectation supported by present evidence."
+  prompt_md: Complete the exchange with the modal verb for an agreed plan.
+  explanation_md: "Bruk «skal» om en avtalt handling. Etter «skal» står infinitiv uten «å»."
   derived_from:
   - section_id: likely-misconception-skal
-  audio_target: "Maja: Jeg skal kjøpe billetter i kveld. Jonas: Skal vi pakke maten? Maja: Jeg skal ikke kontakte søsteren din i kveld."
+  audio_target: 'Maja: Jeg skal kjøpe billettene i kveld. Jonas: Skal vi pakke maten?'
   segments:
   - text_md: 'Maja: Jeg '
   - blank_id: plan-modal-1
@@ -54,147 +41,98 @@
     - skal
     - vil
     answer_index: 0
-  - text_md: ' kjøpe billetter i kveld. Jonas: '
+  - text_md: ' kjøpe billettene i kveld. Jonas:'
   - blank_id: plan-modal-2
     options:
-    - Skal
     - Vil
-    answer_index: 0
+    - Skal
+    answer_index: 1
   - text_md: ' vi '
   - blank_id: plan-infinitive-1
     options:
     - pakke
     - å pakke
     answer_index: 0
-  - text_md: ' maten? Maja: Jeg '
-  - blank_id: plan-modal-3
-    options:
-    - skal
-    - vil
-    answer_index: 0
-  - text_md: ' ikke '
-  - blank_id: plan-infinitive-2
-    options:
-    - kontakte
-    - å kontakte
-    answer_index: 0
-  - text_md: ' søsteren din i kveld.'
+  - text_md: ' maten?'
 - handle: plan_or_arrangement_choice
-  op: build
+  op: recall_fill
   objective: obj-future-expressions-01
   bloom: apply
-  prompt_md: The itinerary gives a settled train departure from Oslo at nine tomorrow.
-    Build the complete Norwegian sentence. Treat it as a timetable or arrangement,
-    not a personal commitment.
+  prompt_md: "Choose the verb phrase that fits the timetable: «Toget ___ fra Oslo klokka ni i morgen.»"
+  stimulus:
+  - kind: dialogue
+    turns:
+    - speaker: Context
+      text_md: 'RUTEPLAN Avreise: Oslo Tid: kl. 09.00 i morgen'
   derived_from:
   - section_id: common-mistake-present-context
-  tokens:
-  - token_id: plan-01
-    text: Toget
-  - token_id: plan-02
-    text: går
-  - token_id: plan-03
-    text: fra
-  - token_id: plan-04
-    text: Oslo
-  - token_id: plan-05
-    text: klokka
-  - token_id: plan-06
-    text: ni
-  - token_id: plan-07
-    text: i
-  - token_id: plan-08
-    text: morgen.
-  answer_order:
-  - plan-01
-  - plan-02
-  - plan-03
-  - plan-04
-  - plan-05
-  - plan-06
-  - plan-07
-  - plan-08
+  segments:
+  - text_md: "Toget "
+  - blank_id: departure-form
+    options:
+    - går
+    - skal gå
+    - kommer til å gå
+    answer_index: 0
+  - text_md: " fra Oslo klokka ni i morgen."
+  audio_target: Toget går fra Oslo klokka ni i morgen.
+
 - handle: vil_prediction_interpretation
   op: choose
   objective: obj-future-expressions-01
   bloom: analyze
-  prompt_md: 'Read these statements about the journey, wishes, and plans: - Jeg tror
-    Maja vil like Lillehammer. - Jeg vil hjelpe deg. - Decided plan: I will pick you
-    up at six. Choose the complete interpretation and reformulation that preserves
-    the intended meanings.'
+  prompt_md: "Choose the interpretation that fits each numbered sentence."
+  stem_md: 'Sentences: 1. Jeg vil hjelpe deg, det lover jeg. 2. Jeg tror Maja vil like Lillehammer. 3. Avtale: Jeg henter deg klokka seks.'
+  options:
+  - id: wrong-assessment
+    text: 1 = assessment; 2 = promise; 3 = agreed pickup plan.
+    correct: false
+    why: Den første linjen inneholder et løfte, mens Jeg tror gjør den andre til en vurdering av Majas
+      framtidige reaksjon.
+  - id: wrong-willingness
+    text: 1 = promise; 2 = willingness; 3 = agreed pickup plan.
+    correct: false
+    why: Jeg tror gjør den andre linjen til en vurdering, ikke et uttrykk for villighet.
+  - id: correct
+    text: 1 = promise; 2 = assessment; 3 = agreed pickup plan.
+    correct: true
+    why: Tillegget det lover jeg gjør den første linjen til et løfte, Jeg tror markerer en vurdering,
+      og Avtale viser at henting klokka seks er avtalt.
+  - id: wrong-plan
+    text: 1 = promise; 2 = assessment; 3 = willingness.
+    correct: false
+    why: Avtale viser at henting klokka seks er en avtalt plan, ikke bare villighet.
   derived_from:
   - section_id: two-meanings-of-vil
-  stem_md: Choose the correct interpretation of vil and the decided-plan reformulation.
-  options:
-  - id: wrong-1
-    text: Jeg tror Maja vil like Lillehammer expresses desire; Jeg vil hjelpe deg
-      expresses a prediction; for the decided plan, use Jeg vil hente deg klokka seks.
-    correct: false
-    why: The contexts are reversed, and vil is less clear than skal for the decided
-      plan.
-  - id: correct
-    text: Jeg tror Maja vil like Lillehammer expresses a prediction; Jeg vil hjelpe
-      deg expresses desire or willingness; for the decided plan, use Jeg skal hente
-      deg klokka seks.
-    correct: true
-    why: Context makes vil predictive in the first sentence, desire or willingness
-      in the second, and skal clearer for the decided plan.
-  - id: wrong-2
-    text: Jeg tror Maja vil like Lillehammer expresses a prediction; Jeg vil hjelpe
-      deg expresses desire or willingness; for the decided plan, use Jeg vil hente
-      deg klokka seks.
-    correct: false
-    why: The first two interpretations fit, but a decided plan is more clearly expressed
-      with skal.
-  - id: wrong-3
-    text: Jeg tror Maja vil like Lillehammer expresses a prediction; Jeg vil hjelpe
-      deg expresses a decided plan; for the decided plan, use Jeg skal hente deg klokka
-      seks.
-    correct: false
-    why: Jeg vil hjelpe deg expresses desire or willingness in this context, not a
-      stated decided plan.
 - handle: prediction_basis_choice
   op: recall_fill
   objective: obj-future-expressions-01
   bloom: apply
-  prompt_md: Complete each Norwegian prediction. Use vil for an opinion or assessment,
-    and kommer til å when visible circumstances support the expected result.
+  prompt_md: "Complete the predictions."
+  explanation_md: "«Jeg tror» passer med «vil». Synlige tegn peker mot «kommer til å»."
   derived_from:
   - section_id: vil-or-kommer-til-a
-  audio_target: "Jeg tror gjestene vil komme i kveld. Se på de mørke skyene! Det kommer til å regne. Ekspertene tror prisene vil stige. Se på den lange køen! Toget kommer til å bli fullt."
+  audio_target: 'Emil: Jeg tror gjestene vil komme før middagen. Sara: Se på de mørke skyene! Det kommer
+    til å regne i kveld.'
   segments:
-  - text_md: 'Jeg tror gjestene '
+  - text_md: 'Emil: Jeg tror gjestene '
   - blank_id: prediction-opinion-1
     options:
     - vil
-    - kommer til å
+    - skal
     answer_index: 0
-  - text_md: ' komme i kveld. Se på de mørke skyene! Det '
+  - text_md: ' komme før middagen. Sara: Se på de mørke skyene! Det '
   - blank_id: prediction-sign-1
     options:
-    - vil
     - kommer til å
-    answer_index: 1
-  - text_md: ' regne. Ekspertene tror prisene '
-  - blank_id: prediction-opinion-2
-    options:
-    - vil
-    - kommer til å
+    - skal
     answer_index: 0
-  - text_md: ' stige. Se på den lange køen! Toget '
-  - blank_id: prediction-sign-2
-    options:
-    - vil
-    - kommer til å
-    answer_index: 1
-  - text_md: ' bli fullt.'
+  - text_md: ' regne i kveld.'
 - handle: future_form_repair
   op: find_fix
   objective: obj-future-expressions-01
   bloom: analyze
-  prompt_md: Maja’s hurried note contains one local form error. Find the incorrect
-    token. The note also shows the other three target constructions in correct form;
-    score grammatical formation, not the finer prediction contrast.
+  prompt_md: "Find the word that does not fit."
   derived_from:
   - section_id: common-form-errors
   tokens:
@@ -211,248 +149,261 @@
   - token_id: repair-06
     text: billetter
   - token_id: repair-07
-    text: og
-  - token_id: repair-08
-    text: pakke
-  - token_id: repair-09
-    text: maten.
-  - token_id: repair-10
-    text: Toget
-  - token_id: repair-11
-    text: går
-  - token_id: repair-12
-    text: klokka
-  - token_id: repair-13
-    text: ni
-  - token_id: repair-14
     text: i
-  - token_id: repair-15
+  - token_id: repair-08
+    text: kveld.
+  - token_id: repair-09
+    text: Toget
+  - token_id: repair-10
+    text: går
+  - token_id: repair-11
+    text: klokka
+  - token_id: repair-12
+    text: ni
+  - token_id: repair-13
+    text: i
+  - token_id: repair-14
     text: morgen.
-  - token_id: repair-16
+  - token_id: repair-15
     text: Jeg
-  - token_id: repair-17
+  - token_id: repair-16
     text: tror
-  - token_id: repair-18
+  - token_id: repair-17
     text: toget
-  - token_id: repair-19
+  - token_id: repair-18
     text: vil
-  - token_id: repair-20
+  - token_id: repair-19
     text: være
-  - token_id: repair-21
+  - token_id: repair-20
     text: fullt.
-  - token_id: repair-22
+  - token_id: repair-21
     text: Det
-  - token_id: repair-23
+  - token_id: repair-22
     text: kommer
-  - token_id: repair-24
+  - token_id: repair-23
     text: til
-  - token_id: repair-25
+  - token_id: repair-24
     text: å
-  - token_id: repair-26
+  - token_id: repair-25
     text: regne.
   error_token_id: repair-04
-  feedback: Remove unnecessary å after skal. Norwegian uses skal plus the infinitive
-    without å.
+  feedback: 'Fjern «å». Etter «skal» står infinitiven direkte: «skal kjøpe».'
 - handle: trip_message_completion
-  op: build
+  op: write
   objective: obj-future-expressions-01
   bloom: apply
-  prompt_md: Build one coherent Norwegian update from the supplied tokens. It contains
-    a sister’s commitment, a timetable, an assessment, and an expected weather result.
-    Use each future expression according to its context.
+  prompt_md: "Message Maja about the library open house tomorrow: Jonas has promised to set out the chairs before the guests arrive. The library opens at 11. Maja thinks many families will come. Dark clouds are gathering, and rain is forecast. Write a message. Tell her about the plan, the opening time, Maja's expectation, and what the weather suggests. Use natural future forms and write your own sentences."
   derived_from:
   - section_id: back-to-maja-and-jonas
-  tokens:
-  - token_id: trip-01
-    text: Søsteren
-  - token_id: trip-02
-    text: min
-  - token_id: trip-03
-    text: skal
-  - token_id: trip-04
-    text: møte
-  - token_id: trip-05
-    text: oss
-  - token_id: trip-06
-    text: på
-  - token_id: trip-07
-    text: stasjonen
-  - token_id: trip-08
-    text: i
-  - token_id: trip-09
-    text: Lillehammer.
-  - token_id: trip-10
-    text: Toget
-  - token_id: trip-11
-    text: kommer
-  - token_id: trip-12
-    text: fram
-  - token_id: trip-13
-    text: klokka
-  - token_id: trip-14
-    text: 10.26.
-  - token_id: trip-15
-    text: Jeg
-  - token_id: trip-16
-    text: tror
-  - token_id: trip-17
-    text: hun
-  - token_id: trip-18
-    text: vil
-  - token_id: trip-19
-    text: vente
-  - token_id: trip-20
-    text: ved
-  - token_id: trip-21
-    text: hovedinngangen.
-  - token_id: trip-22
-    text: Det
-  - token_id: trip-23
-    text: kommer
-  - token_id: trip-24
-    text: til
-  - token_id: trip-25
-    text: å
-  - token_id: trip-26
-    text: bli
-  - token_id: trip-27
-    text: kaldt
-  - token_id: trip-28
-    text: om
-  - token_id: trip-29
-    text: kvelden.
-  answer_order:
-  - trip-01
-  - trip-02
-  - trip-03
-  - trip-04
-  - trip-05
-  - trip-06
-  - trip-07
-  - trip-08
-  - trip-09
-  - trip-10
-  - trip-11
-  - trip-12
-  - trip-13
-  - trip-14
-  - trip-15
-  - trip-16
-  - trip-17
-  - trip-18
-  - trip-19
-  - trip-20
-  - trip-21
-  - trip-22
-  - trip-23
-  - trip-24
-  - trip-25
-  - trip-26
-  - trip-27
-  - trip-28
-  - trip-29
+  response_language: 'no'
+  min_words: 35
+  max_words: 55
+  judge_prompt: >-
+    Check the response against the supplied facts and requested perspectives. Accept natural
+    Bokmål variants rather than requiring one exact future form for each fact: skal can express the promise,
+    present tense can report the fixed opening time, and both vil and kommer til å can express predictions
+    when the surrounding wording makes the intended perspective clear. Do not treat a natural alternative
+    as wrong solely because it uses a different future expression. Require the message to distinguish the
+    settled plan, timetable, opinion-based expectation, and evidence-based expectation.
+  criteria:
+  - id: message-purpose
+    instruction: Writes a connected, practical Norwegian update to Maja about the library open house.
+  - id: supplied-facts
+    instruction: Accurately includes Jonas's promise, the library's 11.00 opening, Maja's expectation of many families, and the rain outlook.
+  - id: future-perspectives
+    instruction: Makes clear which event is planned, scheduled, expected as Maja's view, and suggested by the current weather signs, using natural future wording for each.
+  - id: comprehensible-norwegian
+    instruction: Is comprehensible Norwegian despite minor errors.
 - handle: birthday_future_transfer
   op: write
   objective: obj-future-expressions-01
   bloom: apply
-  prompt_md: 'Emil and Sara are preparing a birthday dinner. Sara has promised
-    to collect the cake tonight. Their restaurant booking says the doors open at
-    19.00. Emil personally expects the guests to arrive before dinner. Dark storm
-    clouds are gathering outside, so rain is expected tonight. Write four short
-    connected Norwegian updates, one for each fact in order. Use all four taught
-    future forms once; the required forms, listed out of task order, are kommer til
-    å, vil, skal, and a present-tense timetable. Decide which form fits each fact
-    and write the complete sentences yourself.'
+  prompt_md: "To Nora: Give her a practical update before the birthday dinner. Sara has promised to pick up the cake tonight. The restaurant opens at 7. Emil thinks the guests will arrive before dinner. Dark storm clouds are gathering, and rain is expected tonight. Write a connected message. Use «skal» for the promise, the present tense for the opening time, «vil» for Emil's expectation, and «kommer til å» for what the weather suggests."
   derived_from:
   - section_id: cumulative-transfer-birthday-dinner
   response_language: 'no'
-  min_words: 20
-  max_words: 70
-  judge_prompt: Check four connected Norwegian updates against the birthday-dinner
-    facts. The personal promise needs skal plus a bare infinitive; the fixed opening
-    time needs present tense; Emil's personal prediction needs vil in a natural
-    opinion frame; the weather expectation supported by visible clouds needs
-    kommer til å plus an infinitive. Accept natural Bokmål lexical variants and
-    wording that preserve the four distinct meanings.
+  min_words: 35
+  max_words: 55
+  judge_prompt: Evaluate all listed criteria as gating. The message must be a connected update to Nora
+    that preserves all four supplied facts, expresses each fact with the required future form named in
+    the prompt. Accept natural Bokmål wording.
   criteria:
-  - id: personal-commitment
-    instruction: Expresses Sara's cake-collection promise with skal and a bare
-      infinitive.
-  - id: settled-arrangement
-    instruction: Gives the restaurant's fixed 19.00 opening in present tense.
-  - id: opinion-prediction
-    instruction: Presents Emil's expectation about guests with vil as his opinion,
-      not as a commitment by the guests.
-  - id: evidence-based-expectation
-    instruction: Connects visible storm clouds to expected rain tonight with
-      kommer til å plus an infinitive.
+  - id: message-purpose
+    instruction: The response is a connected practical message to Nora about the birthday dinner.
+  - id: supplied-facts
+    instruction: The message accurately communicates all four supplied facts.
+  - id: comprehensible-norwegian
+    instruction: The message is comprehensible Norwegian despite minor errors.
+  - id: commitment-form
+    instruction: Sara's promise is expressed with skal followed by a bare infinitive.
+  - id: arrangement-form
+    instruction: The restaurant opening is expressed in the present tense together with its future time.
+  - id: assessment-form
+    instruction: Emil's expectation is expressed with vil in an opinion frame.
+  - id: evidence-form
+    instruction: The weather result is expressed with kommer til å followed by an infinitive.
 - handle: future_expression_review
-  op: recall_fill
+  op: choose
   objective: obj-future-expressions-01
-  bloom: understand
-  prompt_md: Complete four Norwegian future statements. Then label the meaning
-    expressed by each form in English.
+  bloom: analyze
+  prompt_md: "Choose the point of view that fits each update."
+  explanation_md: >-
+    Den første oppdateringen er et løfte, den andre viser rutetiden, og den tredje innleder en
+    vurdering med «jeg tror». Den siste setningen viser til et forventet resultat basert på køen.
+    Både «vil» og «kommer til å» kan uttrykke framtidige spådommer; her skal du kjenne igjen hva
+    setningen framhever.
   derived_from:
   - section_id: final-retrieval
-  audio_target: "Jeg skal sende deg en melding i kveld. Toget går klokka 10.26. Jeg tror toget vil være fullt. Se på den lange køen! Toget kommer til å bli fullt."
+  stem_md: 'A: Jeg skal sende deg en melding i kveld. B: Toget går klokka 10.26 i morgen. C: Jeg tror toget vil være fullt. D: Se på den lange køen! Toget kommer til å bli fullt.'
+  options:
+  - id: wrong-assessment
+    text: A = timetable; B = commitment; C = assessment; D = expected result supported by visible signs.
+    correct: false
+    why: A is a commitment and B gives the timetable.
+  - id: wrong-final-plan
+    text: A = commitment; B = timetable; C = assessment; D = personal plan.
+    correct: false
+    why: The queue is evidence for a prediction in D, not a plan by the speaker.
+  - id: correct
+    text: A = commitment; B = timetable; C = assessment; D = expected result supported by visible signs.
+    correct: true
+    why: A is a commitment, B is a scheduled departure, C is an opinion-framed assessment, and the queue
+      supports the expected result in D.
+  - id: wrong-final-assessment
+    text: A = commitment; B = timetable; C = expected result supported by visible signs; D = assessment.
+    correct: false
+    why: Jeg tror frames C as an assessment, while the queue provides visible evidence for the expected
+      result in D.
+- handle: review_skal_commitment
+  op: recall_fill
+  objective: obj-future-expressions-01
+  bloom: apply
+  prompt_md: "Complete Maja's promise to call tomorrow."
+  explanation_md: Et løfte om å handle senere uttrykkes med «skal» og infinitiv uten «å».
+  derived_from:
+  - section_id: final-retrieval
+  audio_target: 'Jonas: Kan du gi meg beskjed i morgen? Maja: Ja, jeg skal ringe deg i morgen.'
   segments:
-  - text_md: 'Jeg '
-  - blank_id: review-form-1
+  - text_md: 'Jonas: Kan du gi meg beskjed i morgen? Maja: Ja, jeg '
+  - blank_id: review-skal-1
     options:
-    - skal sende
-    - vil sende
-    - kommer til å sende
+    - skal ringe
+    - kan ringe
+    - pleier å ringe
     answer_index: 0
-  - text_md: ' deg en melding i kveld. Meaning: '
-  - blank_id: review-label-1
-    options:
-    - personal commitment
-    - fixed arrangement
-    - assessment
-    - expected result based on available information
-    answer_index: 0
-  - text_md: ' Toget '
-  - blank_id: review-form-2
+  - text_md: ' deg i morgen.'
+- handle: review_present_arrangement
+  op: recall_fill
+  objective: obj-future-expressions-01
+  bloom: apply
+  prompt_md: "Complete the timetable with the departure time in the present tense."
+  explanation_md: >-
+    «Går» står i presens og passer i en rutetabell. «Skal gå» er også grammatisk, men uttrykker en
+    plan eller hensikt.
+  derived_from:
+  - section_id: final-retrieval
+  audio_target: Bussen går klokka 07.15 i morgen.
+  segments:
+  - text_md: 'Rutetabell: Bussen '
+  - blank_id: review-present-1
     options:
     - går
+    - skal gå
     - vil gå
-    - kommer til å gå
     answer_index: 0
-  - text_md: ' klokka 10.26. Meaning: '
-  - blank_id: review-label-2
-    options:
-    - personal commitment
-    - fixed arrangement
-    - assessment
-    - expected result based on available information
-    answer_index: 1
-  - text_md: ' Jeg tror toget '
-  - blank_id: review-form-3
+  - text_md: ' klokka 07.15 i morgen.'
+- handle: review_vil_assessment
+  op: recall_fill
+  objective: obj-future-expressions-01
+  bloom: apply
+  prompt_md: "Complete Emil's opinion about the film."
+  explanation_md: "Etter «jeg tror» passer «vil» om en framtidig vurdering."
+  derived_from:
+  - section_id: final-retrieval
+  audio_target: 'Emil: Jeg tror filmen vil være bra.'
+  segments:
+  - text_md: 'Emil: Jeg tror filmen '
+  - blank_id: review-vil-1
     options:
     - vil være
     - skal være
-    - kommer til å være
     answer_index: 0
-  - text_md: ' fullt. Meaning: '
-  - blank_id: review-label-3
+  - text_md: ' bra.'
+- handle: review_kommer_evidence
+  op: recall_fill
+  objective: obj-future-expressions-01
+  bloom: apply
+  prompt_md: "Complete Sara's prediction based on what she sees."
+  explanation_md: "Synlige tegn støtter «kommer til å» om et forventet resultat."
+  derived_from:
+  - section_id: final-retrieval
+  audio_target: 'Sara: Se på hvor fort han løper! Han kommer til å vinne.'
+  segments:
+  - text_md: 'Sara: Se på hvor fort han løper! Han '
+  - blank_id: review-kommer-1
     options:
-    - personal commitment
-    - fixed arrangement
-    - assessment
-    - expected result based on available information
-    answer_index: 2
-  - text_md: ' Se på den lange køen! Toget '
-  - blank_id: review-form-4
-    options:
-    - kommer til å bli
-    - vil bli
-    - skal bli
+    - kommer til å
+    - skal
     answer_index: 0
-  - text_md: ' fullt. Meaning: '
-  - blank_id: review-label-4
+  - text_md: ' vinne.'
+- handle: review_skal_bare_infinitive
+  op: choose
+  objective: obj-future-expressions-01
+  bloom: apply
+  prompt_md: Choose the reply where Maja promises to do it.
+  stem_md: 'Jonas: Kan du kjøpe billettene i kveld? Maja: Ja, …'
+  options:
+  - id: wrong-want
+    text: jeg må kjøpe dem.
+    correct: false
+    why: Må uttrykker nødvendighet, ikke et løfte om at hun gjør det.
+  - id: wrong-present
+    text: jeg har kjøpt dem.
+    correct: false
+    why: Perfektum forteller at handlingen allerede er fullført, ikke at hun lover å gjøre den senere.
+  - id: correct
+    text: jeg skal kjøpe dem.
+    correct: true
+    why: Skal presenterer kjøpet som et løfte og står direkte foran infinitiven.
+  derived_from:
+  - section_id: common-form-errors
+- handle: review_vil_bare_infinitive
+  op: choose
+  objective: obj-future-expressions-01
+  bloom: apply
+  prompt_md: "Choose the sentence that expresses Jonas's assessment of the travel time."
+  stem_md: The trip is 180 kilometres. Jonas is estimating how long it will take.
+  options:
+  - id: wrong-desire
+    text: Jeg vil at turen skal ta omtrent tre timer.
+    correct: false
+    why: This expresses a wish about the trip's duration, not an estimate of how long it will take.
+  - id: wrong-plan
+    text: Jeg har bestemt at turen skal ta omtrent tre timer.
+    correct: false
+    why: This states a decision, while the task asks for Jonas's assessment of the travel time.
+  - id: correct
+    text: Jeg tror turen vil ta omtrent tre timer.
+    correct: true
+    why: Jeg tror frames vil as an estimate of the trip's duration, and vil is followed directly by the
+      infinitive ta.
+  derived_from:
+  - section_id: common-form-errors
+- handle: review_kommer_til_a_form
+  op: recall_fill
+  objective: obj-future-expressions-01
+  bloom: apply
+  prompt_md: Choose the correct way to complete the weather forecast.
+  explanation_md: Uttrykket kommer til å står samlet foran infinitiven.
+  derived_from:
+  - section_id: common-form-errors
+  audio_target: Det kommer til å regne i kveld.
+  segments:
+  - text_md: 'Værvarsel:'
+  - blank_id: review-kommer-form-1
     options:
-    - personal commitment
-    - fixed arrangement
-    - assessment
-    - expected result based on available information
-    answer_index: 3
+    - Det kommer til å
+    - Det blir
+    - Det ventes
+    answer_index: 0
+  - text_md: ' regne i kveld.'

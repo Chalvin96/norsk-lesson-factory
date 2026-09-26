@@ -433,3 +433,13 @@ In connected language, consistently choose forms of **legge** for placement acti
 ## Quick retrieval review {#quick-retrieval-review role=recap objectives=obj-legge-vs-ligge-01}
 
 Without looking back, explain the difference between **legge** and **ligge** in the patterns taught here in one sentence. Then choose a new object that can naturally follow the same pattern and produce one Norwegian action-location pair: first say where someone puts it, and then say where it is.
+
+## Repetisjon {#repetisjon role=recap objectives=obj-legge-vs-ligge-01}
+
+{{exercise: review_complete_cabin_preparations}}
+
+{{exercise: review_past_placement_or_location}}
+
+{{exercise: review_completed_placement_or_location}}
+
+{{exercise: review_command_and_location_question}}

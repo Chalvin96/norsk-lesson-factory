@@ -42,7 +42,7 @@ success_criteria:
 exclusions:
 - open speaking assessment
 - learner-specific scoring
-approved_source_hash: 69981d476b4bf3403a67b4b886624b34f3ea4d29fc8f8cd5c95d5bd48da31ba1
+approved_source_hash: 05de35aedbe9598ef8cb0d3aad62a4ccd59756b2fbad26efd27552eb36434242
 ---
 
 # Plan — Saying a, an, and no article

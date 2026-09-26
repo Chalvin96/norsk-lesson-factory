@@ -50,7 +50,7 @@ success_criteria:
 exclusions:
 - open speaking assessment
 - learner-specific scoring
-approved_source_hash: 293d20060608718d684dd3ad70f0cdfb513ad90ba90e9a6f15d45a7129d0e27b
+approved_source_hash: dfc2424fa78bfaec6a8af9b52459c4d66df199f335cbe18f7c3970f61b8e952b
 ---
 
 # Plan — Putting Words in Order Inside Norwegian Noun Phrases

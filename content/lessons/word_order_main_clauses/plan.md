@@ -52,7 +52,7 @@ success_criteria:
 exclusions:
 - open speaking assessment
 - learner-specific scoring
-approved_source_hash: 0150ee10e851b11a91de27431b24197488db2c51f7ae7159606698295a030d01
+approved_source_hash: f39b04c98cd1ec87afc79e4073c76232304035456ffcb18adeb9091776cab3e4
 ---
 
 # Plan — Word Order in Main Clauses

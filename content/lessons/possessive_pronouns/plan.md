@@ -43,7 +43,7 @@ success_criteria:
 exclusions:
 - open speaking assessment
 - learner-specific scoring
-approved_source_hash: 153a077c8f132b53d691b3411128ebb624a59a02bae51e5b2f30b58127fb708a
+approved_source_hash: 43c663bc32ebc10cd343ba5230efa43726e2687dbb9bf3ef9e96b173def284b7
 ---
 
 # Plan — Saying My, Your, and Our in Norwegian

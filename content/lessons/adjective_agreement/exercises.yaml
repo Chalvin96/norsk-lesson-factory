@@ -2,28 +2,27 @@
   op: recall_fill
   objective: obj-adjective-agreement-01
   bloom: apply
-  prompt_md: Complete Maja's labels with the supplied adjective in the form that matches
-    each article and noun.
-  explanation_md: "Use the base adjective after en or ei, and add -t after et: en fin stol, ei kald natt, et dyrt bord."
+  prompt_md: "Fill in the labels with the correct adjective form."
+  explanation_md: Etter en og ei står adjektivet i grunnform. Etter et får det vanligvis endelsen -t.
   derived_from:
   - section_id: indefinite-singular-forms
-  audio_target: "En fin stol; ei kald natt; et dyrt bord."
+  audio_target: En fin stol; ei kald natt; et dyrt bord.
   segments:
-  - text_md: 'fin: en '
+  - text_md: 'Majas rometiketter: en '
   - blank_id: masculine-fin
     options:
     - fin
     - fine
     - fint
     answer_index: 0
-  - text_md: ' stol; kald: ei '
+  - text_md: ' stol; ei '
   - blank_id: feminine-kald
     options:
     - kalde
     - kald
     - kaldt
     answer_index: 1
-  - text_md: ' natt; dyr: et '
+  - text_md: ' natt; et '
   - blank_id: neuter-dyr
     options:
     - dyr
@@ -35,21 +34,20 @@
   op: recall_fill
   objective: obj-adjective-agreement-01
   bloom: apply
-  prompt_md: Update Elias's inventory by changing each supplied phrase to the requested
-    number.
-  explanation_md: "Plural adjectives normally take -e, while an indefinite singular phrase returns to the gender-matching singular form: grønne stoler, ei grønn lampe."
+  prompt_md: "Rewrite the phrases for the requested number."
+  explanation_md: 'I flertall får vanlige adjektiver vanligvis endelsen -e. I ubestemt entall bøyes adjektivet etter substantivet: grønne stoler, ei grønn lampe.'
   derived_from:
   - section_id: plural-agreement
-  audio_target: "En grønn stol blir til grønne stoler. Grønne lamper blir til ei grønn lampe."
+  audio_target: En grønn stol blir til grønne stoler. Grønne lamper blir til ei grønn lampe.
   segments:
-  - text_md: 'Change «en grønn stol» to plural: '
+  - text_md: "Write “en grønn stol” in the plural: "
   - blank_id: plural-green-chairs
     options:
     - grønne stoler
-    - grønn stol
+    - grønn stoler
     - grønt bord
     answer_index: 0
-  - text_md: '. Change «grønne lamper» to singular with ei: '
+  - text_md: ' Skriv «grønne lamper» i entall med ei: '
   - blank_id: singular-green-lamp
     options:
     - et grønt skap
@@ -58,68 +56,48 @@
     answer_index: 1
   - text_md: .
 - handle: identify-the-known-object
-  op: build
+  op: recall_fill
   objective: obj-adjective-agreement-02
   bloom: apply
-  prompt_md: Maja changes «en fin stol», «et fint rom» and «fine stoler» into known
-    objects. Build one complete sentence saying that she points to the nice chair,
-    the nice room and the nice chairs.
-  explanation_md: "Before a definite noun, use den, det, or de plus the adjective in -e, while the noun also keeps its definite ending: den fine stolen."
+  prompt_md: "Complete the sentence about the specific items."
+  explanation_md: Foran et bestemt substantiv bruker vi den, det eller de og adjektivet i -e-form. Substantivet står også i bestemt form.
   derived_from:
   - section_id: definite-adjective-phrases
-  tokens:
-  - token_id: tok-2
-    text: peker
-  - token_id: tok-3
-    text: på
-  - token_id: tok-4
-    text: den
-  - token_id: tok-5
-    text: fine
-  - token_id: tok-6
-    text: stolen,
-  - token_id: tok-7
-    text: det
-  - token_id: tok-8
-    text: fine
-  - token_id: tok-9
-    text: rommet
-  - token_id: tok-10
-    text: og
-  - token_id: tok-11
-    text: de
-  - token_id: tok-12
-    text: fine
-  - token_id: tok-13
-    text: stolene.
-  - token_id: tok-1
-    text: Maja
-  answer_order:
-  - tok-1
-  - tok-2
-  - tok-3
-  - tok-4
-  - tok-5
-  - tok-6
-  - tok-7
-  - tok-8
-  - tok-9
-  - tok-10
-  - tok-11
-  - tok-12
-  - tok-13
+  audio_target: Maja peker på den fine stolen, det fine rommet og de fine stolene.
+  segments:
+  - text_md: 'Maja peker på den '
+  - blank_id: definite-chair
+    options:
+    - fin
+    - fine
+    - fint
+    answer_index: 1
+  - text_md: ' stolen, det '
+  - blank_id: definite-room
+    options:
+    - fint
+    - fin
+    - fine
+    answer_index: 2
+  - text_md: ' rommet og de '
+  - blank_id: definite-chairs
+    options:
+    - fine
+    - fin
+    - fint
+    answer_index: 0
+  - text_md: ' stolene.'
 - handle: description-position-check
   op: recall_fill
   objective: obj-adjective-agreement-01
   bloom: apply
-  prompt_md: Complete Elias's notes. Choose the adjective form according to whether
-    it is inside a definite noun phrase or follows «er».
-  explanation_md: "Inside a definite noun phrase the adjective takes -e; after er it agrees with the noun: det store bordet, but bordet er stort."
+  prompt_md: "Fill in the descriptions with the correct adjective forms."
+  explanation_md: 'I en bestemt substantivfrase står adjektivet i -e-form. Etter «er» bøyes det etter substantivet: det store bordet, men bordet er stort.'
   derived_from:
   - section_id: before-the-noun-and-after-er
-  audio_target: "Det store bordet står i stua. Bordet er stort. Den grønne stolen står her. Stolen er grønn."
+  audio_target: Det store bordet står i stua. Bordet er stort. Den grønne stolen står her. Stolen er grønn.
   segments:
-  - text_md: 'Det '
+  - text_md: 'Elias skriver: Det '
   - blank_id: before-neuter-noun
     options:
     - stor
@@ -152,29 +130,27 @@
   op: recall_fill
   objective: obj-adjective-agreement-01
   bloom: remember
-  prompt_md: Complete Maja's box labels with forms of «liten». For the feminine box,
-    select the option that lists both accepted labels; either «lita» or «liten» is
-    valid after «ei».
-  explanation_md: "Liten has the neuter form lite; after ei, both lita and liten are accepted in Bokmål."
+  prompt_md: "Fill in the labels with the correct form of the adjective liten."
+  explanation_md: «Liten» har intetkjønnsformen «lite». Etter «ei» godtas både «lita» og «liten» på bokmål.
   derived_from:
   - section_id: the-irregular-adjective-liten
-  audio_target: "En liten stol; ei lita lampe eller ei liten lampe; et lite bord."
+  audio_target: En liten stol; ei lita lampe eller ei liten lampe; et lite bord.
   segments:
-  - text_md: 'Box 1: en '
+  - text_md: 'Majas etiketter: 1 – en '
   - blank_id: masculine-liten
     options:
     - liten
     - lite
     - lita
     answer_index: 0
-  - text_md: ' stol. Box 2, both accepted labels: '
+  - text_md: ' stol. 2 – begge godkjente former: '
   - blank_id: feminine-liten-variants
     options:
     - ei lite lampe / ei lille lampe
     - ei lita lampe / ei liten lampe
     - ei små lampe / ei liten lampe
     answer_index: 1
-  - text_md: '. Box 3: et '
+  - text_md: '. 3 – et '
   - blank_id: neuter-liten
     options:
     - liten
@@ -186,20 +162,20 @@
   op: recall_fill
   objective: obj-adjective-agreement-01
   bloom: apply
-  prompt_md: Update Elias's inventory by changing each phrase to the requested number.
-  explanation_md: "The plural of liten is små, while an indefinite neuter singular uses lite: små stoler, et lite bord."
+  prompt_md: "Rewrite the phrases for the requested number."
+  explanation_md: 'Flertallsformen av «liten» er «små». I ubestemt intetkjønn entall bruker vi «lite»: små stoler, et lite bord.'
   derived_from:
   - section_id: plural-and-definite-forms-of-liten
-  audio_target: "En liten stol blir til små stoler. Små bord blir til et lite bord."
+  audio_target: En liten stol blir til små stoler. Små bord blir til et lite bord.
   segments:
-  - text_md: 'Change «en liten stol» to plural: '
+  - text_md: "Write “en liten stol” in the plural: "
   - blank_id: plural-small-chairs
     options:
     - små stoler
     - lille stoler
-    - liten stol
+    - liten stoler
     answer_index: 0
-  - text_md: '. Change «små bord» to indefinite singular with et: '
+  - text_md: ' Skriv «små bord» i ubestemt entall med et: '
   - blank_id: singular-small-table
     options:
     - det lille bordet
@@ -211,14 +187,13 @@
   op: recall_fill
   objective: obj-adjective-agreement-01
   bloom: apply
-  prompt_md: Complete Maja's references to known furniture. Use the definite singular
-    or definite plural form of «liten».
-  explanation_md: "Use lille after den or det in the singular, and små after de in the plural."
+  prompt_md: "Fill in the phrases with the correct form of liten."
+  explanation_md: Bruk «lille» etter «den» eller «det» i entall, og «små» etter «de» i flertall.
   derived_from:
   - section_id: plural-and-definite-forms-of-liten
-  audio_target: "den lille stolen; det lille bordet; de små lampene."
+  audio_target: Den lille stolen; det lille bordet; de små lampene.
   segments:
-  - text_md: 'den '
+  - text_md: 'Maja peker på de kjente møblene: den '
   - blank_id: definite-singular-chair
     options:
     - liten
@@ -244,14 +219,21 @@
   op: find_fix
   objective: obj-adjective-agreement-01
   bloom: analyze
-  prompt_md: Select the one token that is wrong/needs changing.
+  prompt_md: "Choose the word that needs to change."
+  stimulus:
+  - kind: dialogue
+    turns:
+    - speaker: Maja
+      text_md: «Bordet er stort. Jeg skriver det på lappen.»
+    - speaker: Elias
+      text_md: «Da retter jeg setningen.»
   derived_from:
   - section_id: returning-to-maja-and-elias
   tokens:
   - token_id: tok-1
     text: Det
   - token_id: tok-2
-    text: lille
+    text: store
   - token_id: tok-3
     text: bordet
   - token_id: tok-4
@@ -271,22 +253,20 @@
   - token_id: tok-11
     text: er
   - token_id: tok-12
-    text: store.
+    text: stor.
   error_token_id: tok-12
-  feedback: Replace «store» with «stort». After «er», the adjective describes one
-    neuter noun, so use «stort» even though «bordet» itself is definite.
+  feedback: Bytt ut «stor» med «stort». Adjektivet beskriver intetkjønnsordet «bordet».
 - handle: cafe-agreement-transfer
   op: recall_fill
   objective: obj-adjective-agreement-01
   bloom: apply
-  prompt_md: Complete Nora's café instructions with the correct adjective forms. Use
-    gender, number, definiteness and adjective position. For the feminine note, select
-    the option listing both accepted forms after «ei».
+  prompt_md: "Fill in Nora's café instructions with the correct adjective forms."
+  explanation_md: Velg form etter substantivets kjønn og tall, om frasen er bestemt, og om adjektivet står etter «er». Etter «ei» godtas både «lita» og «liten».
   derived_from:
   - section_id: transfer-preparing-a-small-cafe
-  audio_target: "Det fine rommet er klart. Bordet ved vinduet er stort. Vi trenger store stoler. Ta inn en liten stol. Kjøkkenet trenger et lite bord. Sett det lille bordet ved disken og de små lampene i vinduet. En feminin etikett kan være ei lita lampe eller ei liten lampe."
+  audio_target: Det fine rommet er klart. Bordet ved vinduet er stort. Vi trenger store stoler. Ta inn en liten stol. Kjøkkenet trenger et lite bord. Sett det lille bordet ved disken og de små lampene i vinduet.
   segments:
-  - text_md: 'Det '
+  - text_md: 'Noras første beskjed: Det '
   - blank_id: regular-definite-room
     options:
     - fin
@@ -310,10 +290,10 @@
   - text_md: ' stoler. Ta inn en '
   - blank_id: irregular-masculine-singular
     options:
-    - lille
     - lite
     - liten
-    answer_index: 2
+    - lille
+    answer_index: 1
   - text_md: ' stol. Kjøkkenet trenger et '
   - blank_id: irregular-neuter-singular
     options:
@@ -324,50 +304,43 @@
   - text_md: ' bord. Sett det '
   - blank_id: irregular-definite-singular
     options:
+    - små
     - lite
     - lille
-    - små
-    answer_index: 1
+    answer_index: 2
   - text_md: ' bordet ved disken og de '
   - blank_id: irregular-definite-plural
     options:
+    - små
     - lite
     - lille
-    - små
-    answer_index: 2
-  - text_md: ' lampene i vinduet. For a feminine label, both accepted versions are '
-  - blank_id: irregular-feminine-variants
-    options:
-    - ei lita lampe / ei liten lampe
-    - ei lite lampe / ei lille lampe
-    - ei små lampe / ei lita lampe
     answer_index: 0
-  - text_md: .
+  - text_md: ' lampene i vinduet.'
 - handle: five-form-review
   op: recall_fill
   objective: obj-adjective-agreement-01
   bloom: remember
-  prompt_md: Complete the quick review from memory. The feminine item asks for both
-    accepted alternatives. The table item also includes a regular neuter contrast.
+  prompt_md: "Fill in the phrases without looking at the examples."
+  explanation_md: Ulike former av adjektivet passer til substantivets kjønn, tall og bestemthet.
   derived_from:
   - section_id: final-retrieval
-  audio_target: "En liten stol; ei lita lampe eller ei liten lampe; et lite, nytt bord; det lille skapet; små stoler."
+  audio_target: En liten stol; ei lita lampe eller ei liten lampe; et lite, nytt bord; det lille skapet; små stoler.
   segments:
-  - text_md: 'one small chair: en '
+  - text_md: 'Møbelliste: en '
   - blank_id: review-masculine-liten
     options:
     - lite
-    - liten
     - lille
-    answer_index: 1
-  - text_md: ' stol; both accepted versions of one small lamp: '
+    - liten
+    answer_index: 2
+  - text_md: ' stol; '
   - blank_id: review-feminine-liten
     options:
     - ei lite lampe / ei lille lampe
     - ei små lampe / ei liten lampe
     - ei lita lampe / ei liten lampe
     answer_index: 2
-  - text_md: '; one small, new table: et '
+  - text_md: '; et '
   - blank_id: review-neuter-liten
     options:
     - lite
@@ -381,14 +354,14 @@
     - nytt
     - ny
     answer_index: 1
-  - text_md: ' bord; the known small cupboard: det '
+  - text_md: ' bord; det '
   - blank_id: review-definite-liten
     options:
     - lite
     - små
     - lille
     answer_index: 2
-  - text_md: ' skapet; several small chairs: '
+  - text_md: ' skapet; flere '
   - blank_id: review-plural-liten
     options:
     - små
@@ -396,3 +369,267 @@
     - lille
     answer_index: 0
   - text_md: ' stoler.'
+- handle: review_indefinite-room-labels
+  op: recall_fill
+  objective: obj-adjective-agreement-01
+  bloom: apply
+  prompt_md: "Fill in the phrases with the correct adjective form."
+  stimulus:
+  - kind: dialogue
+    turns:
+    - speaker: Maja
+      text_md: «Jeg skriver om tingene i stua.»
+    - speaker: Elias
+      text_md: «Ja, hvordan skriver du det?»
+  audio_target: En kald stol, ei dyr lampe og et fint rom.
+  segments:
+  - text_md: 'Maja svarer: en '
+  - blank_id: label-cold
+    options:
+    - kaldt
+    - kald
+    - kalde
+    answer_index: 1
+  - text_md: ' stol, ei '
+  - blank_id: label-expensive
+    options:
+    - dyrt
+    - dyre
+    - dyr
+    answer_index: 2
+  - text_md: ' lampe og et '
+  - blank_id: label-nice
+    options:
+    - fine
+    - fint
+    - fin
+    answer_index: 1
+  - text_md: ' rom.'
+  explanation_md: 'Etter «en» og «ei» står adjektivet i grunnform. Etter «et» får det endelsen -t: en kald stol, ei dyr lampe, et fint rom.'
+  derived_from:
+  - section_id: indefinite-singular-forms
+- handle: review_unpacking-one-or-more
+  op: recall_fill
+  objective: obj-adjective-agreement-01
+  bloom: apply
+  prompt_md: "Fill in the two phrases with the correct adjective form."
+  stimulus:
+  - kind: dialogue
+    turns:
+    - speaker: Maja
+      text_md: «Jeg har én stol og ei lampe. Begge har samme farge som gress.»
+    - speaker: Elias
+      text_md: «Jeg har flere stoler og ei lampe i den samme fargen. Hva skriver jeg?»
+  audio_target: Flere grønne stoler og ei grønn lampe.
+  segments:
+  - text_md: 'Elias svarer: flere '
+  - blank_id: plural-green
+    options:
+    - grønn
+    - grønne
+    - grønt
+    answer_index: 1
+  - text_md: ' stoler og ei '
+  - blank_id: singular-green
+    options:
+    - grønt
+    - grønne
+    - grønn
+    answer_index: 2
+  - text_md: ' lampe.'
+  explanation_md: 'Flertallsadjektiver får -e. Etter «ei» står adjektivet i grunnform: grønne stoler, ei grønn lampe.'
+  derived_from:
+  - section_id: plural-agreement
+- handle: review_description-position-check
+  op: recall_fill
+  objective: obj-adjective-agreement-01
+  bloom: analyze
+  prompt_md: "Fill in the note about the furniture with the correct adjective forms."
+  stimulus:
+  - kind: dialogue
+    turns:
+    - speaker: Nora
+      text_md: «Jeg skriver om møblene vi har i stua.»
+    - speaker: Elias
+      text_md: «Les det for meg.»
+  audio_target: Den nye stolen står her. Stolen er ny. Det nye bordet står i stua. Bordet er nytt.
+  segments:
+  - text_md: 'Den '
+  - blank_id: definite-masculine
+    options:
+    - ny
+    - nytt
+    - nye
+    answer_index: 2
+  - text_md: ' stolen står her. Stolen er '
+  - blank_id: after-er-masculine
+    options:
+    - ny
+    - nye
+    - nytt
+    answer_index: 0
+  - text_md: '. Det '
+  - blank_id: definite-neuter
+    options:
+    - ny
+    - nytt
+    - nye
+    answer_index: 2
+  - text_md: ' bordet står i stua. Bordet er '
+  - blank_id: after-er-neuter
+    options:
+    - nye
+    - nytt
+    - ny
+    answer_index: 1
+  - text_md: .
+  explanation_md: 'I en bestemt frase får adjektivet endelsen -e. Etter «er» bøyes det etter substantivet: den nye stolen, men stolen er ny.'
+  derived_from:
+  - section_id: before-the-noun-and-after-er
+- handle: review_small-object-genders
+  op: recall_fill
+  objective: obj-adjective-agreement-01
+  bloom: remember
+  prompt_md: "Fill in the three labels with the correct adjective form."
+  stimulus:
+  - kind: dialogue
+    turns:
+    - speaker: Maja
+      text_md: «Jeg skriver om tingene i stua.»
+    - speaker: Nora
+      text_md: «Ja, hvordan skriver du det?»
+  audio_target: En liten sofa, ei lita dør og et lite skap.
+  segments:
+  - text_md: 'Maja skriver: en '
+  - blank_id: masculine-liten
+    options:
+    - lita
+    - lite
+    - liten
+    answer_index: 2
+  - text_md: ' sofa, ei '
+  - blank_id: feminine-liten
+    options:
+    - lite
+    - lita
+    - lille
+    answer_index: 1
+  - text_md: ' dør og et '
+  - blank_id: neuter-liten
+    options:
+    - liten
+    - lite
+    - lita
+    answer_index: 1
+  - text_md: ' skap.'
+  explanation_md: Velg formen som passer til hvert substantiv. På bokmål godtas to former i hunkjønn entall, men bare én av dem er blant valgene her.
+  derived_from:
+  - section_id: the-irregular-adjective-liten
+- handle: review_little-or-small-across-number
+  op: recall_fill
+  objective: obj-adjective-agreement-01
+  bloom: apply
+  prompt_md: "Fill in the two phrases with the correct adjective form."
+  stimulus:
+  - kind: dialogue
+    turns:
+    - speaker: Maja
+      text_md: «Jeg har én liten lampe.»
+    - speaker: Elias
+      text_md: «Jeg har flere lamper og ett bord. Hvordan beskriver jeg alt sammen?»
+  audio_target: Flere små lamper og et lite bord.
+  segments:
+  - text_md: 'Elias svarer: flere '
+  - blank_id: plural-small
+    options:
+    - lille
+    - lite
+    - små
+    answer_index: 2
+  - text_md: ' lamper og et '
+  - blank_id: neuter-small
+    options:
+    - lille
+    - lite
+    - små
+    answer_index: 1
+  - text_md: ' bord.'
+  explanation_md: Flertallsformen er «små». I ubestemt intetkjønn entall bruker vi «lite».
+  derived_from:
+  - section_id: plural-and-definite-forms-of-liten
+- handle: review_known-small-furniture
+  op: recall_fill
+  objective: obj-adjective-agreement-01
+  bloom: apply
+  prompt_md: "Fill in the three sentences with the correct adjective form."
+  stimulus:
+  - kind: dialogue
+    turns:
+    - speaker: Maja
+      text_md: «Nå peker jeg på møblene våre.»
+    - speaker: Elias
+      text_md: «Ja, si det.»
+  audio_target: Bordet er lite, sofaen er liten, og skapene er små.
+  segments:
+  - text_md: 'Maja sier: Bordet er '
+  - blank_id: neuter-predicate-liten
+    options:
+    - lite
+    - liten
+    - små
+    answer_index: 0
+  - text_md: ', sofaen er '
+  - blank_id: feminine-predicate-liten
+    options:
+    - liten
+    - lite
+    - små
+    answer_index: 0
+  - text_md: ', og skapene er '
+  - blank_id: plural-predicate-liten
+    options:
+    - lille
+    - lite
+    - små
+    answer_index: 2
+  - text_md: .
+  explanation_md: Etter «er» får «liten» formen «liten» med felleskjønn, «lite» med intetkjønn og «små» i flertall.
+  derived_from:
+  - section_id: plural-and-definite-forms-of-liten
+- handle: review_identify-the-known-object
+  op: recall_fill
+  objective: obj-adjective-agreement-02
+  bloom: apply
+  prompt_md: "Fill in the three phrases with the correct adjective form."
+  stimulus:
+  - kind: dialogue
+    turns:
+    - speaker: Maja
+      text_md: «Dagen er kald, rommet er kaldt, og nettene er kalde.»
+    - speaker: Elias
+      text_md: «Ja, hva sier du?»
+  audio_target: Den kalde dagen, det kalde rommet og de kalde nettene.
+  segments:
+  - text_md: 'Maja sier: den '
+  - blank_id: definite-masculine
+    options:
+    - kald
+    - kaldt
+    - kalde
+    answer_index: 2
+  - text_md: ' dagen, det '
+  - blank_id: definite-neuter
+    options:
+    - kaldt
+    - kalde
+    - kald
+    answer_index: 1
+  - text_md: ' rommet og de '
+  - blank_id: definite-plural
+    options:
+    - kald
+    - kaldt
+    - kalde
+    answer_index: 2
+  - text_md: ' nettene.'
+  explanation_md: 'Etter «den», «det» og «de» får adjektivet endelsen -e. Substantivet beholder bestemt form: den kalde dagen.'

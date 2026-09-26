@@ -531,3 +531,23 @@ Without looking back, write three Norwegian sentences:
 Then write one question asking who someone is speaking with and one question asking what they are speaking about. Keep partner and topic distinct even when both are people.
 
 {{exercise: retrieval_and_review}}
+
+## Repetisjon {#repetisjon role=recap objectives=obj-snakke-med-or-snakke-om-01}
+
+{{exercise: contrast_same_person_role}}
+
+{{exercise: full_response_role_discrimination}}
+
+{{exercise: question_role_recognition}}
+
+{{exercise: question_contrast_supported}}
+
+{{exercise: review_partner_med}}
+
+{{exercise: review_topic_om}}
+
+{{exercise: review_combined_roles}}
+
+{{exercise: review_partner_question}}
+
+{{exercise: review_topic_question}}

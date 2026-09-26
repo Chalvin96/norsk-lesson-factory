@@ -48,7 +48,7 @@ success_criteria:
 exclusions:
 - open speaking assessment
 - learner-specific scoring
-approved_source_hash: b7038f5c91bbfcfd7899009463868a3b0f813af405dbbc40c13e4095d55b1c3e
+approved_source_hash: a7610c93cde56209b11c07e20d70e08c5403028aaf6e14889fd9fc0161fbd607
 ---
 
 # Plan — Comparing Norwegian adjectives and adverbs

@@ -2,18 +2,16 @@
   op: categorize
   objective: obj-question-word-order-01
   bloom: analyze
-  prompt_md: In this cinema-plan context, sort each line into the correct group. Put
-    ordinary neutral yes/no questions in the first group. Put subject-first
-    lines, including a subject-first checking line, in the second group. Use verb-before-subject
-    order, not the question mark alone, as evidence.
-  explanation_md: "Questions place the finite verb before the subject; in wh-questions the question word comes first, and ikke follows the subject."
+  prompt_md: "Sort the lines by word order. Put ordinary, neutral yes/no questions with the verb before the subject in the first group. Put subject-first lines, including check questions, in the second group. Look at the word order, not only the question mark."
+  stimulus: []
+  explanation_md: "I spørsmål står det finitte verbet før subjektet. I spørreordsspørsmål står spørreordet først, og ikke kommer etter subjektet."
   derived_from:
   - section_id: sec-simple-yes-no-questions
   buckets:
   - bucket_id: verb-first-question
-    label: 'Ordinary neutral yes/no question: verb before subject'
+    label: 'Nøytralt spørsmål: verb før subjekt'
   - bucket_id: subject-first-not-target
-    label: 'Not an ordinary neutral yes/no question: subject before verb'
+    label: Subjekt før verb
   items:
   - item_id: line-1
     text: Kommer du i kveld?
@@ -31,9 +29,7 @@
   op: build
   objective: obj-question-word-order-01
   bloom: apply
-  prompt_md: In the cinema-plan context, change the statement Du betaler med kort.
-    into an ordinary yes/no question with the same meaning. Build the Norwegian question;
-    this is not a permission request.
+  prompt_md: "Turn the statement «Du betaler med kort» into an ordinary yes/no question with the same meaning. Write the whole question in Norwegian. Do not ask for permission."
   derived_from:
   - section_id: sec-simple-yes-no-questions
   tokens:
@@ -54,10 +50,8 @@
   op: build
   objective: obj-question-word-order-01
   bloom: apply
-  prompt_md: Sara is checking the ticket assumption. Start from the positive question
-    Har hun en billett? and add the negative meaning. Keep the other words unchanged
-    and build the resulting Norwegian question.
-  explanation_md: "In a negative yes/no question, the finite verb comes first and ikke follows the subject."
+  prompt_md: "Make the question «Har hun en billett?» negative. Keep the other words and put them together as a question."
+  explanation_md: "I et negativt ja/nei-spørsmål står det finitte verbet først, og ikke kommer etter subjektet."
   derived_from:
   - section_id: sec-negative-questions
   tokens:
@@ -81,64 +75,58 @@
   op: choose
   objective: obj-question-word-order-01
   bloom: understand
-  prompt_md: In the cinema-plan exchange, Sara expects Emil to come. Jonas asks Kommer
-    han ikke?, and Sara replies Jo, han kommer. Choose the interpretation that matches
-    this exchange.
+  prompt_md: "Read the situation and dialogue. Choose what Jonas expected and whether Sara says Emil is coming."
+  stimulus:
+  - kind: dialogue
+    turns:
+    - speaker: Context
+      text_md: Jonas og Sara skulle møte Emil klokka ti. Klokka er kvart over ti, men Emil har ikke kommet.
+    - speaker: Jonas
+      text_md: «Kommer han ikke?»
+    - speaker: Sara
+      text_md: «Jo, han kommer.»
+  options:
+  - id: neutral-question
+    text: Jonas ventet ikke at Emil skulle komme. Sara sier at han kommer.
+    correct: false
+    why: Jonas and Sara expected Emil to come.
+  - id: negative-confirmed
+    text: Jonas ventet at Emil skulle komme. Sara sier at han ikke kommer.
+    correct: false
+    why: «Jo» says Emil is coming.
+  - id: negative-rejected
+    text: Jonas ventet at Emil skulle komme, men spør om han ikke kommer likevel. Sara sier at han kommer.
+    correct: true
+    why: The question checks whether Emil is no longer coming; «Jo» says he is.
   derived_from:
   - section_id: sec-negative-questions
-  stem_md: What is Jonas checking with Kommer han ikke??
-  options:
-  - id: negative-confirmed
-    text: Kommer han ikke? means Isn’t he coming?; Jonas checks whether Emil is not
-      coming, and Sara confirms that idea with nei.
-    correct: false
-    why: The lesson uses jo when the speaker rejects a negative idea; nei would support
-      the negative answer.
-  - id: negative-expectation
-    text: Kommer han ikke? means Isn’t he coming?; Jonas checks whether Emil is not
-      coming, and Sara rejects that idea with Jo, han kommer.
-    correct: true
-    why: A negative question checks the negative idea here, and jo rejects that idea.
-  - id: location-question
-    text: Kommer han ikke? asks where Emil is, so Sara should answer with a place.
-    correct: false
-    why: The question asks about Emil coming, not about his location.
 - handle: distinguish_question_openings
   op: choose
   objective: obj-question-word-order-01
   bloom: understand
-  prompt_md: 'In Sara and Jonas''s cinema conversation, choose the pair that matches
-    both intentions: first ask whether someone is coming tonight, then ask where to
-    buy a ticket.'
+  prompt_md: "Choose the pair that first asks whether someone is coming tonight and then asks where you can buy a ticket."
   derived_from:
   - section_id: sec-questions-with-a-question-word
-  stem_md: Which pair has the correct opening for each intention?
+  stem_md: "Which pair has the correct opening for each question?"
   options:
-  - id: correct-pair
-    text: Kommer du i kveld? — Are you coming tonight?; Hvor kjøper du billett? —
-      Where do you buy a ticket?
-    correct: true
-    why: The yes/no question starts with the verb, while the place question starts
-      with a question word followed by the verb.
   - id: subject-first-pair
-    text: Du kommer i kveld? — Are you coming tonight?; Hvor du kjøper billett? —
-      Where do you buy a ticket?
+    text: Du kommer i kveld? — Are you coming tonight?; Hvor du kjøper billett? — Where do you buy a ticket?
     correct: false
-    why: The first line keeps subject-first order, and the second puts the subject
-      before the verb after the question word.
+    why: The first line keeps subject-first order, and the second puts the subject before the verb after the question word.
   - id: two-yes-no-questions
-    text: Kommer du i kveld? — Are you coming tonight?; Kjøper du billett inne? —
-      Do you buy a ticket inside?
+    text: Kommer du i kveld? — Are you coming tonight?; Kjøper du billett inne? — Do you buy a ticket inside?
     correct: false
-    why: Both lines are verb-first yes/no questions; the second does not ask for place
-      information with a question word.
+    why: Both lines are verb-first yes/no questions; the second does not ask for place information with a question word.
+  - id: correct-pair
+    text: Kommer du i kveld? — Are you coming tonight?; Hvor kjøper du billett? — Where do you buy a ticket?
+    correct: true
+    why: The yes/no question starts with the verb, while the place question starts with a question word followed by the verb.
 - handle: form_question_word_questions
   op: build
   objective: obj-question-word-order-01
   bloom: apply
-  prompt_md: In the cinema context, the statement is Dere kommer til kinoen med buss.
-    Ask how they travel by replacing med buss. Build the complete Norwegian question.
-  explanation_md: "A wh-question begins with the question word, followed by the finite verb and then the subject."
+  prompt_md: "Fact: You are going to the cinema by bus. Ask how you are travelling by replacing «med buss». Write the whole question in Norwegian."
+  explanation_md: "Et spørreordsspørsmål begynner med spørreordet, fulgt av det finitte verbet og deretter subjektet."
   derived_from:
   - section_id: sec-questions-with-a-question-word
   tokens:
@@ -162,9 +150,7 @@
   op: build
   objective: obj-question-word-order-01
   bloom: apply
-  prompt_md: In the cinema context, the ticket has not been bought. Ask why, using
-    the cue du and the action kjøpt billett. Build the complete negative question-word
-    question in Norwegian.
+  prompt_md: "The ticket has not been bought yet. Ask why, and use «du» and «kjøpe billett». Write the whole question with «ikke»."
   derived_from:
   - section_id: sec-questions-with-a-question-word
   tokens:
@@ -191,9 +177,7 @@
   op: build
   objective: obj-question-word-order-01
   bloom: apply
-  prompt_md: In the ticket-buying context, the cue requires får jeg. Ask permission
-    to buy a ticket here. Build the complete Norwegian permission question, not a
-    question about what another person does.
+  prompt_md: "Ask if you may buy the ticket here. Write a complete question asking for permission, not a question about what another person is doing."
   derived_from:
   - section_id: sec-asking-for-permission
   tokens:
@@ -217,10 +201,7 @@
   op: build
   objective: obj-question-word-order-01
   bloom: apply
-  prompt_md: 'In Nora and David''s new café exchange, build four Norwegian questions
-    in this order: ask whether the café is open; check the expectation that Nora is
-    not here; ask where Nora is; ask permission to sit here. Build one complete question
-    for each intention and keep the café setting rather than the cinema wording.'
+  prompt_md: "David expects Nora to meet him at a café today. Write four questions in Norwegian in this order: ask if the café is open, if Nora is not coming today, where Nora is, and if you may sit here. Use the café situation."
   derived_from:
   - section_id: sec-cumulative-transfer-at-a-cafe
   tokens:
@@ -231,26 +212,28 @@
   - token_id: cafe-3
     text: åpen?
   - token_id: cafe-4
-    text: Er
+    text: Kommer
   - token_id: cafe-5
-    text: Nora
+    text: hun
   - token_id: cafe-6
     text: ikke
   - token_id: cafe-7
-    text: her?
+    text: i
   - token_id: cafe-8
-    text: Hvor
+    text: dag?
   - token_id: cafe-9
-    text: er
+    text: Hvor
   - token_id: cafe-10
-    text: Nora?
+    text: er
   - token_id: cafe-11
-    text: Får
+    text: Nora?
   - token_id: cafe-12
-    text: jeg
+    text: Får
   - token_id: cafe-13
-    text: sitte
+    text: jeg
   - token_id: cafe-14
+    text: sitte
+  - token_id: cafe-15
     text: her?
   answer_order:
   - cafe-1
@@ -267,35 +250,24 @@
   - cafe-12
   - cafe-13
   - cafe-14
+  - cafe-15
 - handle: retrieve_core_question_patterns
   op: write
   objective: obj-question-word-order-01
   bloom: apply
-  prompt_md: 'At a community library, write four short Norwegian questions without
-    looking back at the examples. 1. You do not know whether the library is open;
-    ask a yes/no question. 2. Nora was expected to be here, but you cannot see her;
-    ask a negative question that checks that expectation. 3. You need to find the
-    printer; ask where it is. 4. Ask a staff member for permission to use the
-    printer. Write one complete question for each need in this order.'
+  prompt_md: "Write four short questions in Norwegian at the library, without looking at the examples: 1. Ask if the library is open. 2. Nora was expected there, but you do not see her. Ask if she is not coming. 3. Ask where the printer is. 4. Ask a staff member if you may use the printer. Write one complete question for each situation, in this order."
   derived_from:
   - section_id: sec-short-retrieval-review
   response_language: 'no'
   min_words: 12
   max_words: 45
-  judge_prompt: Check four natural Norwegian questions responding to the library
-    needs. Require a verb-before-subject yes/no question, a negative question that
-    checks the prior expectation that Nora would be present and places ikke naturally,
-    a hvor question about the printer,
-    and a natural permission question about using it. Accept reasonable Bokmål
-    lexical variants and punctuation; do not require one exact wording.
+  judge_prompt: Check four natural Norwegian questions responding to the library needs. Require a verb-before-subject yes/no question, a negative question that checks the prior expectation that Nora would be present and places ikke naturally, a hvor question about the printer, and a natural permission question about using it. Accept reasonable Bokmål lexical variants and punctuation; do not require one exact wording.
   criteria:
   - id: yes-no-question
     instruction: Asks whether the library is open with correct question word order.
   - id: negative-expectation
-    instruction: Uses a natural negative question with correct verb placement to
-      check the prior expectation that Nora would be present.
+    instruction: Uses a natural negative question with correct verb placement to check the prior expectation that Nora would be present.
   - id: where-question
     instruction: Asks where the printer is with a question word and correct order.
   - id: permission-question
-    instruction: Asks a staff member for permission to use the printer with natural
-      Norwegian question syntax.
+    instruction: Asks a staff member for permission to use the printer with natural Norwegian question syntax.

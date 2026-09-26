@@ -474,3 +474,19 @@ The structure works with many informal activities.
 Without looking back, produce a four-part informal planning exchange: propose an activity, respond to the suggested time, offer one alternative, and state the agreed plan. Use a new activity and make the final sentence clear enough that both people know what they are doing and when.
 
 {{exercise: final_retrieval_review}}
+
+## Repetisjon {#repetisjon role=recap objectives=obj-agree-on-informal-plans-01}
+
+{{exercise: distinguish_activity_acceptance}}
+
+{{exercise: select_cooperative_alternative}}
+
+{{exercise: select_final_confirmation}}
+
+{{exercise: review_propose_activity}}
+
+{{exercise: review_respond_to_time}}
+
+{{exercise: review_offer_alternative}}
+
+{{exercise: review_state_agreed_plan}}

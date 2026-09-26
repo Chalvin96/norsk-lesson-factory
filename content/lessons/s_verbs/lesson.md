@@ -486,3 +486,19 @@ Maja has started an evening course. She is writing to her friend Jonas about it.
 ## Short retrieval review {#short-retrieval-review role=recap objectives=obj-s-verbs-01}
 
 {{exercise: retrieve_five_lexical_s_verbs}}
+
+## Repetisjon {#repetisjon role=recap objectives=obj-s-verbs-01}
+
+{{exercise: review_choose_synes_for_personal_opinion}}
+
+{{exercise: review_trives_for_comfort}}
+
+{{exercise: review_distinguish_finnes_from_finne}}
+
+{{exercise: review_motes_with_mutual_subject}}
+
+{{exercise: review_select_motes_or_ses_by_intended_meaning}}
+
+{{exercise: review_ses_with_mutual_subject}}
+
+{{exercise: review_lexical_s_or_passive}}

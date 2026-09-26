@@ -541,6 +541,18 @@ Lea is able to drive. Henrik wants to take photographs. They have to leave befor
 
 ## Short retrieval review {#sec-short-retrieval-review role=recap objectives=obj-modal-verbs-basic-01}
 
-Without looking back, recall the four modal verbs and complete one new sentence for each meaning: something you can do, something you want to do, something you have to do, and something you are going to do. Keep every sentence simple, and place the action verb directly after *kan, vil, må,* or *skal* without *å*.
+Without looking back, write one short sentence of 3–12 words in a new situation. A friend asks what you want to do on a bird-watching walk. You enjoy taking photographs, and no task or fixed plan has been set. State your preference with a modal followed directly by the action verb, without *å*.
 
 {{exercise: retrieve_four_modal_patterns}}
+
+## Repetisjon {#repetisjon role=recap objectives=obj-modal-verbs-basic-01}
+
+{{exercise: review_modal_bare_infinitive}}
+
+{{exercise: review_kan_ability_or_possibility}}
+
+{{exercise: review_vil_desire}}
+
+{{exercise: review_ma_necessity}}
+
+{{exercise: review_skal_plan}}

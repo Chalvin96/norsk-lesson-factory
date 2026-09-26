@@ -700,3 +700,17 @@ Report:
 Without looking back, explain when a report uses at, when it uses om, what happens after a non-subject question word, and when subject hvem or hva requires som. Then report one statement, one question, and one command from a recent imaginary conversation, changing pronouns and time or place expressions wherever the new viewpoint requires it.
 
 {{exercise: final-indirect-speech-retrieval}}
+
+## Repetisjon {#repetisjon role=recap objectives=obj-indirect-speech-01}
+
+{{exercise: review_statement-word-order}}
+
+{{exercise: review_yes-no-question-report}}
+
+{{exercise: review_question-word-order}}
+
+{{exercise: review_command-recipient-action}}
+
+{{exercise: review_report-time-viewpoint}}
+
+{{exercise: review_perspective-shift}}

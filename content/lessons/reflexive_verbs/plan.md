@@ -48,7 +48,7 @@ success_criteria:
 exclusions:
 - open speaking assessment
 - learner-specific scoring
-approved_source_hash: 2ca4c7f51822f56cb0a822d79e2c2f1918dde84a3c9abef52302f51e120b8ab1
+approved_source_hash: c1f1851d2633bf219928b5e034ab19deab5287663903bc889366d9e4119ed29c
 ---
 
 # Plan — Reflexive pronouns and verbs

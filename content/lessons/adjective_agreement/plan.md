@@ -64,7 +64,7 @@ success_criteria:
 exclusions:
 - open speaking assessment
 - learner-specific scoring
-approved_source_hash: 3afdef2aedf82258076f49fcfee0080971d83c822a7bf8fd55c4d9c7d5cee094
+approved_source_hash: e3fac24d5f6efda5a14ea66f355958d996ac41d265a9ef7c4f3605151a98e2bf
 ---
 
 # Plan — Adjective agreement, including the irregular forms of liten

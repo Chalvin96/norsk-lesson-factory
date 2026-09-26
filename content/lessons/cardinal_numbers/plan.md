@@ -41,7 +41,7 @@ success_criteria:
 exclusions:
 - open speaking assessment
 - learner-specific scoring
-approved_source_hash: d06eb13c1a1b26ec1f3dab61ffe02d40f5397fc42076d62a70d986f26511cb36
+approved_source_hash: 92e55c02a2da2dfa8bf1a9a9234439f9b359f71c5934109dec7cab54a763936b
 ---
 
 # Plan — Counting and Saying How Many

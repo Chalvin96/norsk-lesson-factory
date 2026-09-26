@@ -559,4 +559,22 @@ Keep the exchange focused on arranging one appointment. Your response should mov
 
 Without looking back, write three short Norwegian customer turns in response to a workshop's supplied offers: ask about availability, reject a conflicting slot while suggesting another, and confirm the accepted brake-check appointment with its date and time.
 
-{{exercise: retrieval_review}}
+## Repetisjon {#repetisjon role=recap objectives=obj-arrange-and-confirm-an-appointment-01}
+
+{{exercise: understand_offered_time}}
+
+{{exercise: appointment_message}}
+
+{{exercise: revise_confirmation}}
+
+{{exercise: review_state_purpose}}
+
+{{exercise: review_ask_availability}}
+
+{{exercise: review_understand_offered_time}}
+
+{{exercise: review_accept_precisely}}
+
+{{exercise: review_reject_and_counter}}
+
+{{exercise: review_confirm_full_appointment}}

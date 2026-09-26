@@ -481,3 +481,23 @@ Without looking back, produce one Norwegian request for each of these situations
 Your review response should use an appropriate repair move, clearly acknowledge the final information, and return naturally to the conversation or task.
 
 {{exercise: short-retrieval-review}}
+
+## Repetisjon {#repetisjon role=recap objectives=obj-ask-for-repetition-or-clarification-01}
+
+{{exercise: clarification-word-or-meaning}}
+
+{{exercise: revise-repair-message}}
+
+{{exercise: review_request_repetition}}
+
+{{exercise: review_request_slower_speech}}
+
+{{exercise: review_ask_word_meaning}}
+
+{{exercise: review_check_uncertain_detail}}
+
+{{exercise: review_confirm_correction}}
+
+{{exercise: review_continue_after_repair}}
+
+{{exercise: review_discriminate_complete_response}}

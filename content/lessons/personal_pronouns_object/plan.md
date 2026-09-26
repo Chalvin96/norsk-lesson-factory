@@ -42,7 +42,7 @@ success_criteria:
 exclusions:
 - open speaking assessment
 - learner-specific scoring
-approved_source_hash: cba5e2f7fdfe069e282a752fb9a812aa4e8fa6f502c618ee8e66ed4c324d097b
+approved_source_hash: 9c867559f28e66e5b3e47e0f38714fc94e31ab61ea86c6b97a67f57139e84b4f
 ---
 
 # Plan — Object Pronouns: meg, deg, ham, henne

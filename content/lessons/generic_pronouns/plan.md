@@ -47,7 +47,7 @@ success_criteria:
 exclusions:
 - open speaking assessment
 - learner-specific scoring
-approved_source_hash: 4b8a78f3e7110f0fa39dc8b970e4d1c628d678fb9ed75d1987d152c9bf085442
+approved_source_hash: 2fd70b27d90bb3c1a5eed837c7b497e38a2b9f552133b73ee5db7b561cb7a50d
 ---
 
 # Plan — Saying “People in General”: man, en, du, and folk

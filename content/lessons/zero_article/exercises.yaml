@@ -2,12 +2,18 @@
   op: choose
   objective: obj-zero-article-01
   bloom: understand
-  prompt_md: Choose the set containing only sentences in which the noun names a person's
-    role without an article.
+  prompt_md: 'Choose the group where the noun refers only to a job role and has no article.'
+  stimulus:
+  - kind: dialogue
+    turns:
+    - speaker: Nora
+      text_md: "Hva slags arbeid vurderer du?"
+    - speaker: Amir
+      text_md: "Jeg ser på flere yrker."
+  stem_md: 'Compare the four groups of sentences.'
+  explanation_md: "Substantiv som viser til en rolle, står vanligvis uten artikkel etter er, blir eller jobber som."
   derived_from:
   - section_id: roles-and-occupations
-  stem_md: Choose the set in which role nouns follow er, blir, or jobber som without
-    an article.
   options:
   - id: mixed-role-object
     text: Sara er lege. Amir snakker med en lege. Nora er en student.
@@ -29,12 +35,16 @@
   op: recall_fill
   objective: obj-zero-article-01
   bloom: apply
-  prompt_md: Complete each Norwegian profile with the occupation in the appropriate
-    form. Use the basic role pattern, not an English-style article.
-  explanation_md: "Norwegian normally omits the article for roles after være, language names, unspecified mass nouns, transport with med, and indefinite plurals."
+  prompt_md: 'Complete each sentence about a job role with the correct noun form.'
+  stimulus:
+  - kind: dialogue
+    turns:
+    - speaker: Context
+      text_md: "Fullfør setningene om yrker."
+  explanation_md: "Norsk bruker vanligvis ikke artikkel foran yrkesroller, språknavn, ubestemte mengder, reisemåter med med eller ubestemt flertall."
   derived_from:
   - section_id: roles-and-occupations
-  audio_target: "Amir er lærer. Nora vil bli journalist. Hun jobber som kokk."
+  audio_target: Amir er lærer. Nora vil bli journalist. Hun jobber som kokk.
   segments:
   - text_md: 'Amir er '
   - blank_id: role-amir
@@ -45,288 +55,317 @@
   - text_md: '. Nora vil bli '
   - blank_id: role-nora
     options:
-    - journalist
     - en journalist
-    answer_index: 0
+    - journalist
+    answer_index: 1
   - text_md: '. Hun jobber som '
   - blank_id: role-hun
     options:
     - kokk
     - en kokk
     answer_index: 0
-  - text_md: '. '
+  - text_md: .
 - handle: complete_language_activity
   op: recall_fill
   objective: obj-zero-article-01
   bloom: apply
-  prompt_md: Complete each statement with the supplied language name. Use no article
-    before language names.
-  explanation_md: "Language names normally appear without an article: hun lærer spansk."
+  prompt_md: 'Complete each sentence about language with the correct form.'
+  stimulus:
+  - kind: dialogue
+    turns:
+    - speaker: Context
+      text_md: "Fullfør setningene om språk."
+  explanation_md: "Språknavn står vanligvis uten artikkel: hun lærer spansk."
   derived_from:
   - section_id: languages
-  audio_target: "Jeg snakker norsk. Amir forstår engelsk. Nora lærer spansk. Vi leser norsk på skolen. Skriver du arabisk?"
+  audio_target: Jeg snakker norsk. Amir forstår engelsk. Nora lærer spansk. Vi leser norsk på skolen. Skriver du arabisk?
   segments:
   - text_md: 'Jeg snakker '
   - blank_id: language-speak
     options:
     - norsk
-    - et tysk
+    - et norsk
     answer_index: 0
   - text_md: '. Amir forstår '
   - blank_id: language-understand
     options:
     - engelsk
-    - et tysk
+    - et engelsk
     answer_index: 0
   - text_md: '. Nora lærer '
   - blank_id: language-learn
     options:
+    - et spansk
     - spansk
-    - et tysk
-    answer_index: 0
+    answer_index: 1
   - text_md: '. Vi leser '
   - blank_id: language-read
     options:
+    - et norsk
     - norsk
-    - et tysk
-    answer_index: 0
+    answer_index: 1
   - text_md: ' på skolen. Skriver du '
   - blank_id: language-write
     options:
     - arabisk
-    - et tysk
+    - et arabisk
     answer_index: 0
-  - text_md: '? '
+  - text_md: '?'
 - handle: contrast_role_and_language
-  op: build
+  op: recall_fill
   objective: obj-zero-article-01
   bloom: apply
-  prompt_md: 'Build a two-sentence introduction from this profile: Nora is a student
-    and she is learning Spanish. Keep both zero-article patterns. Focus scoring on
-    the language noun; the role pattern provides context and review.'
+  prompt_md: 'Complete Nora’s introduction with the noun forms that fit her job and the language she is learning.'
+  stimulus:
+  - kind: dialogue
+    turns:
+    - speaker: Context
+      text_md: "Nora studerer på universitetet og følger et kurs i språket som snakkes i Madrid."
+  explanation_md: "I disse mønstrene står en yrkesrolle og et språknavn vanligvis uten artikkel: Nora er student; hun lærer spansk."
   derived_from:
   - section_id: languages
-  tokens:
-  - token_id: tok-nora-1
-    text: Nora
-  - token_id: tok-nora-2
-    text: er
-  - token_id: tok-nora-3
-    text: student.
-  - token_id: tok-nora-4
-    text: Hun
-  - token_id: tok-nora-5
-    text: lærer
-  - token_id: tok-nora-6
-    text: spansk.
-  answer_order:
-  - tok-nora-1
-  - tok-nora-2
-  - tok-nora-3
-  - tok-nora-4
-  - tok-nora-5
-  - tok-nora-6
+  audio_target: Nora er student. Hun lærer spansk.
+  segments:
+  - text_md: 'Nora er '
+  - blank_id: role-zero-article
+    options:
+    - student.
+    - en student.
+    answer_index: 0
+  - text_md: ' Hun lærer '
+  - blank_id: language-zero-article
+    options:
+    - spansk.
+    - et spansk.
+    answer_index: 0
 - handle: distinguish_sport_from_object
   op: choose
   objective: obj-zero-article-01
   bloom: understand
-  prompt_md: Choose the sentence in which the noun names a sport rather than one physical
-    object.
+  prompt_md: 'Choose the sentence where the noun refers to a sport, not a physical object.'
+  stimulus:
+  - kind: dialogue
+    turns:
+    - speaker: Nora
+      text_md: "Hva gjør barna etter kurset?"
+    - speaker: Amir
+      text_md: "De har planlagt en aktivitet ute."
+  stem_md: 'At the café, Nora and Amir are talking about activities.'
+  explanation_md: "Idrettsnavn etter spille står uten artikkel. En fysisk ting får artikkel."
   derived_from:
   - section_id: sports-and-activities
-  stem_md: Which sentence uses no article because the noun names a sport?
   options:
-  - id: sport
-    text: Barna spiller fotball.
-    correct: true
-    why: Fotball names the sport, so it has no article.
   - id: object
-    text: Amir kjøper en fotball.
+    text: Amir sparker en ball over plenen.
     correct: false
-    why: En fotball refers to one physical ball.
+    why: «En ball» names one physical object, not the sport.
   - id: mass-noun
     text: Nora drikker kaffe.
     correct: false
     why: Kaffe is a mass noun here, not a sport.
+  - id: sport
+    text: Barna spiller volleyball etter skolen.
+    correct: true
+    why: «Volleyball» names the sport, so it has no article.
 - handle: describe_sport_habits
   op: write
   objective: obj-zero-article-01
   bloom: apply
-  prompt_md: 'Write two short Norwegian profile sentences from these facts: Amir plays
-    chess with a neighbor after work; Nora practises karate after school. Use complete
-    sentences and no article before each sport or game name.'
+  prompt_md: 'Write a short profile for the language café noticeboard about Amir’s chess after work and Nora’s karate after school.'
+  stimulus:
+  - kind: dialogue
+    turns:
+    - speaker: Context
+      text_md: 'Amir: sjakk med naboen etter jobb. Nora: karate etter skolen.'
+  explanation_md: "Idretts- og spillnavn står vanligvis uten artikkel etter spille, gå på ski eller trene."
   derived_from:
   - section_id: sports-and-activities
   response_language: 'no'
   min_words: 8
   max_words: 20
-  judge_prompt: Check the Norwegian response against the supplied two profiles and
-    report evidence for each criterion.
+  judge_prompt: Check the response against criteria sport-zero-article and complete-profiles.
   criteria:
   - id: sport-zero-article
-    instruction: Uses each supplied sport or game name, sjakk and karate, without
-      an article.
+    instruction: Uses the supplied activity names sjakk and karate naturally and without an article.
   - id: complete-profiles
-    instruction: Writes two complete Norwegian sentences that express the supplied
-      profiles.
+    instruction: Writes a short Norwegian profile in complete sentences that expresses both supplied facts.
 - handle: recognize_mass_noun_meaning
   op: choose
   objective: obj-zero-article-01
   bloom: understand
-  prompt_md: 'Choose the pair that shows both taught zero-article mass-noun meanings:
-    substance in general and an unspecified quantity.'
+  prompt_md: 'Choose the pair that shows both meanings in the task: material in general and an unspecified amount.'
+  stimulus:
+  - kind: dialogue
+    turns:
+    - speaker: Nora
+      text_md: "Vi må handle før gjestene kommer."
+    - speaker: Amir
+      text_md: "Ja, la oss se på mat og drikke."
+  stem_md: 'Nora and Amir are talking about food and drink.'
+  explanation_md: "Et mengdesubstantiv kan vise til stoff generelt eller til en uspesifisert mengde. I begge tilfeller står det uten artikkel."
   derived_from:
   - section_id: mass-nouns-food-drink-and-other-substances
-  stem_md: Which pair uses a mass noun without an article in both meanings?
   options:
   - id: definite-and-serving
-    text: Kaffen er varm. Nora bestiller en kaffe.
+    text: Teen er varm. Nora bestiller en te.
     correct: false
     why: The first noun is definite and the second refers to one serving.
-  - id: generic-and-definite
-    text: Jeg liker kaffe. Kaffen er varm.
+  - id: both-general
+    text: Melk inneholder kalsium. Melk er en viktig matvare.
     correct: false
-    why: Only the first noun has the generic zero-article meaning.
+    why: Both sentences describe milk generally; neither gives an unspecified amount.
   - id: both-zero-mass
-    text: Jeg liker kaffe. Vi har kaffe og te.
+    text: Melk inneholder kalsium. Det er melk på gulvet.
     correct: true
-    why: The first sentence refers to coffee generally and the second to an unspecified
-      supply.
+    why: The first sentence describes milk as a substance generally; the second refers to an unspecified amount spilled on the floor.
   - id: substance-and-serving
-    text: Nora drikker kaffe. Nora bestiller en kaffe.
+    text: Nora liker melk. Nora kjøper en melk.
     correct: false
     why: The second noun refers to one serving with an article.
 - handle: complete_cafe_supplies
   op: recall_fill
   objective: obj-zero-article-01
   bloom: apply
-  prompt_md: Complete Nora's café inventory with the supplied mass nouns. Use no article
-    for each unspecified substance.
-  explanation_md: "Unspecified mass nouns such as kaffe and sukker normally appear without an article."
+  prompt_md: 'Complete the café’s stock note with suitable noun forms. A quantity word can count servings even when the noun still refers to the substance.'
+  stimulus:
+  - kind: dialogue
+    turns:
+    - speaker: Context
+      text_md: "Fullfør oversikten over varene på kafeen."
+  explanation_md: "Substantiv for stoff, som kaffe og ost, står uten artikkel, også etter mengdeord som kopp. Et substantiv i entall som kan telles, får vanligvis artikkel, som i «et brød»."
   derived_from:
   - section_id: mass-nouns-food-drink-and-other-substances
-  audio_target: "Nora sjekker lageret: Vi har kaffe og te. Hun kjøper ost til kjøkkenet. De spiser brød til frokost. Amir lager ris til middagen."
+  audio_target: 'Nora sjekker kjøkkenet: Vi lager kaffe i kanna. Hun bestiller én kopp kaffe til seg selv. Hun river ost over pastaen. Til buffeen kjøper Amir et brød, ett helt brød som skal skjæres opp.'
   segments:
-  - text_md: 'Nora sjekker lageret: Vi har '
-  - blank_id: supply-coffee
+  - text_md: 'Nora sjekker kjøkkenet: Vi lager '
+  - blank_id: supply-coffee-substance
     options:
     - kaffe
     - en kaffe
     answer_index: 0
-  - text_md: ' og te. Hun kjøper '
-  - blank_id: supply-cheese
+  - text_md: ' i kanna. Hun bestiller én kopp '
+  - blank_id: supply-coffee-serving
+    options:
+    - kaffe
+    - en kaffe
+    answer_index: 0
+  - text_md: ' til seg selv. Hun river '
+  - blank_id: supply-cheese-substance
     options:
     - ost
-    - en kaffe
+    - en ost
     answer_index: 0
-  - text_md: ' til kjøkkenet. De spiser '
-  - blank_id: supply-bread
+  - text_md: ' over pastaen. Til buffeen kjøper Amir '
+  - blank_id: supply-bread-item
     options:
     - brød
-    - en kaffe
-    answer_index: 0
-  - text_md: ' til frokost. Amir lager '
-  - blank_id: supply-rice
-    options:
-    - ris
-    - en kaffe
-    answer_index: 0
-  - text_md: ' til middagen. '
+    - et brød
+    answer_index: 1
+  - text_md: ', ett helt brød som skal skjæres opp.'
 - handle: select_transport_mode_form
   op: recall_fill
   objective: obj-zero-article-01
   bloom: apply
-  prompt_md: Complete each travel statement using these visible cues - take the bus, then the train, drive a car, fly by plane, and cycle by bike.
-  explanation_md: "After med for a means of transport, Norwegian normally uses the bare noun: med buss, med tog, med bil."
+  prompt_md: 'Complete the sentences with the expression from the lesson that names a mode of transport.'
+  stimulus:
+  - kind: dialogue
+    turns:
+    - speaker: Context
+      text_md: "Amir tar bussen til kafeen. Vi tar toget til skolen. Hun kjører bil til jobb. De flyr til Bergen. Nora sykler til møtet."
+  explanation_md: "Uttrykkene «med buss», «med tog», «med bil», «med fly» og «på sykkel» angir reisemåte."
   derived_from:
   - section_id: taught-transport-expressions
-  audio_target: "Amir kommer med buss til kaféen. Vi reiser med tog til skolen. Hun drar til jobb med bil. De kommer med fly til kaféen. Nora kommer på sykkel til møtet."
+  audio_target: Amir kommer med buss til kafeen. Vi reiser med tog til skolen. Hun drar til jobb med bil. De kommer med fly til Bergen. Nora kommer på sykkel til møtet.
   segments:
   - text_md: 'Amir kommer '
   - blank_id: transport-bus
     options:
     - med buss
-    - med tog
+    - med bussen
     answer_index: 0
   - text_md: ' til kaféen. Vi reiser '
   - blank_id: transport-train
     options:
+    - med toget
     - med tog
-    - med bil
-    answer_index: 0
-  - text_md: ' til skolen. Hun drar til jobb '
+    answer_index: 1
+  - text_md: '. Hun drar til jobb '
   - blank_id: transport-car
     options:
     - med bil
-    - med fly
+    - med bilen
     answer_index: 0
   - text_md: '. De kommer '
   - blank_id: transport-plane
     options:
     - med fly
-    - med buss
+    - med flyet
     answer_index: 0
-  - text_md: ' til kaféen. Nora kommer '
+  - text_md: ' til Bergen. Nora kommer '
   - blank_id: transport-bike
     options:
     - på sykkel
-    - med bil
+    - på sykkelen
     answer_index: 0
-  - text_md: ' til møtet. '
+  - text_md: ' til møtet.'
 - handle: write_journey_plans
   op: write
   objective: obj-zero-article-01
   bloom: apply
-  prompt_md: Write one complete Norwegian journey statement for each supplied fact.
-    Use the taught transport expression required by each plan. - Amir — work — med
-    buss - Nora — school — med tog - Sara — the station — med bil - Jonas — a social
-    event — med fly - Liv — the café — på sykkel
+  prompt_md: 'Write a travel message to a friend. Include these details: Amir — work — bus; Nora — school — train; Sara — the station — car; Jonas — a social event — plane; Liv — the café — bicycle. Use the expression that fits each mode of transport.'
+  stimulus:
+  - kind: dialogue
+    turns:
+    - speaker: Context
+      text_md: "Amir — jobb — buss; Nora — skole — tog; Sara — stasjonen — bil; Jonas — et sosialt arrangement — fly; Liv — kafeen — sykkel."
+  explanation_md: "Reisemåte uttrykkes med med + substantiv uten artikkel, unntatt på sykkel."
   derived_from:
   - section_id: taught-transport-expressions
   response_language: 'no'
   min_words: 20
   max_words: 45
-  judge_prompt: Check the Norwegian response against the five supplied journey facts
-    and report evidence for each criterion.
+  judge_prompt: Check the response against criteria taught-transport-forms and complete-journeys.
   criteria:
   - id: taught-transport-forms
-    instruction: Uses med buss, med tog, med bil, med fly, and på sykkel with the
-      corresponding supplied facts.
+    instruction: Uses med buss, med tog, med bil, med fly, and på sykkel with the corresponding supplied facts.
   - id: complete-journeys
-    instruction: Writes one complete Norwegian journey statement for each of the five
-      supplied facts.
+    instruction: Writes one complete Norwegian journey statement for each of the five supplied facts.
 - handle: change_singular_to_indefinite_plural
-  op: build
+  op: recall_fill
   objective: obj-zero-article-01
   bloom: apply
-  prompt_md: Change the singular statement Jeg tar med en kopp. so that it refers
-    to several unspecified items. Build the complete Norwegian sentence.
-  explanation_md: "An indefinite plural has no article: en kopp becomes kopper when the number is unspecified and plural."
+  prompt_md: 'Use the correct form of «kopp»: They are taking several, not just one.'
+  stimulus:
+  - kind: dialogue
+    turns:
+    - speaker: Context
+      text_md: 'Planen er endret: De skal ta med flere ting av samme type, ikke bare én.'
+  explanation_md: "Ubestemt flertall står uten artikkel. En kopp blir kopper når det gjelder flere uspesifiserte kopper."
   derived_from:
   - section_id: indefinite-plural-nouns
-  tokens:
-  - token_id: tok-plural-1
-    text: Jeg
-  - token_id: tok-plural-2
-    text: tar
-  - token_id: tok-plural-3
-    text: med
-  - token_id: tok-plural-4
-    text: kopper.
-  answer_order:
-  - tok-plural-1
-  - tok-plural-2
-  - tok-plural-3
-  - tok-plural-4
+  audio_target: Jeg tar med kopper.
+  segments:
+  - text_md: 'Jeg tar med '
+  - blank_id: revised-unspecified-plural
+    options:
+    - kopper.
+    - en kopp.
+    - koppene.
+    answer_index: 0
 - handle: supply_indefinite_plural_items
   op: recall_fill
   objective: obj-zero-article-01
   bloom: apply
-  prompt_md: Complete each statement with the supplied plural meaning. Use natural
-    indefinite plurals with no article, not an equivalent of some.
+  prompt_md: 'Complete each sentence with the correct indefinite plural form.'
+  stimulus:
+  - kind: dialogue
+    turns:
+    - speaker: Context
+      text_md: "Fullfør setningene med substantiv i flertall."
+  explanation_md: "Ubestemte substantiv i flertall står uten artikkel."
   derived_from:
   - section_id: indefinite-plural-nouns
-  audio_target: "Jeg kjøper bøker. Vi trenger kopper. Nora tar med tallerkener. Det kommer studenter på lørdag. Amir kjøper epler."
+  audio_target: Jeg kjøper bøker. Vi trenger kopper. Nora tar med tallerkener. Det kommer studenter på lørdag. Amir kjøper epler.
   segments:
   - text_md: 'Jeg kjøper '
   - blank_id: plural-books
@@ -343,44 +382,50 @@
   - text_md: '. Nora tar med '
   - blank_id: plural-plates
     options:
+    - en tallerken
     - tallerkener
-    - en kopp
-    answer_index: 0
+    answer_index: 1
   - text_md: '. Det kommer '
   - blank_id: plural-students
     options:
+    - en student
     - studenter
-    - en bok
-    answer_index: 0
+    answer_index: 1
   - text_md: ' på lørdag. Amir kjøper '
   - blank_id: plural-apples
     options:
     - epler
-    - en bok
+    - et eple
     answer_index: 0
-  - text_md: '. '
+  - text_md: .
 - handle: classify_zero_article_context
   op: categorize
   objective: obj-zero-article-01
   bloom: analyze
-  prompt_md: Classify each sentence by the single taught meaning that licenses its
-    zero article. Each item is intentionally disjoint; score context recognition,
-    not noun-form production.
+  prompt_md: 'Sort each sentence by which of the learned constructions causes the noun to have no article.'
+  stimulus:
+  - kind: dialogue
+    turns:
+    - speaker: Nora
+      text_md: "Hva skal gruppa øve på i dag?"
+    - speaker: Amir
+      text_md: "De skal sortere setninger fra kafékvelden."
+  explanation_md: "Hvert substantiv uten artikkel passer til én av de lærte konstruksjonene: yrkesrolle, språk, idrett, mengde, reisemåte eller ubestemt flertall."
   derived_from:
   - section_id: one-meaning-several-zero-article-patterns
   buckets:
   - bucket_id: role
-    label: Basic role or occupation
+    label: Yrke eller rolle
   - bucket_id: language
-    label: Language
+    label: Språk
   - bucket_id: sport
-    label: Sport or game
+    label: Idrett eller spill
   - bucket_id: mass
-    label: Mass noun
+    label: Mengdesubstantiv
   - bucket_id: transport
-    label: Taught transport expression
+    label: Reisemåte
   - bucket_id: plural
-    label: Indefinite plural
+    label: Ubestemt flertall
   items:
   - item_id: context-role
     text: Nora er student.
@@ -404,7 +449,13 @@
   op: find_fix
   objective: obj-zero-article-01
   bloom: analyze
-  prompt_md: Select the one token that is wrong/needs changing.
+  prompt_md: 'Select the one word that does not belong.'
+  stimulus:
+  - kind: dialogue
+    turns:
+    - speaker: Context
+      text_md: Amir er en lærer, men han kjøper en bok.
+  explanation_md: "Fjern en foran lærer fordi lærer viser til Amirs yrke etter er. Behold en foran bok fordi bok viser til én ting som kan telles."
   derived_from:
   - section_id: one-meaning-several-zero-article-patterns
   tokens:
@@ -427,109 +478,346 @@
   - token_id: repair-9
     text: bok.
   error_token_id: repair-3
-  feedback: Remove en before lærer because lærer names Amir's role after er; keep
-    en before bok because bok is one ordinary countable object.
+  feedback: Fjern «en» foran lærer fordi lærer viser til Amirs yrke etter er. Behold «en» foran bok fordi bok viser til én tellbar ting.
 - handle: build_study_evening_message
   op: write
   objective: obj-zero-article-01
   bloom: apply
-  prompt_md: Write a connected Norwegian planning message for a study evening at the
-    library using all six facts below. Use no article in the taught role, language,
-    sport or game, mass-noun, transport, and indefinite-plural patterns. - Mina works
-    as a teacher during the evening. - Amir writes Norwegian for the group. - The
-    students play chess during the break. - The group has coffee and bread. - They
-    come to the library by train, using med tog. - They need cups.
+  prompt_md: 'Write a short planning message to the study group with the details about Mina, Amir, and the food. Use natural forms from the lesson.'
+  stimulus:
+  - kind: dialogue
+    turns:
+    - speaker: Context
+      text_md: 'Mina — yrke: lærer. Amir — språk han skriver for gruppa: norsk. Servering til gruppa: kaffe og brød.'
+  explanation_md: "Substantiv for yrke, språk og mengder står her uten artikkel."
   derived_from:
   - section_id: cumulative-transfer-planning-a-study-evening
   response_language: 'no'
-  min_words: 25
-  max_words: 60
-  judge_prompt: Check the Norwegian planning message against all supplied facts and
-    report evidence for each criterion.
+  min_words: 12
+  max_words: 35
+  judge_prompt: Check the response against criteria three-zero-article-patterns and connected-study-message.
   criteria:
-  - id: six-zero-article-patterns
-    instruction: Uses no article with the supplied role, language, sport or game,
-      mass nouns, and indefinite plural, and uses med tog for transport.
+  - id: three-zero-article-patterns
+    instruction: Uses no article with the supplied role, language, and mass nouns.
   - id: connected-study-message
-    instruction: Writes a connected Norwegian planning message using all six supplied
-      facts.
+    instruction: Writes a connected Norwegian planning message using all three supplied facts.
 - handle: contrast_one_item_and_general_category
-  op: build
+  op: recall_fill
   objective: obj-zero-article-01
   bloom: apply
-  prompt_md: Build the complete set of paired Norwegian statements. Show one countable
-    item versus several items, a sport versus its equipment, and a drink in general
-    versus one serving.
+  prompt_md: 'Complete the sentences so they fit the meaning in each situation: one item or several items, a sport or equipment, and drink in general or one serving.'
+  stimulus:
+  - kind: dialogue
+    turns:
+    - speaker: Context
+      text_md: "Nora kjøper én kopp til én gjest og deretter flere kopper til gruppa. Kaffe er hverdagsdrikken hennes. På kafeen bestiller Amir én porsjon kaffe."
+  explanation_md: "Ubestemt flertall, idretter og mengder står uten artikkel. En artikkel viser til én ting eller én porsjon."
   derived_from:
   - section_id: cumulative-transfer-planning-a-study-evening
-  tokens:
-  - token_id: contrast-1
-    text: De
-  - token_id: contrast-2
-    text: tar
-  - token_id: contrast-3
-    text: med
-  - token_id: contrast-4
-    text: en
-  - token_id: contrast-5
-    text: kopp.
-  - token_id: contrast-6
-    text: De
-  - token_id: contrast-7
-    text: tar
-  - token_id: contrast-8
-    text: med
-  - token_id: contrast-9
-    text: kopper.
-  - token_id: contrast-10
-    text: Vi
-  - token_id: contrast-11
-    text: spiller
-  - token_id: contrast-12
-    text: håndball.
-  - token_id: contrast-13
-    text: Nora
-  - token_id: contrast-14
-    text: kjøper
-  - token_id: contrast-15
-    text: en
-  - token_id: contrast-16
-    text: fotball.
-  - token_id: contrast-17
-    text: Hun
-  - token_id: contrast-18
-    text: liker
-  - token_id: contrast-19
-    text: te.
-  - token_id: contrast-20
-    text: Amir
-  - token_id: contrast-21
-    text: bestiller
-  - token_id: contrast-22
-    text: en
-  - token_id: contrast-23
-    text: kaffe.
-  answer_order:
-  - contrast-1
-  - contrast-2
-  - contrast-3
-  - contrast-4
-  - contrast-5
-  - contrast-6
-  - contrast-7
-  - contrast-8
-  - contrast-9
-  - contrast-10
-  - contrast-11
-  - contrast-12
-  - contrast-13
-  - contrast-14
-  - contrast-15
-  - contrast-16
-  - contrast-17
-  - contrast-18
-  - contrast-19
-  - contrast-20
-  - contrast-21
-  - contrast-22
-  - contrast-23
+  audio_target: Nora kjøper en kopp til gjesten. Nora kjøper kopper til gjestene. Vi spiller håndball hver uke. Nora kjøper en håndball til laget. Hun drikker kaffe hver morgen. Amir bestiller en kaffe på kafeen.
+  segments:
+  - text_md: 'Nora kjøper '
+  - blank_id: one-cup
+    options:
+    - en kopp
+    - kopper
+    answer_index: 0
+  - text_md: ' til gjesten. Nora kjøper '
+  - blank_id: several-cups
+    options:
+    - en kopp
+    - kopper
+    answer_index: 1
+  - text_md: ' til gjestene. Vi spiller '
+  - blank_id: sport-or-ball
+    options:
+    - en håndball
+    - håndball
+    answer_index: 1
+  - text_md: ' hver uke. Nora kjøper '
+  - blank_id: equipment
+    options:
+    - en håndball
+    - håndball
+    answer_index: 0
+  - text_md: ' til laget. Hun drikker '
+  - blank_id: general-drink
+    options:
+    - kaffe
+    - en kaffe
+    answer_index: 0
+  - text_md: ' hver morgen. Amir bestiller '
+  - blank_id: one-serving
+    options:
+    - kaffe
+    - en kaffe
+    answer_index: 1
+  - text_md: ' på kafeen.'
+- handle: review_role_zero_article
+  op: recall_fill
+  objective: obj-zero-article-01
+  bloom: apply
+  prompt_md: 'Complete each sentence about jobs with the correct form.'
+  stimulus:
+  - kind: dialogue
+    turns:
+    - speaker: Sara
+      text_md: "Hvem er de nye frivillige?"
+    - speaker: Jonas
+      text_md: "La oss skrive presentasjonene deres."
+  explanation_md: "Substantiv som viser til en rolle, står vanligvis uten artikkel etter er, blir eller jobber som."
+  derived_from:
+  - section_id: roles-and-occupations
+  audio_target: Sara arbeider som lege. Jonas blir elektriker. Maja er student.
+  segments:
+  - text_md: 'Sara arbeider som '
+  - blank_id: review-role-sara
+    options:
+    - lege
+    - en lege
+    answer_index: 0
+  - text_md: '. Jonas blir '
+  - blank_id: review-role-jonas
+    options:
+    - en elektriker
+    - elektriker
+    answer_index: 1
+  - text_md: '. Maja er '
+  - blank_id: review-role-maja
+    options:
+    - student
+    - en student
+    answer_index: 0
+  - text_md: .
+- handle: review_language_zero_article
+  op: recall_fill
+  objective: obj-zero-article-01
+  bloom: apply
+  prompt_md: 'Complete each sentence about language with the correct form.'
+  stimulus:
+  - kind: dialogue
+    turns:
+    - speaker: Lea
+      text_md: "Hvilke språk bruker gruppa?"
+    - speaker: Omar
+      text_md: "La oss beskrive språktreningen deres."
+  explanation_md: "Språknavn står vanligvis uten artikkel."
+  derived_from:
+  - section_id: languages
+  audio_target: Lea lærer fransk. Omar snakker somali. Kan du skrive tysk? Vi forstår svensk. De leser engelsk hjemme.
+  segments:
+  - text_md: 'Lea lærer '
+  - blank_id: review-language-lea
+    options:
+    - fransk
+    - et fransk
+    answer_index: 0
+  - text_md: '. Omar snakker '
+  - blank_id: review-language-omar
+    options:
+    - somali
+    - et somali
+    answer_index: 0
+  - text_md: '. Kan du skrive '
+  - blank_id: review-language-write
+    options:
+    - et tysk
+    - tysk
+    answer_index: 1
+  - text_md: '? Vi forstår '
+  - blank_id: review-language-understand
+    options:
+    - et svensk
+    - svensk
+    answer_index: 1
+  - text_md: '. De leser '
+  - blank_id: review-language-read
+    options:
+    - engelsk
+    - et engelsk
+    answer_index: 0
+  - text_md: ' hjemme.'
+- handle: review_sport_zero_article
+  op: recall_fill
+  objective: obj-zero-article-01
+  bloom: apply
+  prompt_md: 'Complete each new sentence about sports with the correct form.'
+  stimulus:
+  - kind: dialogue
+    turns:
+    - speaker: Context
+      text_md: "Nye situasjoner om idrett."
+  explanation_md: "Idrettsnavn står vanligvis uten artikkel etter spille, gå på ski eller trene."
+  derived_from:
+  - section_id: sports-and-activities
+  audio_target: Laget spiller volleyball. Barna spiller innebandy etter skolen. Lea spiller tennis på tirsdager. Isak går på ski om vinteren. Maja trener karate to ganger i uka.
+  segments:
+  - text_md: 'Laget spiller '
+  - blank_id: review-sport-football
+    options:
+    - volleyball
+    - en volleyball
+    answer_index: 0
+  - text_md: '. Barna spiller '
+  - blank_id: review-sport-handball
+    options:
+    - innebandy
+    - en innebandy
+    answer_index: 0
+  - text_md: '. Lea spiller '
+  - blank_id: review-sport-chess
+    options:
+    - en tennis
+    - tennis
+    answer_index: 1
+  - text_md: ' på tirsdager. Isak går på '
+  - blank_id: review-sport-ski
+    options:
+    - en ski
+    - ski
+    answer_index: 1
+  - text_md: ' om vinteren. Maja trener '
+  - blank_id: review-sport-karate
+    options:
+    - karate
+    - en karate
+    answer_index: 0
+  - text_md: ' to ganger i uka.'
+- handle: review_mass_noun_zero_article
+  op: recall_fill
+  objective: obj-zero-article-01
+  bloom: apply
+  prompt_md: 'Complete each sentence about food or drink with the correct form.'
+  stimulus:
+  - kind: dialogue
+    turns:
+    - speaker: Nora
+      text_md: "Hva trenger vi til frokost og baking?"
+    - speaker: Amir
+      text_md: "La oss oppdatere handlelista."
+  explanation_md: "Mengdesubstantiv står vanligvis uten artikkel når de viser til stoff eller en uspesifisert mengde."
+  derived_from:
+  - section_id: mass-nouns-food-drink-and-other-substances
+  audio_target: Vi trenger sukker til kaken. Barna drikker melk til frokost. Hun bruker smør i panna. Amir kjøper mel til brødet.
+  segments:
+  - text_md: 'Vi trenger '
+  - blank_id: review-mass-sugar
+    options:
+    - sukker
+    - et sukker
+    answer_index: 0
+  - text_md: ' til kaken. Barna drikker '
+  - blank_id: review-mass-milk
+    options:
+    - melk
+    - en melk
+    answer_index: 0
+  - text_md: ' til frokost. Hun bruker '
+  - blank_id: review-mass-butter
+    options:
+    - et smør
+    - smør
+    answer_index: 1
+  - text_md: ' i panna. Amir kjøper '
+  - blank_id: review-mass-flour
+    options:
+    - et mel
+    - mel
+    answer_index: 1
+  - text_md: ' til brødet.'
+- handle: review_transport_zero_article
+  op: recall_fill
+  objective: obj-zero-article-01
+  bloom: apply
+  prompt_md: 'Say how each person travels. Give the mode of transport, not a specific vehicle.'
+  stimulus:
+  - kind: dialogue
+    turns:
+    - speaker: Mina
+      text_md: Sara velger fly som reisemåte til Bergen. Liv sykler til trening. Buss 12 går til jobben, og Mina tar den.
+    - speaker: Jonas
+      text_md: Jonas kjører bil til butikken. Vi reiser med tog til Lillehammer.
+  explanation_md: Uttrykkene «med buss», «med tog», «med bil», «med fly» og «på sykkel» angir reisemåte.
+  derived_from:
+  - section_id: taught-transport-expressions
+  audio_target: Sara reiser med fly til Bergen. Liv kommer på sykkel til trening. Mina drar med buss til jobb. Jonas drar med bil til butikken. Vi reiser med tog til Lillehammer.
+  segments:
+  - text_md: 'Sara reiser '
+  - blank_id: review-transport-plane
+    options:
+    - med flyet
+    - med fly
+    answer_index: 1
+  - text_md: ' til Bergen. Liv kommer '
+  - blank_id: review-transport-bike
+    options:
+    - på sykkel
+    - på sykkelen
+    answer_index: 0
+  - text_md: ' til trening. Mina drar '
+  - blank_id: review-transport-bus
+    options:
+    - med bussen
+    - med buss
+    answer_index: 1
+  - text_md: ' til jobb. Jonas drar '
+  - blank_id: review-transport-car
+    options:
+    - med bil
+    - med bilen
+    answer_index: 0
+  - text_md: ' til butikken. Vi reiser '
+  - blank_id: review-transport-train
+    options:
+    - med tog
+    - med toget
+    answer_index: 0
+  - text_md: ' til Lillehammer.'
+- handle: review_indefinite_plural_zero_article
+  op: recall_fill
+  objective: obj-zero-article-01
+  bloom: apply
+  prompt_md: 'Complete the sentences with the correct indefinite plural form.'
+  stimulus:
+  - kind: dialogue
+    turns:
+    - speaker: Nora
+      text_md: "Hva skal du lese på toget, og hva trenger vi til sammenkomsten?"
+    - speaker: Amir
+      text_md: "Jeg leser [blank]. Vi trenger [blank]. Jeg tar med [blank]. Det kommer [blank]. Jeg kjøper [blank]."
+  explanation_md: "Ubestemte substantiv i flertall står uten artikkel."
+  derived_from:
+  - section_id: indefinite-plural-nouns
+  audio_target: Jeg leser aviser. Vi trenger stoler. Jeg tar med flasker. Det kommer gjester. Jeg kjøper bananer.
+  segments:
+  - text_md: 'Jeg leser '
+  - blank_id: review-plural-newspapers
+    options:
+    - aviser
+    - en avis
+    answer_index: 0
+  - text_md: '. Vi trenger '
+  - blank_id: review-plural-chairs
+    options:
+    - stoler
+    - en stol
+    answer_index: 0
+  - text_md: '. Jeg tar med '
+  - blank_id: review-plural-bottles
+    options:
+    - en flaske
+    - flasker
+    answer_index: 1
+  - text_md: '. Det kommer '
+  - blank_id: review-plural-guests
+    options:
+    - en gjest
+    - gjester
+    answer_index: 1
+  - text_md: '. Jeg kjøper '
+  - blank_id: review-plural-bananas
+    options:
+    - bananer
+    - en banan
+    answer_index: 0
+  - text_md: .

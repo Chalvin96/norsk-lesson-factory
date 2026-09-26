@@ -2,141 +2,150 @@
   op: choose
   objective: obj-two-objects-or-prepositional-recipient-01
   bloom: understand
-  prompt_md: Read these Norwegian office sentences and choose the interpretation that
-    correctly identifies the recipient and the theme. The recipient is the person
-    who receives something; the theme is the thing given or sent. Jonas gir Nora nøkkelen.
-    (Jonas gives Nora the key.) Jeg sender henne boka. (I send her the book.)
+  prompt_md: "Choose the correct description."
   derived_from:
   - section_id: two-participants-after-the-verb
-  stem_md: Which option correctly identifies the recipient and the theme in both sentences?
+  stem_md: På kontoret gir Jonas Nora nøkkelen. Jeg sender henne boka.
   options:
-  - id: roles-reversed
-    text: Nøkkelen and boka are recipients; Nora and henne are themes.
+  - id: first-sentence-reversed
+    text: Nora og boka er mottakere; nøkkelen og «henne» er temaer.
     correct: false
-    why: The objects are themes, not recipients, in these sentences.
-  - id: mixed-roles
-    text: Nora is a recipient and nøkkelen is a recipient; henne and boka are themes.
+    why: Dette identifiserer rollene riktig bare i den første setningen.
+  - id: second-sentence-reversed
+    text: Nøkkelen og «henne» er mottakere; Nora og boka er temaer.
     correct: false
-    why: Nøkkelen is the theme in the first sentence, and henne is the recipient in
-      the second.
-  - id: no-recipient
-    text: The elements after gi and sende are both themes, so no recipient is identified.
-    correct: false
-    why: The first element after the verb identifies the recipient.
+    why: Dette identifiserer rollene riktig bare i den andre setningen.
   - id: roles-correct
-    text: Nora and henne are recipients; nøkkelen and boka are themes.
+    text: Nora og henne er mottakere; nøkkelen og boka er temaer.
     correct: true
-    why: Nora and henne are the first elements after gir or sender; nøkkelen and boka
-      follow as themes.
+    why: Nora og «henne» mottar nøkkelen og boka.
+  - id: roles-reversed
+    text: Nora og henne er temaer; nøkkelen og boka er mottakere.
+    correct: false
+    why: Dette bytter om på personene som mottar noe, og tingene som blir gitt.
+  explanation_md: "Nora får nøkkelen, og henne viser til personen som får boka."
 - handle: match_roles_across_frames
   op: match_pairs
   objective: obj-two-objects-or-prepositional-recipient-01
-  bloom: remember
-  prompt_md: Match each Norwegian sentence with the sentence describing the same transfer
-    in the other frame. Track both the recipient and the theme.
-  explanation_md: "The two-object frame places recipient before theme; the til frame places the theme before til + recipient."
+  bloom: understand
+  prompt_md: "Match each sentence with two objects to the expression with «til» that has the same recipient and item. Identify the person who gets the thing and the thing being transferred."
+  explanation_md: "I setningen med to objekter står mottakeren før temaet. Med til
+    kommer temaet før til + mottaker. Den som gir, gjentas ikke."
   derived_from:
   - section_id: frame-2-theme-before-til-recipient
   left:
-  - left_id: left-1
+  - left_id: left-key-to-nora
     text: Jonas gir Nora nøkkelen.
-  - left_id: left-2
-    text: Mari sender Jonas adressen.
+  - left_id: left-key-to-jonas
+    text: Nora gir Jonas nøkkelen.
   right:
-  - right_id: right-1
-    text: Jonas gir nøkkelen til Nora.
-  - right_id: right-2
-    text: Mari sender adressen til Jonas.
+  - right_id: right-key-to-nora
+    text: nøkkelen til Nora
+  - right_id: right-key-to-jonas
+    text: nøkkelen til Jonas
   pairs:
-  - left_id: left-1
-    right_id: right-1
-  - left_id: left-2
-    right_id: right-2
+  - left_id: left-key-to-nora
+    right_id: right-key-to-nora
+  - left_id: left-key-to-jonas
+    right_id: right-key-to-jonas
 - handle: choose_licensed_recipient_frame
   op: choose
   objective: obj-two-objects-or-prepositional-recipient-01
   bloom: understand
-  prompt_md: Choose one complete Norwegian sentence. Its first clause must use verb
-    + recipient + theme without til, and its second clause must use verb + theme +
-    til + recipient. Keep both clauses correctly ordered.
+  prompt_md: "Choose the correctly formed message."
   derived_from:
   - section_id: choosing-the-frame
-  stem_md: Which complete sentence uses both licensed frames in the required order?
+  stem_md: "Before the meeting: Nora skal få nøkkelen. Jeg skal få bildet. Use the pattern without «til» first, then the pattern with «til»."
   options:
-  - id: til-before-theme
-    text: Gi til Nora nøkkelen, og send bildet til meg.
+  - id: wrong-first-frame
+    text: Gi nøkkelen Nora, og send bildet til meg.
     correct: false
-    why: The first clause incorrectly puts til + recipient before the theme.
-  - id: recipient-first-twice
-    text: Gi Nora nøkkelen, og send meg bildet.
-    correct: false
-    why: The second clause uses recipient before theme instead of theme before til
-      + recipient.
+    why: Without til, the first clause puts the theme before the recipient.
   - id: both-licensed
     text: Gi Nora nøkkelen, og send bildet til meg.
     correct: true
-    why: The first clause puts the recipient before the theme without til; the second
-      puts the theme before til + recipient.
-  - id: mixed-second-frame
+    why: The first clause has recipient before theme; the second has theme
+      before til + recipient.
+  - id: til-before-theme
+    text: Gi til Nora nøkkelen, og send bildet til meg.
+    correct: false
+    why: The first clause puts til + recipient before the theme.
+  - id: recipient-first-with-til
     text: Gi Nora nøkkelen, og send til meg bildet.
     correct: false
-    why: The second clause mixes til + recipient with the wrong element order.
+    why: The second clause puts til + recipient before the theme.
+  explanation_md: "Uten til står mottaker før tema. Med til står tema før til + mottaker."
 - handle: transform_to_til_recipient
   op: build
   objective: obj-two-objects-or-prepositional-recipient-01
   bloom: apply
-  prompt_md: 'Rewrite the Norwegian sentence as a til-recipient sentence. Keep Mari,
-    Jonas, the address, and the sending event unchanged. Use theme + til + recipient
-    order. Source: Mari sender Jonas adressen. (Mari sends Jonas the address.)'
-  derived_from:
-  - section_id: changing-from-one-frame-to-the-other
-  tokens:
-  - token_id: tok-mari
-    text: Mari
-  - token_id: tok-sender
-    text: sender
-  - token_id: tok-adressen
-    text: adressen
-  - token_id: tok-til
-    text: til
-  - token_id: tok-jonas
-    text: Jonas.
-  answer_order:
-  - tok-mari
-  - tok-sender
-  - tok-adressen
-  - tok-til
-  - tok-jonas
-- handle: transform_to_two_object_frame
-  op: build
-  objective: obj-two-objects-or-prepositional-recipient-01
-  bloom: apply
-  prompt_md: 'Rewrite the Norwegian sentence without til. Keep Jonas, henne, the key,
-    and the giving event unchanged. Put the recipient before the theme. Source: Jonas
-    gir nøkkelen til henne. (Jonas gives the key to her.)'
+  prompt_md: "Rewrite the sentence with «til»."
+  stimulus:
+  - kind: dialogue
+    turns:
+    - speaker: Context
+      text_md: 'Utgangspunkt: Jonas sender Nora en melding. Skriv setningen om med
+        «til».'
+  explanation_md: "Temaet står før til + mottaker."
   derived_from:
   - section_id: changing-from-one-frame-to-the-other
   tokens:
   - token_id: tok-jonas
     text: Jonas
-  - token_id: tok-gir
-    text: gir
-  - token_id: tok-henne
-    text: henne
-  - token_id: tok-nokkelen
-    text: nøkkelen.
+  - token_id: tok-sender
+    text: sender
+  - token_id: tok-en-melding
+    text: en melding
+  - token_id: tok-til
+    text: til
+  - token_id: tok-nora
+    text: Nora.
   answer_order:
   - tok-jonas
+  - tok-sender
+  - tok-en-melding
+  - tok-til
+  - tok-nora
+- handle: transform_to_two_object_frame
+  op: build
+  objective: obj-two-objects-or-prepositional-recipient-01
+  bloom: apply
+  prompt_md: "Rewrite the sentence without «til»."
+  stimulus:
+  - kind: dialogue
+    turns:
+    - speaker: Context
+      text_md: 'Utgangspunkt: Maja gir boka til Jonas. Skriv setningen om uten «til».'
+  explanation_md: "Uten til står mottakeren før temaet."
+  derived_from:
+  - section_id: changing-from-one-frame-to-the-other
+  tokens:
+  - token_id: tok-maja
+    text: Maja
+  - token_id: tok-gir
+    text: gir
+  - token_id: tok-jonas-recipient
+    text: Jonas
+  - token_id: tok-boka
+    text: boka.
+  answer_order:
+  - tok-maja
   - tok-gir
-  - tok-henne
-  - tok-nokkelen
+  - tok-jonas-recipient
+  - tok-boka
 - handle: complete_office_transfers
   op: build
   objective: obj-two-objects-or-prepositional-recipient-01
   bloom: apply
-  prompt_md: 'Complete Mari''s reply in the office exchange. Nora says: Tusen takk.
-    Kan du sende Jonas en melding også? Mari answers: Ja, jeg ... med en gang. Build
-    the complete reply using theme + til + recipient order, and use ham for Jonas.'
+  prompt_md: "Build Jonas's full reply with «til». Use «henne» for Mari."
+  stimulus:
+  - kind: dialogue
+    turns:
+    - speaker: Nora
+      text_md: Kan du sende Mari et bilde også?
+    - speaker: Jonas
+      text_md: Ja, jeg … i kveld.
+  explanation_md: "Et bilde er temaet, og til henne viser at Mari er mottakeren."
   derived_from:
   - section_id: returning-to-the-office
   tokens:
@@ -146,38 +155,41 @@
     text: jeg
   - token_id: tok-sender
     text: sender
-  - token_id: tok-en-1
-    text: en
-  - token_id: tok-melding
-    text: melding
+  - token_id: tok-et
+    text: et
+  - token_id: tok-bilde
+    text: bilde
   - token_id: tok-til
     text: til
-  - token_id: tok-ham
-    text: ham
-  - token_id: tok-med
-    text: med
-  - token_id: tok-en-2
-    text: en
-  - token_id: tok-gang
-    text: gang.
+  - token_id: tok-henne
+    text: henne
+  - token_id: tok-i
+    text: i
+  - token_id: tok-kveld
+    text: kveld.
   answer_order:
   - tok-ja
   - tok-jeg
   - tok-sender
-  - tok-en-1
-  - tok-melding
+  - tok-et
+  - tok-bilde
   - tok-til
-  - tok-ham
-  - tok-med
-  - tok-en-2
-  - tok-gang
+  - tok-henne
+  - tok-i
+  - tok-kveld
 - handle: build_frame_from_transfer_context
   op: build
   objective: obj-two-objects-or-prepositional-recipient-01
   bloom: apply
-  prompt_md: 'At a hotel, the receptionist gives the guest the receipt. Build one
-    complete Norwegian sentence using the two-object frame: verb + recipient + theme,
-    without til.'
+  prompt_md: "Put together the whole sentence in Norwegian without «til»."
+  stimulus:
+  - kind: dialogue
+    turns:
+    - speaker: Resepsjonisten
+      text_md: «Vær så god, her er kvitteringen.»
+    - speaker: Gjesten
+      text_md: «Tusen takk!»
+  explanation_md: "Uten til kommer gjesten før kvitteringen."
   derived_from:
   - section_id: using-the-same-patterns-elsewhere
   tokens:
@@ -198,57 +210,162 @@
   op: write
   objective: obj-two-objects-or-prepositional-recipient-01
   bloom: apply
-  prompt_md: 'In Norwegian, write four short sentences about Lea finding Emil''s backpack
-    at a café and contacting him. Mention the backpack, a message, the number, and
-    the receipt. Alternate the frames exactly: sentences 1 and 3 use verb + recipient
-    + theme without til; sentences 2 and 4 use verb + theme + til + recipient. Make
-    clear who receives each item, and use original café wording throughout.'
+  prompt_md: "Message from Emil: «Hei, Lea! Jeg glemte ryggsekken min på Kafé Sol. Kan du be den ansatte sende meg en melding? Send også telefonnummeret til meg. Den ansatte kan gi deg kvitteringen.» Write a message to the employee. Say that you are sending Emil the phone number. Ask the employee to send Emil a message about the backpack and give you the receipt. Use one sentence with two objects for the phone number and one sentence with «til» for the message."
   derived_from:
   - section_id: cumulative-transfer-a-forgotten-backpack
   response_language: 'no'
-  min_words: 20
-  max_words: 50
-  judge_prompt: Check exactly four Norwegian sentences against the task and report
-    evidence for each criterion. Accept natural Bokmål wording and inflection for
-    the listed items, including ryggsekken or sekken for the backpack and nummeret
-    for the number. Require clear recipients and themes, the specified alternating
-    frame order, and a new café context rather than copied office wording.
+  min_words: 25
+  max_words: 45
+  judge_prompt: "Evaluate criteria cafe-message-purpose, cafe-transfer-facts, cafe-recipient-frames as gating criteria. Report a verdict and evidence for every criterion id."
   criteria:
-  - id: cafe-who-receives-what
-    instruction: Makes it clear who receives each of the backpack, message, number,
-      and receipt.
-  - id: cafe-alternating-order
-    instruction: Uses recipient before theme without til in sentences 1 and 3, and
-      theme before til + recipient in sentences 2 and 4.
-  - id: cafe-transfer-accuracy
-    instruction: Uses accurate recipient–theme frame choice and ordering in the new
-      café context.
+  - id: cafe-message-purpose
+    instruction: The response is a Norwegian message to the café employee that
+      explains what must be returned or sent and to whom, and asks the employee
+      to give the receipt to the writer.
+  - id: cafe-transfer-facts
+    instruction: The response accurately uses the supplied facts about the
+      backpack, message, phone number, and receipt without requiring invented
+      transfer details. Lea herself sends Emil the phone number; the employee sends
+      Emil a message about the backpack and gives Lea the receipt.
+  - id: cafe-recipient-frames
+    instruction: The response explicitly demonstrates both a two-object frame for
+      Lea sending Emil the phone number and a til-recipient frame for the employee
+      sending the message about the backpack to Emil; pass only when the message
+      shows who receives what in both frames.
 - handle: recall_two_recipient_frames
   op: write
   objective: obj-two-objects-or-prepositional-recipient-01
   bloom: apply
-  prompt_md: 'Without looking back, write in Norwegian the two ordering patterns for
-    gi and sende. Then write two new Norwegian sentences about one transfer, such
-    as sending the address to the customer: first put the recipient before the theme
-    without til; then put the theme before til + recipient. Keep the same recipient
-    and theme in both sentences.'
+  prompt_md: "A classmate missed the explanation of the two recipient patterns. Write a note explaining both. Use the same transfer in both examples: the teacher sends the student a document, first without «til» and then with «til»."
   derived_from:
   - section_id: short-review
   response_language: 'no'
-  min_words: 15
-  max_words: 45
-  judge_prompt: Check the response against the task and report evidence for each criterion.
-    Accept equivalent Norwegian wording for the labels recipient and theme, but require
-    both structural orders and the Norwegian function words uten til and til. The
-    two example sentences must describe the same new transfer and must not copy a
-    complete sentence from the lesson.
+  min_words: 20
+  max_words: 40
+  judge_prompt: "Evaluate criteria note-audience-purpose, two-object-pattern, til-pattern, same-transfer-two-frames. Report a verdict and evidence for every criterion id. Add no requirements beyond those criteria."
   criteria:
+  - id: note-audience-purpose
+    instruction: The response is a Norwegian study note that helps the classmate
+      understand the two recipient patterns.
   - id: two-object-pattern
-    instruction: States in Norwegian the pattern verb + mottaker + tema, uten til,
-      or an equivalent Norwegian formulation.
+    instruction: The note explains or demonstrates that the recipient precedes
+      the theme when til is absent.
   - id: til-pattern
-    instruction: States in Norwegian the pattern verb + tema + til + mottaker, or
-      an equivalent Norwegian formulation.
+    instruction: The note explains or demonstrates that the theme precedes til +
+      recipient.
   - id: same-transfer-two-frames
-    instruction: Produces two Norwegian sentences about the same transfer, with recipient
-      before theme in the first and theme before til + recipient in the second.
+    instruction: The examples preserve læreren as sender, eleven as recipient,
+      and dokumentet as theme in both frames.
+- handle: review_identify_recipient_theme
+  op: choose
+  objective: obj-two-objects-or-prepositional-recipient-01
+  bloom: understand
+  prompt_md: Who receives the confirmation, and what is sent?
+  derived_from:
+  - section_id: short-review
+  stem_md: På hotellet sender resepsjonisten en bekreftelse til gjesten.
+  options:
+  - id: confirmation-recipient
+    text: Mottaker = en bekreftelse; tema = gjesten.
+    correct: false
+    why: Dette bytter om på mottakeren og det som blir sendt.
+  - id: receptionist-recipient
+    text: Mottaker = resepsjonisten; tema = en bekreftelse.
+    correct: false
+    why: Resepsjonisten sender bekreftelsen, men mottar den ikke.
+  - id: guest-recipient
+    text: Mottaker = gjesten; tema = en bekreftelse.
+    correct: true
+    why: Gjesten mottar bekreftelsen.
+  explanation_md: «Til gjesten» viser mottakeren; «en bekreftelse» er det som
+    sendes.
+- handle: review_order_without_til
+  op: choose
+  objective: obj-two-objects-or-prepositional-recipient-01
+  bloom: apply
+  prompt_md: "Choose the correct reply without «til»."
+  derived_from:
+  - section_id: short-review
+  stem_md: "Message from Sara: «Jeg trenger kartet før turen.» Reply: «Klart. Jeg sender
+    …»"
+  options:
+  - id: til-recipient-theme
+    text: til deg kartet i kveld.
+    correct: false
+    why: This adds til but leaves the marked recipient before the theme.
+  - id: recipient-theme
+    text: deg kartet i kveld.
+    correct: true
+    why: Without til, the recipient deg comes before the theme kartet.
+  - id: theme-recipient
+    text: kartet deg i kveld.
+    correct: false
+    why: This puts the theme before an unmarked recipient.
+  explanation_md: "Uten til kommer sender, mottaker og tema i denne rekkefølgen."
+- handle: review_order_with_til
+  op: choose
+  objective: obj-two-objects-or-prepositional-recipient-01
+  bloom: apply
+  prompt_md: "Choose the correct reply with «til»."
+  derived_from:
+  - section_id: short-review
+  stem_md: "Message from Ali: «Kunden venter på kontrakten.» Reply: «Jeg sender …»"
+  options:
+  - id: til-recipient-theme
+    text: til kunden kontrakten nå.
+    correct: false
+    why: This puts til + recipient before the theme.
+  - id: recipient-til-theme
+    text: kunden til kontrakten nå.
+    correct: false
+    why: This incorrectly marks the theme with til.
+  - id: theme-til-recipient
+    text: kontrakten til kunden nå.
+    correct: true
+    why: The theme kontrakten comes before til + recipient.
+  explanation_md: "Med til står temaet før til + mottaker."
+- handle: review_preserve_transfer_across_frames
+  op: choose
+  objective: obj-two-objects-or-prepositional-recipient-01
+  bloom: apply
+  prompt_md: "Choose the sentence that describes the same transfer."
+  derived_from:
+  - section_id: short-review
+  stem_md: "Starting sentence: «Vi gir barnet maten.» Write the same action with «til»."
+  options:
+  - id: wrong-til-order
+    text: Vi gir til barnet maten.
+    correct: false
+    why: This preserves the roles but puts til + recipient before the theme.
+  - id: same-transfer
+    text: Vi gir maten til barnet.
+    correct: true
+    why: Barnet remains the recipient, and maten remains the theme.
+  - id: roles-reversed
+    text: Vi gir barnet til maten.
+    correct: false
+    why: This marks maten as though it were the recipient.
+  explanation_md: "Når vi bytter mønster, endres rekkefølgen, men ikke hvem som får
+    hva."
+- handle: review_choose_frame_from_context
+  op: choose
+  objective: obj-two-objects-or-prepositional-recipient-01
+  bloom: apply
+  prompt_md: "Choose the reply with «til» that has the correct word order."
+  derived_from:
+  - section_id: short-review
+  stem_md: "Nora: «Hva sender du til Dina?» Jonas: «Et kart.»"
+  options:
+  - id: mixed-order
+    text: Jeg sender til Dina kartet først.
+    correct: false
+    why: «Kartet» er temaet, og «til Dina» er mottakeren. Med «til» står temaet først.
+  - id: theme-first-til
+    text: Jeg sender kartet til Dina først.
+    correct: true
+    why: Med «til» står temaet «adressen» før mottakeren.
+  - id: recipient-first
+    text: Jeg sender Dina kartet først.
+    correct: false
+    why: Her mangler «til», og mottakeren står før temaet.
+  explanation_md: "Med til står temaet før til + mottaker."

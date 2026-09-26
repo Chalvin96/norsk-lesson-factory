@@ -438,7 +438,7 @@ Use situations such as calling a colleague, preparing lunch, reviewing a documen
 
 **Complete Nora and Emil’s plan**
 
-Continue the office story with short written lines about what Nora and Emil can do before the bus leaves and what they can do during the journey. Include one positive and one negative use of each target expression.
+Nora and Emil leave the office at 15.55, and the bus leaves at 16.00. Write that they do not manage to print a document before departure, then that they have time to read during the journey.
 
 Your response should connect bus-related cutoffs with **rekke å** and periods of availability with **ha tid til å**, without treating the expressions as interchangeable.
 
@@ -449,3 +449,19 @@ Your response should connect bus-related cutoffs with **rekke å** and periods o
 Without looking back, write the two Norwegian frames. Then write one sentence about completing an action before a cutoff and one sentence about having time available for an activity. Make each expression fit its context clearly in Norwegian.
 
 {{exercise: final_retrieval}}
+
+## Repetisjon {#repetisjon role=recap objectives=obj-rekke-aa-or-ha-tid-til-aa-01}
+
+{{exercise: distinguish_rekke_ha_tid}}
+
+{{exercise: transfer_daily_priorities}}
+
+{{exercise: review_checkpoint_availability}}
+
+{{exercise: review_checkpoint_intended_perspective}}
+
+{{exercise: review_checkpoint_negative_problem}}
+
+{{exercise: review_guided_nora_emil_plan}}
+
+{{exercise: review_final_retrieval}}

@@ -47,7 +47,7 @@ success_criteria:
 exclusions:
 - open speaking assessment
 - learner-specific scoring
-approved_source_hash: 77468168068a719e6a5b6046c01cb937610db678725db67c3307c6fecdf32723
+approved_source_hash: 66d7937982537d7960eadf31f3199804fbc2bcd811f53e72315e2b364a0b4ea7
 ---
 
 # Plan — Norwegian place, direction, and location words

@@ -41,7 +41,7 @@ success_criteria:
 exclusions:
 - open speaking assessment
 - learner-specific scoring
-approved_source_hash: 57cc218be0fb2b8d0212fc2a7729ac2db9eb5119343520e3e5307b553e5b0095
+approved_source_hash: fd0203d48e5a25c44160d12f1fb154d7050929237ed7a530ce3b301f97b34efb
 ---
 
 # Plan — Using å Before the Infinitive

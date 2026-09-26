@@ -384,3 +384,9 @@ Keep each sentence focused on whether accompaniment is being caused or already e
 Without looking back, write two connected Norwegian sentences about one object: first arrange for it to accompany someone, then confirm that the person has it with them.
 
 {{exercise: retrieval_and_review}}
+
+## Repetisjon {#repetisjon role=recap objectives=obj-ta-med-or-ha-med-01}
+
+{{exercise: review_ta_med_action}}
+
+{{exercise: review_ha_med_state}}

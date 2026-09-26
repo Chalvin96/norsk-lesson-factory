@@ -586,4 +586,20 @@ In the library setting, build similar sentences without relying on wording from 
 
 Without looking back, describe three facts about Maja’s preparation: one routine, one action with a degree-and-manner expression, and one action set in a particular place or time. Then rewrite the final sentence so that its time or place expression comes first.
 
-{{exercise: final_adverb_retrieval}}
+## Repetisjon {#repetisjon role=recap objectives=obj-adverbs-time-frequency-degree-manner-place-01}
+
+{{exercise: notice_frequency_position}}
+
+{{exercise: discriminate_adverb_order}}
+
+{{exercise: revise_cafe_message}}
+
+{{exercise: review_frequency_after_the_verb}}
+
+{{exercise: review_keep_degree_together}}
+
+{{exercise: review_describe_how_it_happens}}
+
+{{exercise: review_build_the_sentence_end}}
+
+{{exercise: review_start_with_time_or_place}}

@@ -21,7 +21,7 @@ objectives:
       - apply
       - analyze
   - id: obj-adjective-agreement-02
-    statement: "Use the definite adjective ending -e after den, det, and de."
+    statement: "Use the definite adjective ending -e after den, det, and de (regular adjectives; liten has the irregular plural små)."
     bloom_targets:
       - understand
       - apply
@@ -645,3 +645,19 @@ Now imagine a different situation. Nora is helping Amir prepare a café before o
 ## Final retrieval {#final-retrieval role=recap objectives="obj-adjective-agreement-01,obj-adjective-agreement-02"}
 
 {{exercise: five-form-review}}
+
+## Repetisjon {#repetisjon role=recap objectives="obj-adjective-agreement-01,obj-adjective-agreement-02"}
+
+{{exercise: review_indefinite-room-labels}}
+
+{{exercise: review_unpacking-one-or-more}}
+
+{{exercise: review_description-position-check}}
+
+{{exercise: review_small-object-genders}}
+
+{{exercise: review_little-or-small-across-number}}
+
+{{exercise: review_known-small-furniture}}
+
+{{exercise: review_identify-the-known-object}}

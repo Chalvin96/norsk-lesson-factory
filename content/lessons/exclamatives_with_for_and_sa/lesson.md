@@ -373,3 +373,17 @@ Imagine that Amir and Nora have arrived at a friend’s birthday party. They rea
 ## Retrieval and review {#retrieval-and-review role=recap objectives=obj-exclamatives-with-for-and-sa-01}
 
 {{exercise: two_ways_to_react}}
+
+## Repetisjon {#repetisjon role=recap objectives=obj-exclamatives-with-for-and-sa-01}
+
+{{exercise: review_noun_focus_in_the_cabin}}
+
+{{exercise: review_shift_the_focus}}
+
+{{exercise: review_exclamation_not_question}}
+
+{{exercise: review_repair_mixed_reactions}}
+
+{{exercise: review_complete_the_cabin_conversation}}
+
+{{exercise: review_birthday_party_reactions}}

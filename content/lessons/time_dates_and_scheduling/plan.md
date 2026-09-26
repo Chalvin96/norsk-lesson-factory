@@ -42,7 +42,7 @@ success_criteria:
 exclusions:
 - open speaking assessment
 - learner-specific scoring
-approved_source_hash: 8fd33873b0a75ef3e6c8ffbe4ab35aa1e2d6e131491c8d16673847dbc0cd9638
+approved_source_hash: 41c8b7dc6052f8328dc08a5f53324c54f7d5c6318aa459fa002d40e0f49a5c00
 ---
 
 # Plan — Telling Time, Dates, and Simple Plans

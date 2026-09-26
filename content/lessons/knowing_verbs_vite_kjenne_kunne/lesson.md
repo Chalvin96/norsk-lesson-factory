@@ -389,9 +389,6 @@ These questions could all arise in one conversation, but they request different 
 **Checkpoint: compare matched situations**
 
 For each of several shared topics—a colleague, a town, a computer program, and a musical instrument—form or complete questions that ask separately about a fact, familiarity, and a learned ability. Keep each topic constant while changing the kind of knowing.
-
-{{exercise: checkpoint_compare_matched_situations}}
-
 ## Common mistakes {#common-mistakes role=contrast objectives=obj-knowing-verbs-vite-kjenne-kunne-01}
 
 **Using vite for a person you know**
@@ -570,4 +567,22 @@ Your exchange should use **vet** for the concert time, **kjenner** for the singe
 
 Without looking back, complete three short statements about one situation: one stating a fact someone knows, one naming a person or place they are familiar with, and one stating a learned skill they possess. Then explain briefly why each sentence requires **vite**, **kjenne**, or **kunne**.
 
-{{exercise: retrieval_review_three_kinds}}
+## Repetisjon {#repetisjon role=recap objectives=obj-knowing-verbs-vite-kjenne-kunne-01}
+
+{{exercise: notice_identity_or_familiarity}}
+
+{{exercise: select_information_or_ability}}
+
+{{exercise: discriminate_three_kinds}}
+
+{{exercise: revise_lea_message}}
+
+{{exercise: review_vite_fact}}
+
+{{exercise: review_kjenne_familiarity}}
+
+{{exercise: review_kunne_skill}}
+
+{{exercise: review_vite_or_kjenne}}
+
+{{exercise: review_vite_or_kunne}}

@@ -336,3 +336,13 @@ Imagine that two colleagues are organizing a work trip. They need to identify th
 ## Short review {#short-review role=recap objectives=obj-preposition-stranding-01}
 
 {{exercise: retrieve_end_position_pattern}}
+
+## Repetisjon {#repetisjon role=recap objectives=obj-preposition-stranding-01}
+
+{{exercise: review_notice_question_links}}
+
+{{exercise: review_complete_stranded_prepositions_in_questions}}
+
+{{exercise: review_complete_relative_clauses_with_prepositions}}
+
+{{exercise: review_avoid_repeated_pronoun}}

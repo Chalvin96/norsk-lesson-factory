@@ -46,7 +46,7 @@ success_criteria:
 exclusions:
 - open speaking assessment
 - learner-specific scoring
-approved_source_hash: 4522707a19f82a679d6f78a32cf7c22433c550961c2b63f967dd0d29637ba496
+approved_source_hash: b8232c0074591bb761e77e125dffa3b7616674d13df87da8e20935f61e30c1a5
 ---
 
 # Plan — Invitere og svare — invite someone and respond

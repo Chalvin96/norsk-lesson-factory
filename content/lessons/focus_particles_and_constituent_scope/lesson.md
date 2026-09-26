@@ -439,3 +439,13 @@ Now move away from the cabin. Colleagues are planning a picnic. Some employees a
 ## Retrieval review {#retrieval-review role=recap objectives=obj-focus-particles-and-constituent-scope-01}
 
 {{exercise: retrieve_focus_particle_placement}}
+
+## Repetisjon {#repetisjon role=recap objectives=obj-focus-particles-and-constituent-scope-01}
+
+{{exercise: review_bare_purchase_scope}}
+
+{{exercise: review_ogsa_person_scope}}
+
+{{exercise: review_til_og_med_item_scope}}
+
+{{exercise: review_selv_meaning_contrast}}

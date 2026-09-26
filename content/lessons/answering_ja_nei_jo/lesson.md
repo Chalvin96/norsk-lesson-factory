@@ -133,9 +133,6 @@ For the simple positive questions taught here:
 - use **ja** for a positive answer;
 - use **nei** for a negative answer.
 
-## Practice: Positive question response {#positive-question-response-practice role=contrast objectives=obj-answering-ja-nei-jo-01}
-
-{{exercise: positive_question_response}}
 
 ## Why Norwegian needs jo {#why-norwegian-needs-jo role=model objectives=obj-answering-ja-nei-jo-01}
 
@@ -261,15 +258,17 @@ The full sentence makes the intended fact understandable, but **ja** misses the 
 
 ## Practice: Negative question meaning {#negative-question-meaning-practice role=contrast objectives=obj-answering-ja-nei-jo-01}
 
-{{exercise: negative_question_meaning}}
+{{exercise: notice_jo_in_dialogue}}
 
 ## Practice: Negative question response word {#negative-question-response-word-practice role=contrast objectives=obj-answering-ja-nei-jo-01}
 
-{{exercise: negative_question_response_word}}
+{{exercise: response_word_supported}}
+
+{{exercise: response_word_unsupported}}
 
 ## Practice: Negative question full response {#negative-question-full-response-practice role=contrast objectives=obj-answering-ja-nei-jo-01}
 
-{{exercise: negative_question_full_response}}
+{{exercise: choose_full_response}}
 
 ## Contradicting a negative statement {#contradicting-negative-statement role=model objectives=obj-answering-ja-nei-jo-01}
 
@@ -317,7 +316,7 @@ Do not treat **jo** as a stronger version of **ja** in every situation. Its job 
 
 ## Practice: Correcting an assumption {#correcting-an-assumption-practice role=contrast objectives=obj-answering-ja-nei-jo-01}
 
-{{exercise: correcting_an_assumption}}
+{{exercise: reply_to_emil}}
 
 ## Adding yourself with også {#adding-yourself-with-ogsa role=model objectives=obj-answering-ja-nei-jo-01}
 
@@ -366,7 +365,7 @@ For this lesson, the central meaning is simple: **også** adds something to an a
 
 ## Practice: Affirmative addition with også {#affirmative-addition-with-ogsa-practice role=contrast objectives=obj-answering-ja-nei-jo-01}
 
-{{exercise: affirmative_addition_with_ogsa}}
+{{exercise: ogsa_heller_replies}}
 
 ## Adding yourself to a negative statement with heller {#adding-yourself-with-heller role=model objectives=obj-answering-ja-nei-jo-01}
 
@@ -479,13 +478,7 @@ Or:
 
 Do not remove the negative meaning. In the full-clause pattern taught here, retain **ikke** and add **heller**.
 
-## Practice: Negative addition with heller {#negative-addition-with-heller-practice role=contrast objectives=obj-answering-ja-nei-jo-01}
 
-{{exercise: negative_addition_with_heller}}
-
-## Practice: Affirmative or negative addition {#affirmative-or-negative-addition-practice role=contrast objectives=obj-answering-ja-nei-jo-01}
-
-{{exercise: affirmative_or_negative_addition}}
 
 ## Keeping response and addition separate {#keeping-response-and-addition-separate role=contrast objectives=obj-answering-ja-nei-jo-01}
 
@@ -535,13 +528,7 @@ Nei, jeg drikker ikke kaffe. Nora drikker ikke kaffe heller.
 
 Here **nei** gives a negative answer. **Heller** then adds Nora to that negative fact.
 
-## Practice: Response then addition {#response-then-addition-practice role=contrast objectives=obj-answering-ja-nei-jo-01}
 
-{{exercise: response_then_addition}}
-
-## Practice: Addition after response {#addition-after-response-practice role=contrast objectives=obj-answering-ja-nei-jo-01}
-
-{{exercise: addition_after_response}}
 
 ## Back at the film night {#back-at-film-night role=model objectives=obj-answering-ja-nei-jo-01}
 
@@ -591,12 +578,15 @@ The final practice moves away from the film night. Four friends are planning a S
 
 ## Practice: Trip plan response transfer {#trip-plan-response-transfer-practice role=contrast objectives=obj-answering-ja-nei-jo-01}
 
-{{exercise: trip_plan_response_transfer}}
+{{exercise: cabin_trip_transfer}}
 
-## Practice: Trip plan addition transfer {#trip-plan-addition-transfer-practice role=contrast objectives=obj-answering-ja-nei-jo-01}
-
-{{exercise: trip_plan_addition_transfer}}
 
 ## Quick review {#quick-review role=recap objectives=obj-answering-ja-nei-jo-01}
 
 Without looking back, explain when this lesson uses **jo** rather than **ja**. Then respond to one simple positive question, one negative question with **ikke** that you contradict, and one negative question with **ikke** that you confirm. Finally, add yourself to one affirmative statement with **også** and one statement with **ikke** using **Ikke jeg heller**. Successful retrieval shows that you can distinguish the taught response patterns from affirmative and negative addition.
+
+{{exercise: review_response_word}}
+
+{{exercise: review_ogsa_heller}}
+
+{{exercise: review_jo_meaning}}

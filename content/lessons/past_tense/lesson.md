@@ -501,3 +501,27 @@ Imagine that a colleague asks what happened during a delayed journey yesterday. 
 ## Review: Past tense quick recall {#retrieval-review-past-tense role=recap objectives=obj-past-tense-01}
 
 {{exercise: past_tense_quick_recall}}
+
+## Repetisjon {#repetisjon role=recap objectives=obj-past-tense-01}
+
+{{exercise: discriminate_present_preteritum}}
+
+{{exercise: distinguish_subject_invariance}}
+
+{{exercise: discriminate_past_question}}
+
+{{exercise: revise_past_message}}
+
+{{exercise: review_notice_known_past_time}}
+
+{{exercise: review_form_regular_preteritum}}
+
+{{exercise: review_subject_invariance}}
+
+{{exercise: review_retrieve_common_irregular_preteritum}}
+
+{{exercise: review_maintain_preteritum_in_questions_and_negatives}}
+
+{{exercise: review_choose_tense_from_time_frame}}
+
+{{exercise: review_present_preteritum_pair}}

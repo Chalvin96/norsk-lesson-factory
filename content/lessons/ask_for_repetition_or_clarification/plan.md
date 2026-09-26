@@ -47,7 +47,7 @@ success_criteria:
 exclusions:
 - open speaking assessment
 - learner-specific scoring
-approved_source_hash: 03684acfa47ef4220977a8ae2f36d1e81f1e52d1b452b3797a4575db3490ce8c
+approved_source_hash: defb80883ea64003a574eb571d5e8170c7e5fa75e12fecb56834d73f36e1a056
 ---
 
 # Plan — Be om gjentakelse eller forklaring — ask for repetition or clarification

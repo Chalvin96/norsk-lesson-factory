@@ -2,46 +2,36 @@
   op: choose
   objective: obj-object-pronoun-position-01
   bloom: understand
-  prompt_md: Choose the one complete object-pronoun set that fits all five meeting-room
-    exchanges.
+  prompt_md: 'Choose the object pronouns that complete all the sentences.'
   derived_from:
   - section_id: what-does-the-pronoun-replace
-  stem_md: Replace the repeated object in each line. The intended meanings are calling
-    Sara, helping Jonas, having the key, having the card, and having the cups. 1.
-    Jeg ringer Sara. 2. Maja hjelper Jonas. 3. Har du nøkkelen? – Ja, jeg har nøkkelen.
-    4. Har du kortet? – Ja, jeg har kortet. 5. Har du koppene? – Ja, jeg har koppene.
+  stem_md: Jeg ringer Sara → Jeg ringer ___. Maja hjelper Jonas → Maja hjelper ___. Har du nøkkelen? → Ja, jeg har ___. Har du kortet? → Ja, jeg har ___. Har du koppene? → Ja, jeg har ___.
   options:
   - id: set-wrong-person
-    text: 1. Jeg ringer ham. 2. Maja hjelper henne. 3. Ja, jeg har den. 4. Ja, jeg
-      har det. 5. Ja, jeg har dem.
+    text: ham; henne; den; det; dem
     correct: false
-    why: ham and henne do not match the genders of Sara and Jonas in these lines.
+    why: The person pronouns reverse the roles of Sara and Jonas.
   - id: set-correct
-    text: 1. Jeg ringer henne. 2. Maja hjelper ham. 3. Ja, jeg har den. 4. Ja, jeg
-      har det. 5. Ja, jeg har dem.
+    text: henne; ham; den; det; dem
     correct: true
-    why: Sara is feminine, Jonas is masculine, nøkkelen is masculine, kortet is neuter,
-      and koppene is plural; the pronouns match each reference.
+    why: The forms match the two people, the genders of the singular nouns, and the plural noun.
   - id: set-wrong-gender
-    text: 1. Jeg ringer henne. 2. Maja hjelper ham. 3. Ja, jeg har det. 4. Ja, jeg
-      har den. 5. Ja, jeg har dem.
+    text: henne; ham; det; den; dem
     correct: false
-    why: den and det are reversed for nøkkelen and kortet.
+    why: The singular thing pronouns reverse the masculine noun nøkkelen and the neuter noun kortet.
   - id: set-wrong-number
-    text: 1. Jeg ringer henne. 2. Maja hjelper ham. 3. Ja, jeg har den. 4. Ja, jeg
-      har det. 5. Ja, jeg har den.
+    text: henne; ham; den; det; den
     correct: false
-    why: koppene is plural, so dem is required instead of den.
+    why: The last form is singular, but koppene is plural.
 - handle: replace_and_place_affirmative
   op: build
   objective: obj-object-pronoun-position-01
   bloom: apply
-  prompt_md: 'Build the complete Norwegian rewrite of these meeting statements: Maja
-    finner nøkkelen. I dag hjelper Jonas Sara. Use the supplied pronouns den and henne,
-    and place each pronoun after its verb.'
-  explanation_md: "An unstressed object pronoun normally precedes ikke, while a full noun object normally follows it."
+  prompt_md: 'Rewrite both sentences with «den» and «henne».'
   derived_from:
   - section_id: position-in-an-affirmative-sentence
+  stimulus_md: Maja finner nøkkelen. I dag hjelper Jonas Sara.
+  explanation_md: In an affirmative main clause, the object pronoun follows the verb or the post-verbal subject.
   tokens:
   - token_id: affirmative-subject-1
     text: Maja
@@ -72,11 +62,11 @@
   op: build
   objective: obj-object-pronoun-position-01
   bloom: apply
-  prompt_md: Build the complete Norwegian rewrite of Jonas ringer ikke Sara. Use the
-    supplied object pronoun henne and keep the neutral one-verb meaning.
-  explanation_md: "The unstressed object pronoun henne comes before ikke; a full noun object would normally remain after ikke."
+  prompt_md: 'Replace «Sara» with «henne», and put the words in the usual order.'
   derived_from:
   - section_id: object-pronouns-with-ikke-and-one-verb
+  stimulus_md: Jonas ringer ikke Sara.
+  explanation_md: With one verb, a short unstressed object pronoun normally comes before ikke.
   tokens:
   - token_id: move-subject
     text: Jonas
@@ -95,11 +85,11 @@
   op: build
   objective: obj-object-pronoun-position-01
   bloom: apply
-  prompt_md: Build the aligned two-line comparison. Keep nøkkelen as a full noun in
-    the first line and replace it with den in the second. Show neutral placement around
-    ikke in both lines.
+  prompt_md: 'Write the sentence with the noun, then rewrite it with a pronoun.'
   derived_from:
   - section_id: object-pronouns-with-ikke-and-one-verb
+  stimulus_md: Jonas har ikke nøkkelen. I den andre setningen erstattes «nøkkelen» med «den».
+  explanation_md: A full noun normally follows ikke, while a short unstressed object pronoun normally precedes ikke in this one-verb pattern.
   tokens:
   - token_id: contrast-subject-1
     text: Jonas
@@ -130,11 +120,11 @@
   op: build
   objective: obj-object-pronoun-position-01
   bloom: apply
-  prompt_md: Build the four-sentence meeting-room update from the supplied tokens.
-    It covers finding the key, opening the room, calling Sara, and helping Jonas.
-    Use one-verb placement before ikke and two-verb placement after the main action.
+  prompt_md: 'Replace the noun objects with pronouns, and put the four sentences together.'
   derived_from:
   - section_id: when-the-sentence-has-two-verbs
+  stimulus_md: Jeg finner ikke nøkkelen. Jeg kan ikke åpne døra. Jonas ringer ikke Sara. Jeg kan ikke hjelpe Jonas.
+  explanation_md: With one verb, the pronoun precedes ikke; with two verbs, it follows the infinitive.
   tokens:
   - token_id: count-s1-subject
     text: Jeg
@@ -153,7 +143,7 @@
   - token_id: count-s2-main
     text: åpne
   - token_id: count-s2-object
-    text: det.
+    text: den.
   - token_id: count-s3-subject
     text: Jonas
   - token_id: count-s3-verb
@@ -195,10 +185,11 @@
   op: find_fix
   objective: obj-object-pronoun-position-01
   bloom: analyze
-  prompt_md: 'Select the misplaced object-pronoun token. Use neutral word order without
-    contrastive emphasis; the feedback gives the corrected order.'
+  prompt_md: 'Find the object pronoun that is in the wrong place.'
   derived_from:
   - section_id: when-the-sentence-has-two-verbs
+  stimulus_md: Jeg finner ikke henne nå. Jeg kan ikke hjelpe henne.
+  explanation_md: 'Only the first henne is misplaced: a neutral one-verb clause puts it before ikke, while the two-verb clause keeps it after hjelpe.'
   tokens:
   - token_id: repair-s1-subject
     text: Jeg
@@ -221,41 +212,39 @@
   - token_id: repair-henne-2
     text: henne.
   error_token_id: repair-henne-1
-  feedback: 'Move the marked henne before ikke: Jeg finner henne ikke nå. The second
-    sentence is already correct because henne follows the main action hjelpe.'
+  feedback: 'Move the marked henne before ikke: Jeg finner henne ikke nå. The second sentence is correct because henne follows hjelpe.'
 - handle: birthday_pronoun_selection
   op: recall_fill
   objective: obj-object-pronoun-position-01
   bloom: understand
-  prompt_md: Fill each blank with one object pronoun. In this birthday context, Nora
-    calls their male friend, Emil helps Nora, Emil has the present, and Nora has the
-    cakes. Sentence order is already correct; choose the pronoun identity.
+  prompt_md: 'Fill in one object pronoun in each blank.'
   derived_from:
   - section_id: cumulative-transfer-preparing-for-a-birthday-visit
-  audio_target: "Nora ringer vennen deres. Nora ringer ham. Emil hjelper Nora. Emil hjelper henne. Emil har gaven. Emil har den. Nora har kakene. Nora har dem."
+  stimulus_md: Nora ringer vennen Per. Emil hjelper Nora. Emil har gaven, og Nora har kakene.
+  audio_target: Nora ringer ham. Emil hjelper henne. Emil har den. Nora har dem.
   segments:
-  - text_md: 'Nora ringer vennen deres. Nora ringer '
+  - text_md: 'Nora ringer '
   - blank_id: birthday-friend
     options:
+    - dem
     - ham
     - henne
-    - dem
-    answer_index: 0
-  - text_md: '. Emil hjelper Nora. Emil hjelper '
+    answer_index: 1
+  - text_md: '. Emil hjelper '
   - blank_id: birthday-nora
     options:
+    - dem
     - henne
     - ham
-    - dem
-    answer_index: 0
-  - text_md: '. Emil har gaven. Emil har '
+    answer_index: 1
+  - text_md: '. Emil har '
   - blank_id: birthday-present
     options:
     - den
     - det
     - dem
     answer_index: 0
-  - text_md: '. Nora har kakene. Nora har '
+  - text_md: '. Nora har '
   - blank_id: birthday-cakes
     options:
     - dem
@@ -267,12 +256,11 @@
   op: build
   objective: obj-object-pronoun-position-01
   bloom: apply
-  prompt_md: 'Build the complete three-sentence birthday-preparation update. The supplied
-    pronouns refer in order to gaven, vennen deres, and kakene: den, ham, and dem.
-    Include one affirmative clause, one neutral one-verb negative, and one two-verb
-    negative.'
+  prompt_md: 'Put the three sentences together.'
   derived_from:
   - section_id: cumulative-transfer-preparing-for-a-birthday-visit
+  stimulus_md: Nora finner gaven. Emil ringer ikke vennen Per. Nora kan ikke finne kakene.
+  explanation_md: The affirmative pronoun follows finner, the one-verb negative pronoun precedes ikke, and the two-verb negative pronoun follows finne.
   tokens:
   - token_id: birthday-place-s1-subject
     text: Nora
@@ -315,13 +303,11 @@
   op: build
   objective: obj-object-pronoun-position-01
   bloom: apply
-  prompt_md: 'Rewrite this Norwegian birthday account with object pronouns without
-    changing the events: Nora finner gaven. Emil ringer vennen deres. Nora har ikke
-    kakene. Nora kan ikke åpne gaven. Build the complete rewritten account from the
-    supplied tokens, preserving the affirmative, one-verb negative, and two-verb negative
-    structures.'
+  prompt_md: 'Rewrite the text with object pronouns.'
   derived_from:
   - section_id: cumulative-transfer-preparing-for-a-birthday-visit
+  stimulus_md: Nora finner gaven. Emil ringer vennen Per. Nora har ikke kakene. Nora kan ikke åpne gaven.
+  explanation_md: The pronouns match their known referents and take the position required by the affirmative, one-verb negative, or two-verb negative structure.
   tokens:
   - token_id: integrated-s1-subject
     text: Nora
@@ -369,3 +355,115 @@
   - integrated-s4-negation
   - integrated-s4-main
   - integrated-s4-object
+- handle: review_birthday_pronoun_selection
+  op: recall_fill
+  objective: obj-object-pronoun-position-01
+  bloom: understand
+  prompt_md: 'Fill in the pronoun that refers to the thing in the sentence.'
+  derived_from:
+  - section_id: cumulative-transfer-preparing-for-a-birthday-visit
+  stimulus_md: Nora har brevet. Hun finner glasset og ser skjeen.
+  audio_target: Nora har det. Nora finner det. Nora ser den.
+  segments:
+  - text_md: 'Nora har '
+  - blank_id: review-birthday-letter
+    options:
+    - det
+    - den
+    - dem
+    answer_index: 0
+  - text_md: '. Nora finner '
+  - blank_id: review-birthday-glass
+    options:
+    - den
+    - det
+    - dem
+    answer_index: 1
+  - text_md: '. Nora ser '
+  - blank_id: review-birthday-tray
+    options:
+    - den
+    - dem
+    - det
+    answer_index: 0
+  - text_md: .
+  explanation_md: Brevet and glasset are neuter nouns and are replaced by det. Skjeen is a common-gender noun and is replaced by den.
+- handle: review_affirmative_pronoun_position
+  op: recall_fill
+  objective: obj-object-pronoun-position-01
+  bloom: apply
+  prompt_md: 'Fill in the two missing words.'
+  derived_from:
+  - section_id: position-in-an-affirmative-sentence
+  stimulus_md: Boka er kjent fra før. Spørsmålet er «Leser Liv boka i dag?» Svar bekreftende og sett tidsuttrykket først.
+  audio_target: I dag leser Liv den.
+  segments:
+  - text_md: 'I dag leser '
+  - blank_id: review-affirmative
+    options:
+    - Liv den
+    - den Liv
+    - Liv ikke
+    answer_index: 0
+  - text_md: .
+- handle: review_one_verb_negative_position
+  op: recall_fill
+  objective: obj-object-pronoun-position-01
+  bloom: apply
+  prompt_md: 'Fill in the two missing words.'
+  derived_from:
+  - section_id: object-pronouns-with-ikke-and-one-verb
+  stimulus_md: Per er kjent fra før. Spørsmålet er «Ser Ada Per i dag?» Svar nei og bruk et pronomen i stedet for Per.
+  audio_target: Ada ser ham ikke.
+  segments:
+  - text_md: 'Ada ser '
+  - blank_id: review-one-verb
+    options:
+    - ham ikke
+    - ikke ham
+    - ikke Per
+    answer_index: 0
+  - text_md: .
+- handle: review_two_verb_negative_position
+  op: recall_fill
+  objective: obj-object-pronoun-position-01
+  bloom: apply
+  prompt_md: 'Fill in the two missing words.'
+  derived_from:
+  - section_id: when-the-sentence-has-two-verbs
+  stimulus_md: Per er kjent fra før. Spørsmålet er «Kan Ada se Per?» Svar nei og bruk et pronomen i stedet for Per.
+  audio_target: Ada kan ikke se ham.
+  segments:
+  - text_md: 'Ada kan ikke '
+  - blank_id: review-two-verbs
+    options:
+    - se ham
+    - ham se
+    - han se
+    answer_index: 0
+  - text_md: .
+- handle: review_one_or_two_verbs
+  op: choose
+  objective: obj-object-pronoun-position-01
+  bloom: analyze
+  prompt_md: 'Choose the two replies with the usual word order.'
+  derived_from:
+  - section_id: when-the-sentence-has-two-verbs
+  stem_md: "A: Finner Lea nøkkelen? B: ___. A: Kan Lea finne kortet? B: ___."
+  options:
+  - id: review-one-verb-generalized
+    text: Nei, hun finner den ikke. Nei, hun kan det ikke finne.
+    correct: false
+    why: The second reply incorrectly applies the one-verb pattern inside a modal construction.
+  - id: review-ikke-generalized
+    text: Nei, hun finner ikke den. Nei, hun kan ikke finne det.
+    correct: false
+    why: The first reply incorrectly keeps ikke immediately after the only verb.
+  - id: review-forms-reversed
+    text: Nei, hun finner det ikke. Nei, hun kan ikke finne den.
+    correct: false
+    why: The positions fit, but the pronouns reverse masculine nøkkelen and neuter kortet.
+  - id: review-both-correct
+    text: Nei, hun finner den ikke. Nei, hun kan ikke finne det.
+    correct: true
+    why: The one-verb reply places den before ikke, while the two-verb reply places det after finne.

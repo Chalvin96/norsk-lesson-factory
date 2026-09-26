@@ -47,7 +47,7 @@ success_criteria:
 exclusions:
 - open speaking assessment
 - learner-specific scoring
-approved_source_hash: 123d5cf50502a5074b8b01db459c141cb0722a369b117d605128109bcdec50eb
+approved_source_hash: 2bd72e239509469bbc33937f05258dda457d34926ead5d610b6239723d9ceafc
 ---
 
 # Plan — The Past Tense (Preteritum)

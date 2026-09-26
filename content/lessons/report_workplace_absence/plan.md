@@ -47,7 +47,7 @@ success_criteria:
 exclusions:
 - open speaking assessment
 - learner-specific scoring
-approved_source_hash: 15135dffc6d6d54c6e1ca2c8ceb4003a127c7a800095ba1c528c4ba8bbf70fca
+approved_source_hash: 534a64e87dbf213190ecb3faebb129f36887fdf388538c82a0d4c5ea0c059cd4
 ---
 
 # Plan — Melde fravær på jobb — tell work you cannot attend

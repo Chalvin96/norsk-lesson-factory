@@ -466,6 +466,8 @@ Ja, jeg jobber her i dag. Sara og jeg baker. Vi er snart ferdige.
 Nora og Ali, dere kan sette koppene på bordet.
 :::
 
+Nora og Ali setter koppene på bordet med en gang.
+
 ::: {.reading translation="They are quick!" dialogue_id="community-cafe-return" speaker_id="emil" speaker_name="Emil" character_id="emil"}
 De er raske!
 :::
@@ -485,3 +487,21 @@ One student introduces herself and another student. A classmate asks one person 
 ## Short retrieval review {#short-retrieval-review role=recap objectives=obj-personal-pronouns-subject-01}
 
 Without looking back, write the Bokmål subject pronoun for each meaning: the speaker alone, one listener, one male person discussed, one female person discussed, the speaker with others, several listeners, and several people discussed. Then write three simple sentences: one with *vi*, one with *dere*, and one with *de*. Your sentences should make clear who is included, addressed, or discussed.
+
+## Repetisjon {#repetisjon role=recap objectives=obj-personal-pronouns-subject-01}
+
+{{exercise: recognize_all_subject_pronouns}}
+
+{{exercise: review_choose_jeg_or_vi_for_speaker}}
+
+{{exercise: review_distinguish_du_and_dere_by_addressee_count}}
+
+{{exercise: review_choose_han_or_hun_for_named_person}}
+
+{{exercise: review_shift_from_direct_address_to_discussion}}
+
+{{exercise: review_distinguish_dere_and_de_by_conversation_role}}
+
+{{exercise: review_select_subject_pronoun_from_perspective}}
+
+{{exercise: review_replace_repeated_names_with_pronouns}}

@@ -342,3 +342,21 @@ Useful models:
 Without returning to the explanations, reconstruct the two core patterns, then use each in a new sentence about a person or thing in a familiar place. One sentence should describe someone or something that performs an action; the other should describe someone or something another person acts on.
 
 {{exercise: retrieve_core_som_patterns}}
+
+## Repetisjon {#repetisjon role=recap objectives=obj-relative-clauses-01}
+
+{{exercise: select_som_for_people_and_things}}
+
+{{exercise: revise_workshop_message}}
+
+{{exercise: review_notice_som_connections}}
+
+{{exercise: review_select_som_for_people_and_things}}
+
+{{exercise: review_subject_relative_clause}}
+
+{{exercise: review_object_relative_clause}}
+
+{{exercise: review_distinguish_relative_clause_actors}}
+
+{{exercise: review_attach_clause_to_intended_noun}}

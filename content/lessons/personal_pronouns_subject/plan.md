@@ -41,7 +41,7 @@ success_criteria:
 exclusions:
 - open speaking assessment
 - learner-specific scoring
-approved_source_hash: 55844d31763299e31dd6e9a04b241effa3d12251ca224413e0a3d34a75079124
+approved_source_hash: 66bcca92723cf658839ebb5d530fdbc8d12ec611cf7d7b88d05cf63c98c5e30f
 ---
 
 # Plan — Subject Pronouns: jeg, du, han, hun, vi, dere, de

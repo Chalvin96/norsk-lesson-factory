@@ -42,7 +42,7 @@ success_criteria:
 exclusions:
 - open speaking assessment
 - learner-specific scoring
-approved_source_hash: 4abe297ce71ad0e2a07b9dae89767647f211c204916921fd91f18993ecf070c8
+approved_source_hash: 0b575e1756af95e756ef48f823199f33f02395612698788b9699782b1a1b50d7
 ---
 
 # Plan — Using kan, vil, må, and skal

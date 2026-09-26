@@ -48,7 +48,7 @@ success_criteria:
 exclusions:
 - open speaking assessment
 - learner-specific scoring
-approved_source_hash: 01da351f669a54bd1c89a0a23983de22322d62d60257736f36de5ee0baf3f0ec
+approved_source_hash: aea85b4fa37be4dca2ccd1b9172f35aec617643fc119771095422e979ad429c7
 ---
 
 # Plan — When Norwegian Uses No Article

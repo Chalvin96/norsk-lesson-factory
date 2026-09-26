@@ -488,3 +488,17 @@ Remember three points:
 3. A manner adverb usually comes after the verb, or after the object when there is one.
 
 {{exercise: final_position_retrieval}}
+
+## Repetisjon {#repetisjon role=recap objectives=obj-basic-adverbs-and-position-01}
+
+{{exercise: review_adverb_types}}
+
+{{exercise: review_degree_adverb}}
+
+{{exercise: review_manner_adverb}}
+
+{{exercise: review_place_adverb}}
+
+{{exercise: review_frequency_position}}
+
+{{exercise: checkpoint_manner_order}}

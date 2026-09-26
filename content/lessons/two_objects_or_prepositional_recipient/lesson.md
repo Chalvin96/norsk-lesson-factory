@@ -405,3 +405,15 @@ Work with transfers involving a backpack, a message, a phone number, and a recei
 ## Short review {#short-review role=recap objectives=obj-two-objects-or-prepositional-recipient-01}
 
 {{exercise: recall_two_recipient_frames}}
+
+## Repetisjon {#repetisjon role=recap objectives=obj-two-objects-or-prepositional-recipient-01}
+
+{{exercise: review_identify_recipient_theme}}
+
+{{exercise: review_order_without_til}}
+
+{{exercise: review_order_with_til}}
+
+{{exercise: review_preserve_transfer_across_frames}}
+
+{{exercise: review_choose_frame_from_context}}

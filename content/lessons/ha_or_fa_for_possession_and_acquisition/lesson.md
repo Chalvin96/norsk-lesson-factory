@@ -455,3 +455,11 @@ Nora’s answer moves naturally between the two verbs. **Fikk** reports the comp
 Without looking back, explain the difference between **ha** and **få** in one or two Norwegian sentences. Then write a short present-tense Norwegian sequence about one object using the supplied forms: first **har ikke**, next **får**, and finally **har**. Your review should keep the object and situation consistent while changing the verb to match possession or acquisition.
 
 {{exercise: retrieval_and_review}}
+
+## Repetisjon {#repetisjon role=recap objectives=obj-ha-or-fa-for-possession-and-acquisition-01}
+
+{{exercise: review_current_possession}}
+
+{{exercise: review_receiving_event}}
+
+{{exercise: review_viewpoint_sequence}}

@@ -367,3 +367,25 @@ Sara follows the plan from the morning call: she contacts Henrik before three, g
 Without looking back at Sara’s messages, write a short workplace absence message for a new situation. State that you cannot attend work, give clear timing, and finish with either a specific next contact or a practical handover. Your response should let the employer understand what is happening, when it applies, and what will happen next.
 
 {{exercise: final_retrieval_and_review}}
+
+## Repetisjon {#repetisjon role=recap objectives=obj-report-workplace-absence-01}
+
+{{exercise: notice_timing_contrast}}
+
+{{exercise: notice_contact_deadline}}
+
+{{exercise: notice_resolved_handover}}
+
+{{exercise: discriminate_complete_absence_message}}
+
+{{exercise: revise_vague_absence_message}}
+
+{{exercise: review_state_workplace_absence}}
+
+{{exercise: review_make_timing_precise}}
+
+{{exercise: review_add_next_contact}}
+
+{{exercise: review_complete_handover}}
+
+{{exercise: review_discriminate_complete_message}}
